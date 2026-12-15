@@ -1,0 +1,763 @@
+
+<script>
+// ====================================================
+// BỔ SUNG PHÂN TÍCH RIÊNG TỪNG LỚP
+// VÀ ĐÁNH GIÁ HIỆU QUẢ TỔNG HỢP CỦA SÁNG KIẾN
+// ====================================================
+
+(() => {
+
+const TEN_DE_TAI =
+    "Xây dựng và sử dụng hệ thống học liệu hướng dẫn tự học " +
+    "theo đặc trưng thể loại nhằm phát triển năng lực tự học " +
+    "và năng lực số cho học sinh lớp 10 trong môn Ngữ văn";
+
+const GIAO_VIEN = "ĐINH THỊ THANH TÂM";
+
+const filter =
+    document.getElementById("classFilter") ||
+    document.getElementById("filter");
+
+// ====================================================
+// 1. THIẾT KẾ LẠI TIÊU ĐỀ WEBSITE
+// ====================================================
+
+document.title = "Báo cáo sáng kiến Ngữ văn 10 - Đinh Thị Thanh Tâm";
+
+document.querySelector("header").innerHTML = `
+    <div style="max-width:1100px;margin:auto;text-align:center">
+
+        <h3 style="color:white">
+            TRƯỜNG THPT NGUYỄN TRUNG TRỰC 2
+        </h3>
+
+        <p>NĂM HỌC 2026 – 2027</p>
+
+        <hr style="opacity:0.3">
+
+        <h2 style="color:white">
+            BÁO CÁO KẾT QUẢ KHẢO SÁT SÁNG KIẾN
+        </h2>
+
+        <h1 style="
+            color:white;
+            font-size:clamp(22px,3vw,34px);
+            line-height:1.5;
+            text-transform:uppercase
+        ">
+            ${TEN_DE_TAI}
+        </h1>
+
+        <h2 style="color:#ffe29a;font-size:25px">
+            GV: ${GIAO_VIEN}
+        </h2>
+
+        <p>Đối tượng khảo sát: Học sinh lớp 10A2 và 10A4</p>
+        <p>Thời điểm khảo sát: 14/12/2026</p>
+
+    </div>
+`;
+
+// ====================================================
+// 2. HÀM TÍNH TOÁN
+// ====================================================
+
+const sum = a => a.reduce((s,x) => s+x,0);
+
+const fmt = x => x.toLocaleString("vi-VN",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+});
+
+const pct = (x,n) => n ? 100*x/n : 0;
+
+const mean = a => sum(a)
+    ? a.reduce((s,x,i) => s+x*(i+1),0)/sum(a)
+    : 0;
+
+const add = arrays =>
+    [0,1,2,3].map(i => sum(arrays.map(a => a[i])));
+
+const labels = [
+    "Năng lực tự học",
+    "Thao tác tư duy",
+    "Kiểm chứng thông tin số",
+    "Tổng hợp 12 chỉ báo"
+];
+
+// Chuẩn hóa định dạng dữ liệu từ mã code trước.
+
+function readData(k){
+
+    const d = DATA[k];
+
+    return {
+        ...d,
+
+        A:d.A.map(a =>
+            a.pre ? a : {
+                pre:a[0],
+                post:a[1]
+            }
+        ),
+
+        B:d.B.map(b =>
+            b.counts ? b.counts : b
+        )
+    };
+}
+
+const lopA2 = readData("10A2");
+const lopA4 = readData("10A4");
+
+// Cộng dữ liệu thực tế của cả hai lớp.
+
+const tongHop = {
+
+    n:lopA2.n+lopA4.n,
+
+    regular:lopA2.regular+lopA4.regular,
+
+    A:lopA2.A.map((a,i) => ({
+        pre:add([a.pre,lopA4.A[i].pre]),
+        post:add([a.post,lopA4.A[i].post])
+    })),
+
+    B:lopA2.B.map((b,i) =>
+        b.map((v,j) => v+lopA4.B[i][j])
+    ),
+
+    C:lopA2.C.map((c,i) =>
+        add([c,lopA4.C[i]])
+    )
+};
+
+// ====================================================
+// 3. THỐNG KÊ TỪNG NHÓM NĂNG LỰC
+// ====================================================
+
+function stats(d,start=0,end=12){
+
+    const items = d.A.slice(start,end);
+
+    const pre = add(items.map(a => a.pre));
+    const post = add(items.map(a => a.post));
+
+    return {
+
+        n:sum(pre),
+
+        before:mean(pre),
+
+        after:mean(post),
+
+        gain:mean(post)-mean(pre),
+
+        indBefore:pct(pre[3],sum(pre)),
+
+        indAfter:pct(post[3],sum(post))
+    };
+}
+
+// ====================================================
+// 4. HÀM TẠO BẢNG THỐNG KÊ
+// ====================================================
+
+function createTable(headers,rows){
+
+    return `
+        <div style="overflow-x:auto">
+            <table>
+
+                <thead>
+                    <tr>
+                    ${headers.map(h =>
+                        `<th>${h}</th>`
+                    ).join("")}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${rows.map(r => `
+                        <tr>
+                            ${r.map(v =>
+                                `<td>${v}</td>`
+                            ).join("")}
+                        </tr>
+                    `).join("")}
+                </tbody>
+
+            </table>
+        </div>
+    `;
+}
+
+// ====================================================
+// 5. BIỂU ĐỒ TRƯỚC VÀ HIỆN NAY
+// ====================================================
+
+function drawBar(value,color){
+
+    return `
+        <div style="
+            background:#e2e8f0;
+            border-radius:5px;
+            height:24px;
+            margin:5px 0;
+            overflow:hidden
+        ">
+
+            <div style="
+                height:24px;
+                width:${value/4*100}%;
+                background:${color};
+                color:white;
+                font-weight:bold;
+                text-align:right;
+                padding-right:8px
+            ">
+                ${fmt(value)}
+            </div>
+
+        </div>
+    `;
+}
+
+function createChart(groups){
+
+    return `
+
+        <p>
+            <span style="color:#64748b">
+                ■ Trước áp dụng (hồi tưởng)
+            </span>
+
+            &nbsp;&nbsp;
+
+            <span style="color:#0f766e">
+                ■ Hiện nay
+            </span>
+        </p>
+
+        ${groups.map((g,i) => `
+
+            <div style="margin:18px 0">
+
+                <strong>${labels[i]}</strong>
+
+                ${drawBar(g.before,"#94a3b8")}
+
+                ${drawBar(g.after,"#0f766e")}
+
+                <small>
+                    Mức tăng:
+                    ${fmt(g.gain)} điểm
+                </small>
+
+            </div>
+
+        `).join("")}
+
+    `;
+}
+
+// ====================================================
+// 6. TẠO BÁO CÁO RIÊNG TỪNG LỚP
+// ====================================================
+
+function createReport(key,d){
+
+    const total = stats(d);
+
+    const groups = [
+        stats(d,0,4),
+        stats(d,4,8),
+        stats(d,8,12)
+    ];
+
+    const tenLop = key==="all"
+        ? "TỔNG HỢP CẢ HAI LỚP"
+        : "LỚP "+key;
+
+    const best = groups.indexOf(
+        groups.reduce((a,b) =>
+            b.gain>a.gain ? b:a
+        )
+    );
+
+    const difficulties = [
+        "Chưa biết bắt đầu",
+        "Khó tìm dẫn chứng",
+        "Khó phân tích, lí giải, sắp xếp ý",
+        "Khó tự diễn đạt, phụ thuộc bài mẫu",
+        "Khó kiểm chứng thông tin mạng",
+        "Khó tự phát hiện và sửa lỗi"
+    ];
+
+    const hardest = d.B[1].slice(0,6).indexOf(
+        Math.max(...d.B[1].slice(0,6))
+    );
+
+    const agreement = i =>
+        pct(d.C[i][2]+d.C[i][3],sum(d.C[i]));
+
+    return `
+
+        <article class="panel class-report"
+                 id="report-${key}">
+
+            <h2>
+                PHÂN TÍCH KẾT QUẢ ${tenLop}
+            </h2>
+
+            <p>
+                Số hồ sơ khảo sát:
+                <strong>${d.n}</strong>
+            </p>
+
+            <div class="report-numbers">
+
+                <div>
+                    Điểm trước
+                    <strong>${fmt(total.before)}</strong>
+                </div>
+
+                <div>
+                    Điểm hiện nay
+                    <strong>${fmt(total.after)}</strong>
+                </div>
+
+                <div>
+                    Mức tăng
+                    <strong>+${fmt(total.gain)}</strong>
+                </div>
+
+            </div>
+
+            <h3>1. Kết quả theo nhóm năng lực</h3>
+
+            ${createChart(groups)}
+
+            ${createTable(
+
+                [
+                    "Nhóm chỉ báo",
+                    "Cặp hợp lệ",
+                    "Trước",
+                    "Hiện nay",
+                    "Mức tăng"
+                ],
+
+                [...groups,total].map((g,i) => [
+
+                    labels[i],
+
+                    g.n,
+
+                    fmt(g.before),
+
+                    fmt(g.after),
+
+                    "+"+fmt(g.gain)
+
+                ])
+            )}
+
+            <h3>2. Đánh giá sự phát triển năng lực</h3>
+
+            <p>
+                Nhóm có mức tăng cao nhất là
+                <strong>${labels[best]}</strong>,
+                tăng ${fmt(groups[best].gain)} điểm.
+            </p>
+
+            <p>
+                Tỉ lệ lượt tự đánh giá ở mức 4
+                (tự làm được) thay đổi từ
+
+                <strong>${fmt(total.indBefore)}%</strong>
+
+                lên
+
+                <strong>${fmt(total.indAfter)}%</strong>.
+            </p>
+
+            <h3>3. Sự thay đổi về khó khăn tự học</h3>
+
+            <p>
+                Số học sinh chưa biết bắt đầu từ đâu
+                giảm từ ${d.B[0][0]} xuống
+                ${d.B[1][0]} học sinh.
+            </p>
+
+            <p>
+                Khó khăn còn phổ biến nhất:
+                <strong>${difficulties[hardest]}</strong>,
+                có ${d.B[1][hardest]}/${d.n} học sinh,
+                chiếm
+                ${fmt(pct(d.B[1][hardest],d.n))}%.
+            </p>
+
+            <h3>4. Đánh giá các thành phần học liệu</h3>
+
+            ${createTable(
+
+                ["Thành phần học liệu","Tỉ lệ đồng thuận"],
+
+                [
+                    ["FORM và khung trả lời",
+                     fmt(agreement(0))+"%"],
+
+                    ["Bản đồ đọc theo thể loại",
+                     fmt(agreement(1))+"%"],
+
+                    ["Giải mã bài mẫu",
+                     fmt(agreement(2))+"%"],
+
+                    ["Kiểm chứng nguồn số",
+                     fmt(agreement(3))+"%"],
+
+                    ["Sử dụng AI có trách nhiệm",
+                     fmt(agreement(4))+"%"],
+
+                    ["Câu hỏi tự kiểm",
+                     fmt(agreement(5))+"%"],
+
+                    ["Khối lượng nhiệm vụ",
+                     fmt(agreement(6))+"%"]
+                ]
+            )}
+
+            <p>
+                <button type="button" data-report="${key}">
+
+                    XEM ĐẦY ĐỦ KẾT QUẢ KHẢO SÁT ${tenLop}
+
+                </button>
+            </p>
+
+        </article>
+
+    `;
+}
+
+// ====================================================
+// 7. ĐÁNH GIÁ HIỆU QUẢ TỔNG HỢP CẢ HAI LỚP
+// ====================================================
+
+const a2 = stats(lopA2);
+const a4 = stats(lopA4);
+const all = stats(tongHop);
+
+const section = document.createElement("section");
+
+section.id = "bao-cao-lop";
+
+section.innerHTML = `
+
+    <h2>
+        ĐÁNH GIÁ HIỆU QUẢ SÁNG KIẾN THEO TỪNG LỚP
+    </h2>
+
+    <p>
+        106 lượt phản hồi ban đầu →
+        loại 19 lượt trùng →
+        còn 87 hồ sơ.
+    </p>
+
+    <div class="report-links">
+
+        <a href="#report-10A2">
+            LỚP 10A2 – 41 HỌC SINH
+        </a>
+
+        <a href="#report-10A4">
+            LỚP 10A4 – 46 HỌC SINH
+        </a>
+
+        <a href="#report-all">
+            TỔNG HỢP – 87 HỌC SINH
+        </a>
+
+    </div>
+
+    ${createReport("10A2",lopA2)}
+
+    ${createReport("10A4",lopA4)}
+
+    ${createReport("all",tongHop)}
+
+    <article class="panel">
+
+        <h2>ĐỐI SÁNH HIỆU QUẢ CẢ HAI LỚP</h2>
+
+        ${createTable(
+
+            [
+                "Phạm vi",
+                "Số hồ sơ",
+                "Trước",
+                "Hiện nay",
+                "Mức tăng"
+            ],
+
+            [
+                [
+                    "10A2",
+                    lopA2.n,
+                    fmt(a2.before),
+                    fmt(a2.after),
+                    "+"+fmt(a2.gain)
+                ],
+
+                [
+                    "10A4",
+                    lopA4.n,
+                    fmt(a4.before),
+                    fmt(a4.after),
+                    "+"+fmt(a4.gain)
+                ],
+
+                [
+                    "TỔNG HỢP",
+                    tongHop.n,
+                    fmt(all.before),
+                    fmt(all.after),
+                    "+"+fmt(all.gain)
+                ]
+            ]
+        )}
+
+        <h3>1. Hiệu quả đối với lớp 10A2</h3>
+
+        <p>
+            Điểm trung bình tự đánh giá tăng từ
+
+            ${fmt(a2.before)} lên ${fmt(a2.after)},
+
+            tăng ${fmt(a2.gain)} điểm.
+
+            Kết quả phản ánh sự chuyển biến tích cực
+            trong khả năng tự học, thực hiện thao tác
+            tư duy và kiểm chứng thông tin số.
+        </p>
+
+        <h3>2. Hiệu quả đối với lớp 10A4</h3>
+
+        <p>
+            Điểm trung bình tự đánh giá tăng từ
+
+            ${fmt(a4.before)} lên ${fmt(a4.after)},
+
+            tăng ${fmt(a4.gain)} điểm.
+
+            Học sinh có mức tự đánh giá ban đầu
+            tương đối cao và tiếp tục ghi nhận
+            sự tiến bộ khi sử dụng học liệu.
+        </p>
+
+        <h3>3. Đánh giá hiệu quả chung</h3>
+
+        <p>
+            Kết quả tổng hợp 87 hồ sơ khảo sát
+            cho thấy điểm trung bình tăng từ
+
+            <strong>${fmt(all.before)}</strong>
+
+            lên
+
+            <strong>${fmt(all.after)}</strong>,
+
+            tăng
+
+            <strong>${fmt(all.gain)} điểm</strong>.
+
+            Cả hai lớp đều ghi nhận xu hướng
+            chuyển biến tích cực.
+        </p>
+
+        <p>
+            Lớp 10A2 có mức tăng cao hơn lớp 10A4,
+            nhưng có xuất phát điểm thấp hơn.
+            Vì vậy, không nên chỉ dựa vào mức tăng
+            để xếp hạng hiệu quả giữa hai lớp.
+        </p>
+
+        <h3>4. Ý nghĩa của sáng kiến</h3>
+
+        <p>
+            Kết quả khảo sát bước đầu cho thấy
+            hệ thống học liệu hướng dẫn tự học
+            theo đặc trưng thể loại phù hợp với
+            nhu cầu học tập của học sinh.
+
+            Hệ thống FORM, bản đồ đọc, khung hướng dẫn
+            viết, câu hỏi tự kiểm và quy trình
+            kiểm chứng thông tin số nhận được
+            phản hồi tích cực.
+        </p>
+
+        <h3>5. Hướng tiếp tục hoàn thiện</h3>
+
+        <ul>
+
+            <li>
+                Bổ sung ví dụ minh họa cho thao tác
+                phân tích và lí giải dẫn chứng.
+            </li>
+
+            <li>
+                Tăng cường khả năng tự diễn đạt,
+                hạn chế phụ thuộc vào văn mẫu.
+            </li>
+
+            <li>
+                Phân hóa nhiệm vụ phù hợp với
+                năng lực học sinh.
+            </li>
+
+            <li>
+                Tăng cường bài tập tự kiểm và
+                thực hành chuyển giao.
+            </li>
+
+        </ul>
+
+        <h3>6. Giới hạn của kết quả khảo sát</h3>
+
+        <p>
+            Khảo sát được thực hiện theo hình thức
+            tự đánh giá hồi cứu tại cùng một thời điểm.
+
+            Kết quả phản ánh nhận thức và trải nghiệm
+            của học sinh, không phải hai đợt đo lường
+            độc lập và chưa đủ để khẳng định
+            quan hệ nhân quả.
+        </p>
+
+        <p>
+            Điểm tổng hợp được tính trên toàn bộ
+            các cặp đánh giá hợp lệ của hai lớp,
+            không phải trung bình đơn giản
+            của hai điểm trung bình lớp.
+        </p>
+
+    </article>
+
+`;
+
+// Chèn báo cáo trước phần tổng quan cũ.
+
+const target = document.getElementById("tong-quan");
+
+target.parentNode.insertBefore(section,target);
+
+// ====================================================
+// 8. BỔ SUNG GIAO DIỆN
+// ====================================================
+
+const style = document.createElement("style");
+
+style.textContent = `
+
+.report-numbers {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:18px 0;
+}
+
+.report-numbers div {
+    background:#edf5f6;
+    border:1px solid #dbe5e8;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+}
+
+.report-numbers strong {
+    display:block;
+    font-size:clamp(22px,3vw,34px);
+    color:#0f766e;
+}
+
+.report-links {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:20px 0;
+}
+
+.report-links a {
+    display:block;
+    padding:13px 18px;
+    border:1px solid #a6c9c4;
+    background:#ffffff;
+    color:#0f766e;
+    border-radius:8px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.report-links a:hover {
+    background:#0f766e;
+    color:white;
+}
+
+.class-report {
+    scroll-margin-top:85px;
+}
+
+@media print {
+
+    .report-links,
+    .class-report button {
+        display:none;
+    }
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+// ====================================================
+// 9. NÚT XEM KẾT QUẢ CHI TIẾT TỪNG LỚP
+// ====================================================
+
+section.querySelectorAll("[data-report]")
+    .forEach(button => {
+
+        button.addEventListener("click",() => {
+
+            filter.value = button.dataset.report;
+
+            filter.dispatchEvent(
+                new Event("change")
+            );
+
+            target.scrollIntoView({
+                behavior:"smooth"
+            });
+
+        });
+
+    });
+
+// Bổ sung mục điều hướng trên đầu trang.
+
+const nav =
+    document.querySelector("nav .wrap") ||
+    document.querySelector("nav");
+
+const link = document.createElement("a");
+
+link.href = "#bao-cao-lop";
+
+link.textContent = "PHÂN TÍCH TỪNG LỚP";
+
+nav.prepend(link);
+
+})();
+
+</script>
