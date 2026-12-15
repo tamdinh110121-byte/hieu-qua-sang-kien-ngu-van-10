@@ -6,7 +6,7 @@
   <title>Báo cáo khảo sát sáng kiến Ngữ văn 10 - GV: Đinh Thị Thanh Tâm</title>
   <style>
     :root {
-      --bg: #f3f6f7;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
@@ -14,6 +14,9 @@
       --primary-dark: #115e59;
       --accent: #e6f4f1;
       --border: #cbd5e1;
+      --coral: #e11d48;
+      --indigo: #4338ca;
+      --amber: #d97706;
     }
 
     * { box-sizing: border-box; }
@@ -27,13 +30,15 @@
     }
 
     header {
-      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #0f172a 100%);
       color: #ffffff;
-      padding: 38px 20px;
+      padding: 40px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
     }
 
     nav {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -41,7 +46,7 @@
     }
 
     nav .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: auto;
       padding: 10px 20px;
       display: flex;
@@ -54,21 +59,23 @@
     nav .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     nav a {
       color: var(--primary-dark);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 6px 10px;
-      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
     }
 
     nav a:hover {
       background: var(--accent);
+      transform: translateY(-1px);
     }
 
     .filter-box {
@@ -79,35 +86,37 @@
     }
 
     select {
-      padding: 6px 10px;
-      border-radius: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       font-size: 14px;
+      font-weight: 600;
       background: #fff;
+      color: var(--ink);
     }
 
     main {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 24px auto;
-      padding: 0 20px 52px;
+      padding: 0 20px 60px;
     }
 
-    section { margin-bottom: 32px; }
+    section { margin-bottom: 34px; }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 24px;
       margin-top: 18px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
 
     .highlight-box {
-      background: #f0fdfa;
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
       border: 1px solid #99f6e4;
       border-left: 5px solid #0f766e;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 16px 18px;
       margin: 16px 0;
     }
@@ -152,7 +161,7 @@
       border-left: 4px solid #0f766e;
       padding: 10px 14px;
       margin: 8px 0;
-      border-radius: 0 6px 6px 0;
+      border-radius: 0 8px 8px 0;
       font-size: 14px;
     }
 
@@ -165,16 +174,17 @@
     .report-numbers {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 14px;
       margin: 18px 0;
     }
 
     .report-numbers div {
-      background: #edf5f6;
-      border: 1px solid #dbe5e8;
-      padding: 15px;
-      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf5f6 100%);
+      border: 1px solid #cbd5e1;
+      padding: 16px;
+      border-radius: 12px;
       text-align: center;
+      box-shadow: 0 5px 0 #cbd5e1, 0 10px 18px rgba(15, 23, 42, 0.06);
     }
 
     .report-numbers strong {
@@ -196,39 +206,147 @@
       border: 1px solid #a6c9c4;
       background: #ffffff;
       color: #0f766e;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: bold;
       text-decoration: none;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.15s ease;
     }
 
     .report-links a:hover {
       background: #0f766e;
       color: white;
+      transform: translateY(-2px);
     }
 
     .class-report {
       scroll-margin-top: 85px;
     }
 
+    .chart-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+
+    .card-3d {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px 14px 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-3d:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-3d-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0f172a;
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-3d-gain {
+      margin-top: 6px;
+      background: #ccfbf1;
+      color: #115e59;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .canvas-3d-wrap {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-3d-wrap canvas {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    .canvas-3d-wrap canvas:active {
+      cursor: grabbing;
+    }
+
+    .legend-3d {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+
+    .visual-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .visual-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .visual-box h4 {
+      margin: 0 0 8px;
+      color: #115e59;
+      font-size: 15px;
+    }
+
     @media print {
       nav, .report-links, .class-report button { display: none; }
       body { background: #fff; }
-      .panel { box-shadow: none; border-color: #94a3b8; }
+      .panel, .card-3d { box-shadow: none; border-color: #94a3b8; }
     }
   </style>
 </head>
 <body>
 
   <header id="topHeader">
-    <div style="max-width:1120px;margin:auto;text-align:center">
-      <h3 style="color:white;margin:0 0 6px">TRƯỜNG THPT NGUYỄN TRUNG TRỰC 2</h3>
-      <p style="margin:0 0 12px">NĂM HỌC 2026 – 2027</p>
-      <hr style="opacity:0.3">
-      <h2 style="color:white;margin:14px 0 6px">BÁO CÁO KẾT QUẢ KHẢO SÁT SÁNG KIẾN</h2>
-      <h1 style="color:white;font-size:clamp(21px,3vw,32px);line-height:1.45;text-transform:uppercase;margin:10px 0 14px">
+    <div style="max-width:1140px;margin:auto;text-align:center">
+      <h3 style="color:#a7f3d0;margin:0 0 6px;letter-spacing:0.5px">TRƯỜNG THPT NGUYỄN TRUNG TRỰC 2</h3>
+      <p style="margin:0 0 12px;opacity:0.92">NĂM HỌC 2026 – 2027</p>
+      <hr style="opacity:0.25;border:none;border-top:1px solid #ffffff">
+      <h2 style="color:#ffffff;margin:14px 0 6px;font-weight:600">BÁO CÁO KẾT QUẢ KHẢO SÁT SÁNG KIẾN</h2>
+      <h1 style="color:#ffffff;font-size:clamp(20px,2.9vw,31px);line-height:1.42;text-transform:uppercase;margin:10px 0 14px">
         Xây dựng và sử dụng hệ thống học liệu hướng dẫn tự học theo đặc trưng thể loại nhằm phát triển năng lực tự học và năng lực số cho học sinh lớp 10 trong môn Ngữ văn
       </h1>
-      <h2 style="color:#ffe29a;font-size:24px;margin:8px 0 12px">GV: ĐINH THỊ THANH TÂM</h2>
+      <h2 style="color:#fde68a;font-size:23px;margin:8px 0 12px">GV: ĐINH THỊ THANH TÂM</h2>
       <p style="margin:4px 0">Đối tượng khảo sát: Học sinh lớp 10A2 và 10A4</p>
       <p style="margin:4px 0">Thời điểm khảo sát: 14/12/2026</p>
     </div>
@@ -237,12 +355,13 @@
   <nav>
     <div class="wrap">
       <div class="nav-links" id="navLinks">
+        <a href="#bieu-do-3d">BIỂU ĐỒ 3D TRỰC QUAN</a>
         <a href="#bao-cao-lop">PHÂN TÍCH TỪNG LỚP</a>
         <a href="#tong-quan">TỔNG QUAN CHI TIẾT</a>
         <a href="#y-kien-mo">Ý KIẾN BỔ SUNG (D1, D2)</a>
       </div>
       <div class="filter-box">
-        <label for="classFilter"><strong>Lọc dữ liệu chi tiết:</strong></label>
+        <label for="classFilter"><strong>Lọc dữ liệu:</strong></label>
         <select id="classFilter">
           <option value="all">Tổng hợp cả hai lớp (87 HS)</option>
           <option value="10A2">Lớp 10A2 (41 HS)</option>
@@ -253,6 +372,32 @@
   </nav>
 
   <main id="mainContent">
+    <section id="bieu-do-3d" class="panel">
+      <h2>BẢNG MINH HỌA TRỰC QUAN 3D KHOA HỌC</h2>
+      <p style="color:var(--muted);margin-top:0">
+        Các cột 3D bên dưới dựng theo thang điểm chuẩn <strong>1,00 – 4,00</strong> với mặt cắt ngang, mặt bên, mặt đỉnh và bóng đổ nổi khối chuẩn xác. Cô có thể <strong>kéo chuột/chạm trực tiếp lên từng biểu đồ 3D</strong> để xoay góc nhìn và xem độ chênh lệch trước – sau áp dụng sáng kiến.
+      </p>
+
+      <div class="legend-3d">
+        <div><span class="legend-swatch" style="background:#94a3b8"></span><strong>Trước áp dụng</strong> (Cột xám – hồi tưởng)</div>
+        <div><span class="legend-swatch" style="background:#0f766e"></span><strong>Hiện nay</strong> (Cột xanh ngọc – sau áp dụng học liệu)</div>
+        <div style="margin-left:auto;color:#115e59;font-weight:600">Mẹo: Kéo trái/phải trên biểu đồ để xoay góc nhìn 3D</div>
+      </div>
+
+      <div id="grid3dGroups" class="chart-3d-grid"></div>
+
+      <div class="visual-compare-grid">
+        <div class="visual-box">
+          <h4>Minh họa 3D: Mức độ đồng thuận 7 thành phần học liệu (Phần C – % mức 3 &amp; 4)</h4>
+          <canvas id="canvas3dC" style="width:100%;height:260px;cursor:grab"></canvas>
+        </div>
+        <div class="visual-box">
+          <h4>Minh họa 3D: Chuyển biến khó khăn tự học (Phần B – Trước vs Hiện nay)</h4>
+          <canvas id="canvas3dB" style="width:100%;height:260px;cursor:grab"></canvas>
+        </div>
+      </div>
+    </section>
+
     <section id="tong-quan" class="panel">
       <h2>TỔNG QUAN KẾT QUẢ KHẢO SÁT CHI TIẾT (THANG ĐO 1–4, LOẠI BỎ "K")</h2>
       <p id="summaryText">Đang tải dữ liệu...</p>
@@ -267,12 +412,9 @@
   </main>
 
   <script>
-    const DATA = {
-      "10A2": {"n": 41, "regular": 32, "A": [{"pre": [1, 19, 12, 9], "post": [0, 1, 12, 28]}, {"pre": [0, 20, 11, 9], "post": [0, 2, 12, 27]}, {"pre": [3, 19, 13, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 17, 15, 5], "post": [0, 2, 12, 27]}, {"pre": [2, 21, 13, 5], "post": [0, 4, 9, 28]}, {"pre": [1, 22, 12, 6], "post": [0, 1, 11, 29]}, {"pre": [2, 18, 13, 8], "post": [0, 6, 11, 24]}, {"pre": [2, 20, 12, 7], "post": [1, 1, 15, 24]}, {"pre": [2, 15, 15, 9], "post": [0, 3, 10, 28]}, {"pre": [1, 16, 14, 10], "post": [0, 1, 15, 25]}, {"pre": [1, 17, 17, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 15, 15, 8], "post": [0, 2, 12, 27]}], "B": [[28, 18, 14, 21, 5, 17, 1, 0], [8, 13, 14, 22, 6, 15, 7, 0]], "C": [[0, 1, 15, 25], [0, 1, 22, 18], [0, 3, 19, 19], [0, 1, 14, 26], [0, 1, 17, 23], [0, 1, 18, 22], [0, 3, 20, 18]]},
-      "10A4": {"n": 46, "regular": 42, "A": [{"pre": [0, 18, 16, 12], "post": [0, 1, 13, 31]}, {"pre": [0, 14, 13, 19], "post": [0, 4, 12, 30]}, {"pre": [1, 11, 20, 13], "post": [1, 1, 21, 22]}, {"pre": [3, 8, 20, 14], "post": [0, 2, 16, 28]}, {"pre": [2, 10, 21, 13], "post": [1, 0, 20, 25]}, {"pre": [1, 13, 22, 9], "post": [1, 2, 19, 23]}, {"pre": [1, 11, 21, 13], "post": [1, 0, 22, 22]}, {"pre": [2, 12, 18, 14], "post": [1, 3, 16, 25]}, {"pre": [0, 6, 15, 25], "post": [0, 2, 11, 32]}, {"pre": [0, 7, 11, 27], "post": [0, 2, 14, 29]}, {"pre": [1, 7, 22, 16], "post": [1, 1, 22, 22]}, {"pre": [1, 11, 17, 17], "post": [1, 2, 16, 27]}], "B": [[24, 24, 19, 20, 9, 16, 2, 1], [4, 6, 10, 15, 5, 15, 15, 3]], "C": [[2, 0, 26, 18], [1, 0, 29, 15], [2, 0, 30, 14], [3, 2, 24, 17], [4, 0, 25, 16], [2, 0, 24, 20], [2, 3, 26, 15]]}
-    };
+    const DATA = {"10A2": {"n": 41, "regular": 32, "A": [{"pre": [1, 19, 12, 9], "post": [0, 1, 12, 28]}, {"pre": [0, 20, 11, 9], "post": [0, 2, 12, 27]}, {"pre": [3, 19, 13, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 17, 15, 5], "post": [0, 2, 12, 27]}, {"pre": [2, 21, 13, 5], "post": [0, 4, 9, 28]}, {"pre": [1, 22, 12, 6], "post": [0, 1, 11, 29]}, {"pre": [2, 18, 13, 8], "post": [0, 6, 11, 24]}, {"pre": [2, 20, 12, 7], "post": [1, 1, 15, 24]}, {"pre": [2, 15, 15, 9], "post": [0, 3, 10, 28]}, {"pre": [1, 16, 14, 10], "post": [0, 1, 15, 25]}, {"pre": [1, 17, 17, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 15, 15, 8], "post": [0, 2, 12, 27]}], "B": [[28, 18, 14, 21, 5, 17, 1, 0], [8, 13, 14, 22, 6, 15, 7, 0]], "C": [[0, 1, 15, 25], [0, 1, 22, 18], [0, 3, 19, 19], [0, 1, 14, 26], [0, 1, 17, 23], [0, 1, 18, 22], [0, 3, 20, 18]]}, "10A4": {"n": 46, "regular": 42, "A": [{"pre": [0, 18, 16, 12], "post": [0, 1, 13, 31]}, {"pre": [0, 14, 13, 19], "post": [0, 4, 12, 30]}, {"pre": [1, 11, 20, 13], "post": [1, 1, 21, 22]}, {"pre": [3, 8, 20, 14], "post": [0, 2, 16, 28]}, {"pre": [2, 10, 21, 13], "post": [1, 0, 20, 25]}, {"pre": [1, 13, 22, 9], "post": [1, 2, 19, 23]}, {"pre": [1, 11, 21, 13], "post": [1, 0, 22, 22]}, {"pre": [2, 12, 18, 14], "post": [1, 3, 16, 25]}, {"pre": [0, 6, 15, 25], "post": [0, 2, 11, 32]}, {"pre": [0, 7, 11, 27], "post": [0, 2, 14, 29]}, {"pre": [1, 7, 22, 16], "post": [1, 1, 22, 22]}, {"pre": [1, 11, 17, 17], "post": [1, 2, 16, 27]}], "B": [[24, 24, 19, 20, 9, 16, 2, 1], [4, 6, 10, 15, 5, 15, 15, 3]], "C": [[2, 0, 26, 18], [1, 0, 29, 15], [2, 0, 30, 14], [3, 2, 24, 17], [4, 0, 25, 16], [2, 0, 24, 20], [2, 3, 26, 15]]}};
     const D1_COMMENTS = [{"lop": "10A4", "hs": "Nguyễn Thành Tâm", "y_kien": "..,"}, {"lop": "10A4", "hs": "Nguyễn Trung Nhân", "y_kien": "Nội dung giúp em nhiều nhất là FORM phân tích tác phẩm văn học, vì FORM giúp em biết cách triển khai ý, tìm dẫn chứng và phân tích các chi tiết nghệ thuật trong tác phẩm. Nhờ đó, em có thể viết đoạn văn mạch lạc, đầy đủ ý và tự tin hơn khi làm bài Ngữ văn."}, {"lop": "10A4", "hs": "Quách Ngọc Hân", "y_kien": "biết cách học,soạn bài dễ hơn"}, {"lop": "10A4", "hs": "Trần Thị Duy Anh", "y_kien": "vì nó giúp em định hướng rõ trong bài tập"}, {"lop": "10A4", "hs": "Nguyễn Hữu Khánh", "y_kien": "cho soạn bài ít lại 1 chút"}, {"lop": "10A4", "hs": "Lê Trần Kim Ngọc", "y_kien": "From làm bài văn nghị luận vì nó rõ ràng rành mạch hợp lí"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Trình Trình", "y_kien": "Phần Viết vì có mở bài kết bài rất đa dạng"}, {"lop": "10A4", "hs": "Dương Phương Quyên", "y_kien": "Em không có ý kiến"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Phương Quyên", "y_kien": "Phần sau khi đọc"}, {"lop": "10A4", "hs": "Nguyễn Thị Mỹ Diệu", "y_kien": "Form bài viết"}, {"lop": "10A4", "hs": "Chau Sane Sô Rya", "y_kien": "Form bài viết mẫu.Vì nó giúp em ghi bài được và tốt hơn"}, {"lop": "10A4", "hs": "Ngô Thị Ngọc Hân", "y_kien": "Form phần bài viết giúp em nhiều nhất vì giúp em không bị bí ý khi viết và đầy đủ các đoạn hơn."}, {"lop": "10A4", "hs": "Nguyễn Ngọc Thư Kỷ", "y_kien": "biết cách học soạn bài dễ hơn"}, {"lop": "10A4", "hs": "Chau Phát Lợi", "y_kien": "Không có"}, {"lop": "10A4", "hs": "NGUYÊN PHÚC VINH", "y_kien": "Giúp viết được một câu trả lời chuẩn sát và đầy đủ ý nhất"}, {"lop": "10A4", "hs": "Hồ Quốc huy", "y_kien": "Phần có ma trận giúp giải quyết câu hỏi"}, {"lop": "10A4", "hs": "Lê Huỳnh Mai Khanh", "y_kien": "các mẫu phân chia dễ hiểu mình cần làm gì ở dạng đó vì có thể dễ dàng tiếp thu học tập dễ dàng làm bài ở đa số dạng bài"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Quy", "y_kien": "Dễ làm bài các dạng thông hiểu"}, {"lop": "10A4", "hs": "Nguyễn Hoàng Tuấn Khanh", "y_kien": "form bài văn"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Như Ý", "y_kien": "các form của bài viết"}, {"lop": "10A4", "hs": "Hồ Thành Phú", "y_kien": "Vì câu chữ của em không biểu đạt được hết í mà em muốn thêm vào câu trả lời"}, {"lop": "10A4", "hs": "Đinh Thanh Triều", "y_kien": "Mẫu viết vì nó có định hướng sẵn"}, {"lop": "10A4", "hs": "Vanh Ra Đin", "y_kien": "Các form Nghị luận xã hội và văn học"}, {"lop": "10A4", "hs": "Dương Hữu Nhân", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Nguyễn Thị Kim Ngọc", "y_kien": "viết đoạn văn, vì nó giúp em có thể triển khai ý rõ ràng,..."}, {"lop": "10A4", "hs": "Quang Nhã Thanh", "y_kien": "những form kết bài mở bài giúp em nhiều nhất trong form tập hướng dẫn"}, {"lop": "10A4", "hs": "Nguyễn Thiên Hữu", "y_kien": "phần hướng dẫn trả lời mẫu"}, {"lop": "10A4", "hs": "Hồ Cao Vinh", "y_kien": ".Vì Định hướng các câu trả lời cho các văn bản"}, {"lop": "10A4", "hs": "Chau Sâm Nang", "y_kien": "Những form mở bài kết bài và các form trả lời câu hỏi vì nó thuận giúp em định hướng để trả lời"}, {"lop": "10A4", "hs": "Ôn Trần Chí Nhân", "y_kien": "dễ đễ học bài"}, {"lop": "10A4", "hs": "Phạm Minh Tuyết", "y_kien": "các gợi ý form viết trước khi trả lời câu hỏi , phân chia giúp dễ hiểu hơn"}, {"lop": "10A4", "hs": "Quách Diệp Khang", "y_kien": "Các câu trl phần thông hiểu"}, {"lop": "10A4", "hs": "Trần Đình Lạc Thanh", "y_kien": "các from viết đoạn văn giúp em biết cách triển khai ý rõ ràng, đầy đủ và mạch lạc hơn"}, {"lop": "10A4", "hs": "Mai Thị Lan Anh", "y_kien": "phần sau khi đọc"}, {"lop": "10A4", "hs": "Nguyễn Cửu Hương Giang", "y_kien": "Các FORM viết đoạn văn giúp em biết cách triển khai ý rõ ràng, đầy đủ và mạch lạc hơn."}, {"lop": "10A4", "hs": "Nguỵ Gia Hân", "y_kien": "phân chia mẫu để hiểu cần lm gì ở bài đó ,để dễ dàng hc tập"}, {"lop": "10A4", "hs": "Trần Hoàng Phúc", "y_kien": "From bài tập"}, {"lop": "10A2", "hs": "Nguyễn Minh Khôi", "y_kien": "không biết"}, {"lop": "10A2", "hs": "Lê Hoàng An", "y_kien": "Nội dung form nhận biết và thông hiểu bởi nó giúp em có được dữ kiện cho các câu sau, giúp em làm văn phân tích chắc chắn hơn."}, {"lop": "10A4", "hs": "Trần Minh Đạt", "y_kien": "Viết mẫu vì có định hướng sẵn để mình biết đường mà làm tốt hơn"}, {"lop": "10A2", "hs": "Phạm Hồng Gia Hân", "y_kien": "Form trong các bài đọc hiểu giúp em nhiều nhất vì trước đây em không biết trả lời ra sao"}, {"lop": "10A2", "hs": "Bùi Quốc Nghiệm", "y_kien": "Form viết,định hướng câu và ý đỡ phải mất thời gian suy nghĩ nên đi bước đầu là gì"}, {"lop": "10A2", "hs": "Nguyễn Thị Bảo Yến", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Huỳnh Quốc kiệt", "y_kien": "Form trả lời câu hỏi thông hiểu. Vì giúp em biết viết như thế nào"}, {"lop": "10A2", "hs": "Phạm Thị Hồng Xuân", "y_kien": "form có thể giúp em làm được bài, không còn phụ thuộc vào văn mẫu trên mạng nữa"}, {"lop": "10A2", "hs": "Chau Lâm Ngọc Nga", "y_kien": "form viết văn và mẫu dẫn chứng, vì dễ hiểu , dễ nhớ và dễ áp dụng"}, {"lop": "10A2", "hs": "Hà Mỹ Duyên", "y_kien": "Rất nhiều nội dung và Form trong taoaj hướng dẫn đã giúp em hiểu và biết trả lời câu hỏi trong bài."}, {"lop": "10A2", "hs": "Phạm Huỳnh Bích Ngọc", "y_kien": "Form câu trả lời thông hiểu, vì có cách hướng dẫn dễ hiểu giúp em biết cách trả lời 1 cách chính xác"}, {"lop": "10A2", "hs": "Chau Việt Hoàng Long", "y_kien": "Dàn ý , các bài mẫu phần viết"}, {"lop": "10A2", "hs": "Nguyễn Văn Khánh", "y_kien": "Form chỗ viết đoạn và các form bài viết giúp em nhiều nhất. Vì nó giúp em có ý để làm văn và biết thêm ý đúng không lạc đề"}, {"lop": "10A2", "hs": "Nguyễn Huỳnh Minh Nhựt", "y_kien": "Form viết đoạn vì nó giúp em viết nhiều hơn biết tự điều chỉnh vag chỉnh sửa"}, {"lop": "10A2", "hs": "Võ Trung Kiên", "y_kien": "Không có ý kiến gì"}, {"lop": "10A2", "hs": "Lê Quốc Bảo", "y_kien": "Phần hướng dẫn chia bước và tự kiểm tra giúp em nhiều nhất vì dễ biết nên làm gì trước, tránh học lan man."}];
-    const D2_COMMENTS = [{"lop": "10A4", "hs": "Nguyễn Thành Tâm", "y_kien": "..,"}, {"lop": "10A4", "hs": "Nguyễn Trung Nhân", "y_kien": "Em mong thầy/cô bổ sung thêm nhiều văn mẫu, FORM phân tích cụ thể cho từng dạng đề và hướng dẫn cách tìm ý, triển khai luận điểm. Đồng thời, có thêm bài tập thực hành kèm đáp án để em dễ hiểu, ghi nhớ và vận dụng tốt hơn khi tự học Ngữ văn."}, {"lop": "10A4", "hs": "Quách Ngọc Hân", "y_kien": "không,em không gặp bất lợi"}, {"lop": "10A4", "hs": "Nguyễn Hữu Khánh", "y_kien": "hiện ổn"}, {"lop": "10A4", "hs": "Lê Trần Kim Ngọc", "y_kien": "Em nghĩ thầy cô nên ghi rõ những from khó hiểu trong bài tại nhiều khi còn nhiều from chưa rõ lắm ạ"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Trình Trình", "y_kien": "Em thấy ổn rồi không cần điều chỉnh gì nữa ạ"}, {"lop": "10A4", "hs": "Dương Phương Quyên", "y_kien": "Em hông muốn em thấy vậy là đc rồi"}, {"lop": "10A4", "hs": "Chau Sane Sô Rya", "y_kien": "Bổ sung trang số dòng để ghi nhiều hơn"}, {"lop": "10A4", "hs": "Ngô Thị Ngọc Hân", "y_kien": "Em thấy việc điều chỉnh và bổ sung hiện tại đã ổn để việc tự học thuận lợi."}, {"lop": "10A4", "hs": "Chau Phát Lợi", "y_kien": "Không có"}, {"lop": "10A4", "hs": "NGUYÊN PHÚC VINH", "y_kien": "Không cần thiết"}, {"lop": "10A4", "hs": "Hồ Quốc huy", "y_kien": "Em thấy như thế ổn rồI nếu được có thể thêm một số ý ở chỗ trống"}, {"lop": "10A4", "hs": "Lê Huỳnh Mai Khanh", "y_kien": "Em mong thầy/cô có thêm bảng tóm tắt hoặc ví dụ mẫu theo từng dạng kèm các bước làm cụ thể để việc tự học ở nhà dễ dàng hơn"}, {"lop": "10A4", "hs": "Huỳnh Hồ Ngọc Yến", "y_kien": "Luyện đề nhiều hơn và chỉnh sửa"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Quy", "y_kien": "Cho nhiều bài thực hành giảm bớt lý thuyết"}, {"lop": "10A4", "hs": "Nguyễn Hoàng Tuấn Khanh", "y_kien": "sao cũng được"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Như Ý", "y_kien": "em muốn có thêm các bài tập để luyện đề trên mạng hơn"}, {"lop": "10A4", "hs": "Hồ Thành Phú", "y_kien": "Em thấy thầy cô nên in ra các form để em dễ dàng hơn trong việc làm bài"}, {"lop": "10A4", "hs": "Đinh Thanh Triều", "y_kien": "Hướng dẫn cụ thể và dễ hiểu hơn"}, {"lop": "10A4", "hs": "Dương Hữu Nhân", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Nguyễn Thị Kim Ngọc", "y_kien": "bổ sung thêm ví dụ mẫu"}, {"lop": "10A4", "hs": "Hồ Cao Vinh", "y_kien": "Form cho tụi thực hiện theo"}, {"lop": "10A4", "hs": "Chau Sâm Nang", "y_kien": "Cô tận tâm với học sinh không ý kiến"}, {"lop": "10A4", "hs": "Ôn Trần Chí Nhân", "y_kien": "em cảm thấy rất ổn khi đã học thêm from"}, {"lop": "10A4", "hs": "Phạm Minh Tuyết", "y_kien": "thầy cô nên thêm bảng tóm tắt hoặc ví dụ mẫu theo từng dạng kèm các bước làm cụ thể để việc tự học ở nhà dễ dàng hơn"}, {"lop": "10A4", "hs": "Quách Diệp Khang", "y_kien": "em thấy như vậy là tốt rồi ạ"}, {"lop": "10A4", "hs": "Trần Đình Lạc Thanh", "y_kien": "bổ sung thêm ví dụ và hướng dẫn ngắn gọn , dễ hiểu hơn"}, {"lop": "10A4", "hs": "Mai Thị Lan Anh", "y_kien": "dạ em thấy vậy ổn roi cô"}, {"lop": "10A4", "hs": "Nguyễn Cửu Hương Giang", "y_kien": "bổ sung thêm ví dụ mẫu và hướng dẫn ngắn gọn, dễ hiểu hơnem"}, {"lop": "10A4", "hs": "Nguỵ Gia Hân", "y_kien": "thầy cô thêm tóm tắt hoặc ví dụ mẫu theo từng dạng kèm bước lm cụ thể"}, {"lop": "10A4", "hs": "Trần Hoàng Phúc", "y_kien": "Thầy cô cho học sinh from"}, {"lop": "10A2", "hs": "Nguyễn Minh Khôi", "y_kien": "không biết"}, {"lop": "10A2", "hs": "Lê Hoàng An", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Trần Minh Đạt", "y_kien": "Dạ em thấy như vậy là ổn rồi ạ"}, {"lop": "10A2", "hs": "Phạm Hồng Gia Hân", "y_kien": "Không ạ"}, {"lop": "10A2", "hs": "Bùi Quốc Nghiệm", "y_kien": "Không có ý muốn"}, {"lop": "10A2", "hs": "Nguyễn Thị Bảo Yến", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Huỳnh Quốc kiệt", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Chau Lâm Ngọc Nga", "y_kien": "cho đề mẫu để thực hành làm"}, {"lop": "10A2", "hs": "Phạm Huỳnh Bích Ngọc", "y_kien": "không ạ"}, {"lop": "10A2", "hs": "Võ Trung Kiên", "y_kien": "Không có ý kiến gì"}, {"lop": "10A2", "hs": "Lê Quốc Bảo", "y_kien": "Em mong thầy/cô thêm 1 ví dụ đã điền mẫu cho mỗi FORM và rút gọn giải thích thành gạch đầu dòng để dễ tra cứu."}];
+    const D2_COMMENTS = [{"lop": "10A4", "hs": "Nguyễn Thành Tâm", "y_kien": "..,"}, {"lop": "10A4", "hs": "Nguyễn Trung Nhân", "y_kien": "Em mong thầy/cô bổ sung thêm nhiều văn mẫu, FORM phân tích cụ thể cho từng dạng đề và hướng dẫn cách tìm ý, triển khai luận điểm. Đồng thời, có thêm bài tập thực hành kèm đáp án để em dễ hiểu, ghi nhớ và vận dụng tốt hơn khi tự học Ngữ văn."}, {"lop": "10A4", "hs": "Quách Ngọc Hân", "y_kien": "không,em không gặp bất lợi"}, {"lop": "10A4", "hs": "Nguyễn Hữu Khánh", "y_kien": "hiện ổn"}, {"lop": "10A4", "hs": "Lê Trần Kim Ngọc", "y_kien": "Em nghĩ thầy cô nên ghi rõ những from khó hiểu trong bài tại nhiều khi còn nhiều from chưa rõ lắm ạ"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Trình Trình", "y_kien": "Em thấy ổn rồi không cần điều chỉnh gì nữa ạ"}, {"lop": "10A4", "hs": "Dương Phương Quyên", "y_kien": "Em hông muốn em thấy vậy là đc rồi"}, {"lop": "10A4", "hs": "Chau Sane Sô Rya", "y_kien": "Bổ sung trang số dòng để ghi nhiều hơn"}, {"lop": "10A4", "hs": "Ngô Thị Ngọc Hân", "y_kien": "Em thấy việc điều chỉnh và bổ sung hiện tại đã ổn để việc tự học thuận lợi."}, {"lop": "10A4", "hs": "Chau Phát Lợi", "y_kien": "Không có"}, {"lop": "10A4", "hs": "NGUYÊN PHÚC VINH", "y_kien": "Không cần thiết"}, {"lop": "10A4", "hs": "Hồ Quốc huy", "y_kien": "Em thấy như thế ổn rồI nếu được có thể thêm một số ý ở chỗ trống"}, {"lop": "10A4", "hs": "Lê Huỳnh Mai Khanh", "y_kien": "Em mong thầy/cô có thêm bảng tóm tắt hoặc ví dụ mẫu theo từng dạng kèm các bước làm cụ thể để việc tự học ở nhà dễ dàng hơn"}, {"lop": "10A4", "hs": "Huỳnh Hồ Ngọc Yến", "y_kien": "Luyện đề nhiều hơn và chỉnh sửa"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Quy", "y_kien": "Cho nhiều bài thực hành giảm bớt lý thuyết"}, {"lop": "10A4", "hs": "Nguyễn Hoàng Tuấn Khanh", "y_kien": "sao cũng được"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Như Ý", "y_kien": "em muốn có thêm các bài tập để luyện đề trên mạng hơn"}, {"lop": "10A4", "hs": "Hồ Thành Phú", "y_kien": "Em thấy thầy cô nên in ra các form để em dễ dàng hơn trong việc làm bài"}, {"lop": "10A4", "hs": "Đinh Thanh Triều", "y_kien": "Hướng dẫn cụ thể và dễ hiểu hơn"}, {"lop": "10A4", "hs": "Dương Hữu Nhân", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Nguyễn Thị Kim Ngọc", "y_kien": "bổ sung thêm ví dụ mẫu"}, {"lop": "10A4", "hs": "Hồ Cao Vinh", "y_kien": "Form cho tụi thực hiện theo"}, {"lop": "10A4", "hs": "Chau Sâm Nang", "y_kien": "Cô tận tâm với học sinh không ý kiến"}, {"lop": "10A4", "hs": "Ôn Trần Chí Nhân", "y_kien": "em cảm thấy rất ổn khi đã học thêm from"}, {"lop": "10A4", "hs": "Phạm Minh Tuyết", "y_kien": "thầy cô nên thêm bảng tóm tắt hoặc ví dụ mẫu theo từng dạng kèm các bước làm cụ thể để việc tự học ở nhà dễ dàng hơn"}, {"lop": "10A4", "hs": "Quách Diệp Khang", "y_kien": "em thấy như vậy là tốt rồi ạ"}, {"lop": "10A4", "hs": "Trần Đình Lạc Thanh", "y_kien": "bổ sung thêm ví dụ và hướng dẫn ngắn gọn , dễ hiểu hơn"}, {"lop": "10A4", "hs": "Mai Thị Lan Anh", "y_kien": "dạ em thấy vậy ổn roi cô"}, {"lop": "10A4", "hs": "Nguyễn Cửu Hương Giang", "y_kien": "bổ sung thêm ví dụ mẫu và hướng gọn, dễ hiểu hơnem"}, {"lop": "10A4", "hs": "Nguỵ Gia Hân", "y_kien": "thầy cô thêm tóm tắt hoặc ví dụ mẫu theo từng dạng kèm bước lm cụ thể"}, {"lop": "10A4", "hs": "Trần Hoàng Phúc", "y_kien": "Thầy cô cho học sinh from"}, {"lop": "10A2", "hs": "Nguyễn Minh Khôi", "y_kien": "không biết"}, {"lop": "10A2", "hs": "Lê Hoàng An", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Trần Minh Đạt", "y_kien": "Dạ em thấy như vậy là ổn rồi ạ"}, {"lop": "10A2", "hs": "Phạm Hồng Gia Hân", "y_kien": "Không ạ"}, {"lop": "10A2", "hs": "Bùi Quốc Nghiệm", "y_kien": "Không có ý muốn"}, {"lop": "10A2", "hs": "Nguyễn Thị Bảo Yến", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Huỳnh Quốc kiệt", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Chau Lâm Ngọc Nga", "y_kien": "cho đề mẫu để thực hành làm"}, {"lop": "10A2", "hs": "Phạm Huỳnh Bích Ngọc", "y_kien": "không ạ"}, {"lop": "10A2", "hs": "Võ Trung Kiên", "y_kien": "Không có ý kiến gì"}, {"lop": "10A2", "hs": "Lê Quốc Bảo", "y_kien": "Em mong thầy/cô thêm 1 ví dụ đã điền mẫu cho mỗi FORM và rút gọn giải thích thành gạch đầu dòng để dễ tra cứu."}];
 
     const ITEM_LABELS_A = [
       "A1. Tự xác định yêu cầu chuẩn bị bài",
@@ -325,6 +467,12 @@
         C: lopA2.C.map((c, i) => add([c, lopA4.C[i]]))
       };
 
+      function getScopeData(mode) {
+        if (mode === "10A2") return lopA2;
+        if (mode === "10A4") return lopA4;
+        return tongHop;
+      }
+
       function stats(d, start = 0, end = 12) {
         const items = d.A.slice(start, end);
         const pre = add(items.map(a => a.pre));
@@ -339,6 +487,309 @@
         };
       }
 
+      function shadeHex(hex, percent) {
+        const num = parseInt(hex.replace("#", ""), 16);
+        const amt = Math.round(2.55 * percent);
+        const R = Math.max(0, Math.min(255, (num >> 16) + amt));
+        const G = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amt));
+        const B = Math.max(0, Math.min(255, (num & 0x0000ff) + amt));
+        return "#" + ((1 << 24) + (R << 16) + (G << 8) + B).toString(16).slice(1);
+      }
+
+      function draw3DBox(ctx, proj, x0, z0, w, d, h, baseHex) {
+        const p = [
+          proj(x0, 0, z0),
+          proj(x0 + w, 0, z0),
+          proj(x0 + w, 0, z0 + d),
+          proj(x0, 0, z0 + d),
+          proj(x0, h, z0),
+          proj(x0 + w, h, z0),
+          proj(x0 + w, h, z0 + d),
+          proj(x0, h, z0 + d)
+        ];
+
+        const frontColor = shadeHex(baseHex, 6);
+        const sideColor = shadeHex(baseHex, -22);
+        const topColor = shadeHex(baseHex, 24);
+
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.10)";
+        ctx.beginPath();
+        ctx.moveTo(p[0].x, p[0].y);
+        ctx.lineTo(p[1].x + 8, p[1].y + 4);
+        ctx.lineTo(p[2].x + 12, p[2].y + 6);
+        ctx.lineTo(p[3].x + 6, p[3].y + 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = sideColor;
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.25)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(p[1].x, p[1].y);
+        ctx.lineTo(p[2].x, p[2].y);
+        ctx.lineTo(p[6].x, p[6].y);
+        ctx.lineTo(p[5].x, p[5].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = frontColor;
+        ctx.beginPath();
+        ctx.moveTo(p[0].x, p[0].y);
+        ctx.lineTo(p[1].x, p[1].y);
+        ctx.lineTo(p[5].x, p[5].y);
+        ctx.lineTo(p[4].x, p[4].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = topColor;
+        ctx.beginPath();
+        ctx.moveTo(p[4].x, p[4].y);
+        ctx.lineTo(p[5].x, p[5].y);
+        ctx.lineTo(p[6].x, p[6].y);
+        ctx.lineTo(p[7].x, p[7].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        return p;
+      }
+
+      function attach3DRotator(canvas, renderFn, initYaw = -0.52) {
+        let yaw = initYaw;
+        let dragging = false;
+        let lastX = 0;
+
+        const paint = () => {
+          const dpr = window.devicePixelRatio || 1;
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(220, rect.width || 300);
+          const h = Math.max(180, rect.height || 220);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          const ctx = canvas.getContext("2d");
+          ctx.scale(dpr, dpr);
+          renderFn(ctx, w, h, yaw);
+        };
+
+        canvas.addEventListener("pointerdown", e => {
+          dragging = true;
+          lastX = e.clientX;
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener("pointermove", e => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          lastX = e.clientX;
+          yaw += dx * 0.012;
+          paint();
+        });
+        canvas.addEventListener("pointerup", () => { dragging = false; });
+        canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+        return paint;
+      }
+
+      const repaintList = [];
+
+      function render3DGroups(mode) {
+        const container = document.getElementById("grid3dGroups");
+        if (!container) return;
+        const d = getScopeData(mode);
+        const groups = [stats(d, 0, 4), stats(d, 4, 8), stats(d, 8, 12), stats(d, 0, 12)];
+
+        container.innerHTML = groups.map((g, idx) => `
+          <div class="card-3d">
+            <div class="card-3d-title">${labels[idx]}</div>
+            <div class="card-3d-gain">Tăng +${fmt(g.gain)} điểm (${fmt(g.before)} → ${fmt(g.after)})</div>
+            <div class="canvas-3d-wrap">
+              <canvas id="c3d_group_${idx}"></canvas>
+            </div>
+          </div>
+        `).join("");
+
+        while (repaintList.length > 2) {
+          repaintList.pop();
+        }
+
+        groups.forEach((g, idx) => {
+          const cvs = document.getElementById(`c3d_group_${idx}`);
+          const painter = attach3DRotator(cvs, (ctx, w, h, yaw) => {
+            ctx.clearRect(0, 0, w, h);
+
+            const pitch = 0.42;
+            const scaleY = 34;
+            const cx = w * 0.5;
+            const cy = h * 0.78;
+
+            const proj = (x, y, z) => {
+              const rx = x * Math.cos(yaw) - z * Math.sin(yaw);
+              const rz = x * Math.sin(yaw) + z * Math.cos(yaw);
+              return {
+                x: cx + rx,
+                y: cy - y * scaleY + rz * Math.sin(pitch) * 0.65
+              };
+            };
+
+            const floorPts = [
+              proj(-72, 0, -34),
+              proj(72, 0, -34),
+              proj(72, 0, 34),
+              proj(-72, 0, 34)
+            ];
+            ctx.fillStyle = "#f1f5f9";
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            floorPts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            [1, 2, 3, 4].forEach(tick => {
+              const a = proj(-72, tick, 34);
+              const b = proj(72, tick, 34);
+              ctx.strokeStyle = tick === 4 ? "rgba(15, 118, 110, 0.35)" : "rgba(148, 163, 184, 0.28)";
+              ctx.setLineDash([3, 3]);
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              ctx.fillStyle = "#64748b";
+              ctx.font = "11px sans-serif";
+              ctx.fillText(tick.toFixed(0), a.x - 16, a.y + 4);
+            });
+
+            const pBefore = draw3DBox(ctx, proj, -44, -11, 28, 22, g.before, "#94a3b8");
+            const pAfter = draw3DBox(ctx, proj, 16, -11, 28, 22, g.after, "#0f766e");
+
+            ctx.fillStyle = "#334155";
+            ctx.font = "bold 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(fmt(g.before), (pBefore[4].x + pBefore[6].x) / 2, pBefore[4].y - 8);
+
+            ctx.fillStyle = "#0f766e";
+            ctx.fillText(fmt(g.after), (pAfter[4].x + pAfter[6].x) / 2, pAfter[4].y - 8);
+
+            ctx.fillStyle = "#475569";
+            ctx.font = "11.5px sans-serif";
+            ctx.fillText("Trước", (pBefore[0].x + pBefore[2].x) / 2, h - 10);
+            ctx.fillText("Hiện nay", (pAfter[0].x + pAfter[2].x) / 2, h - 10);
+          });
+          repaintList.push(painter);
+          painter();
+        });
+      }
+
+      function initSecondary3DCharts() {
+        const cNames = ["C1 FORM", "C2 Bản đồ", "C3 Bài mẫu", "C4 Nguồn số", "C5 AI", "C6 Tự kiểm", "C7 Khối lượng"];
+        const cvsC = document.getElementById("canvas3dC");
+        if (cvsC) {
+          const paintC = attach3DRotator(cvsC, (ctx, w, h, yaw) => {
+            ctx.clearRect(0, 0, w, h);
+            const d = getScopeData(document.getElementById("classFilter")?.value || "all");
+            const vals = d.C.map(row => pct(row[2] + row[3], sum(row)));
+
+            const pitch = 0.4;
+            const scaleY = 1.25;
+            const cx = w * 0.5;
+            const cy = h * 0.82;
+            const span = Math.min(w * 0.78, 420);
+            const step = span / vals.length;
+            const boxW = Math.max(14, step * 0.55);
+
+            const proj = (x, y, z) => {
+              const rx = x * Math.cos(yaw) - z * Math.sin(yaw);
+              const rz = x * Math.sin(yaw) + z * Math.cos(yaw);
+              return { x: cx + rx, y: cy - y * scaleY + rz * Math.sin(pitch) * 0.6 };
+            };
+
+            const floor = [proj(-span / 2 - 14, 0, -18), proj(span / 2 + 14, 0, -18), proj(span / 2 + 14, 0, 18), proj(-span / 2 - 14, 0, 18)];
+            ctx.fillStyle = "#f1f5f9";
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.beginPath();
+            floor.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            vals.forEach((v, idx) => {
+              const xCenter = -span / 2 + (idx + 0.5) * step;
+              const topPts = draw3DBox(ctx, proj, xCenter - boxW / 2, -boxW / 2, boxW, boxW, v, "#0d9488");
+              ctx.fillStyle = "#0f172a";
+              ctx.font = "bold 10.5px sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText(Math.round(v) + "%", (topPts[4].x + topPts[6].x) / 2, topPts[4].y - 6);
+              ctx.fillStyle = "#475569";
+              ctx.font = "10px sans-serif";
+              ctx.fillText(cNames[idx].split(" ")[0], (topPts[0].x + topPts[2].x) / 2, h - 8);
+            });
+          }, -0.45);
+          repaintList.unshift(paintC);
+          paintC();
+        }
+
+        const bNames = ["B1 Chưa rõ hướng", "B2 Tìm dẫn chứng", "B3 Phân tích/sắp xếp", "B4 Phụ thuộc mẫu", "B5 Kiểm chứng mạng", "B6 Tự sửa lỗi"];
+        const cvsB = document.getElementById("canvas3dB");
+        if (cvsB) {
+          const paintB = attach3DRotator(cvsB, (ctx, w, h, yaw) => {
+            ctx.clearRect(0, 0, w, h);
+            const d = getScopeData(document.getElementById("classFilter")?.value || "all");
+            const preB = d.B[0].slice(0, 6);
+            const postB = d.B[1].slice(0, 6);
+            const maxVal = Math.max(10, ...preB, ...postB);
+
+            const pitch = 0.4;
+            const scaleY = 115 / maxVal;
+            const cx = w * 0.5;
+            const cy = h * 0.82;
+            const span = Math.min(w * 0.78, 420);
+            const step = span / 6;
+            const bw = Math.max(9, step * 0.34);
+
+            const proj = (x, y, z) => {
+              const rx = x * Math.cos(yaw) - z * Math.sin(yaw);
+              const rz = x * Math.sin(yaw) + z * Math.cos(yaw);
+              return { x: cx + rx, y: cy - y * scaleY + rz * Math.sin(pitch) * 0.6 };
+            };
+
+            const floor = [proj(-span / 2 - 14, 0, -20), proj(span / 2 + 14, 0, -20), proj(span / 2 + 14, 0, 20), proj(-span / 2 - 14, 0, 20)];
+            ctx.fillStyle = "#f1f5f9";
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.beginPath();
+            floor.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            for (let i = 0; i < 6; i++) {
+              const center = -span / 2 + (i + 0.5) * step;
+              const p1 = draw3DBox(ctx, proj, center - bw - 2, -bw / 2, bw, bw, preB[i], "#94a3b8");
+              const p2 = draw3DBox(ctx, proj, center + 2, -bw / 2, bw, bw, postB[i], "#0f766e");
+              ctx.fillStyle = "#334155";
+              ctx.font = "bold 9.5px sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText(preB[i], (p1[4].x + p1[6].x) / 2, p1[4].y - 5);
+              ctx.fillStyle = "#0f766e";
+              ctx.fillText(postB[i], (p2[4].x + p2[6].x) / 2, p2[4].y - 5);
+              ctx.fillStyle = "#475569";
+              ctx.fillText(bNames[i].split(" ")[0], (p1[0].x + p2[2].x) / 2, h - 8);
+            }
+          }, -0.45);
+          repaintList.unshift(paintB);
+          paintB();
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        repaintList.forEach(fn => fn());
+      });
+
       function createTable(headers, rows) {
         return `
           <div style="overflow-x:auto">
@@ -351,35 +802,6 @@
               </tbody>
             </table>
           </div>
-        `;
-      }
-
-      function drawBar(value, color) {
-        const widthPct = Math.max(0, Math.min(100, (value / 4) * 100));
-        return `
-          <div style="background:#e2e8f0;border-radius:5px;height:24px;margin:5px 0;overflow:hidden">
-            <div style="height:24px;width:${widthPct}%;background:${color};color:white;font-weight:bold;text-align:right;padding-right:8px">
-              ${fmt(value)}
-            </div>
-          </div>
-        `;
-      }
-
-      function createChart(groups) {
-        return `
-          <p>
-            <span style="color:#64748b">■ Trước áp dụng (hồi tưởng)</span>
-            &nbsp;&nbsp;
-            <span style="color:#0f766e">■ Hiện nay</span>
-          </p>
-          ${groups.map((g, i) => `
-            <div style="margin:18px 0">
-              <strong>${labels[i]}</strong>
-              ${drawBar(g.before, "#94a3b8")}
-              ${drawBar(g.after, "#0f766e")}
-              <small>Mức tăng: +${fmt(g.gain)} điểm</small>
-            </div>
-          `).join("")}
         `;
       }
 
@@ -421,7 +843,6 @@
               <p style="margin:0">${nhanXetRieng}</p>
             </div>
             <h3>1. Kết quả theo nhóm năng lực</h3>
-            ${createChart(groups)}
             ${createTable(
               ["Nhóm chỉ báo", "Cặp hợp lệ", "Trước", "Hiện nay", "Mức tăng"],
               [...groups, total].map((g, i) => [labels[i], g.n, fmt(g.before), fmt(g.after), "+" + fmt(g.gain)])
@@ -570,10 +991,16 @@
         `;
       }
 
-      if (selectEl) {
-        selectEl.addEventListener("change", () => renderDetail(selectEl.value));
+      function refreshAll(mode) {
+        renderDetail(mode);
+        render3DGroups(mode);
+        initSecondary3DCharts();
       }
-      renderDetail("all");
+
+      if (selectEl) {
+        selectEl.addEventListener("change", () => refreshAll(selectEl.value));
+      }
+      refreshAll("all");
 
       const commentsBox = document.getElementById("openCommentsBox");
       if (commentsBox) {
