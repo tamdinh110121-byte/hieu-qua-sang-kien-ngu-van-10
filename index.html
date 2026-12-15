@@ -1,3 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo khảo sát sáng kiến Ngữ văn 10 - GV: Đinh Thị Thanh Tâm</title>
+  <style>
+    :root {
+      --bg: #f3f6f7;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #e6f4f1;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #ffffff;
+      padding: 38px 20px;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    nav .wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background: var(--accent);
+    }
+
+    .filter-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px 52px;
+    }
+
+    section { margin-bottom: 32px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .highlight-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid #0f766e;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+
+    .highlight-box h3 {
+      margin-top: 0;
+      color: #115e59;
+    }
+
+    h2 { margin-top: 0; color: var(--primary-dark); }
+    h3 { margin-top: 22px; margin-bottom: 10px; color: var(--ink); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th { background: #f1f5f9; font-weight: 700; }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--primary-dark); }
+
+    .opinion-card {
+      background: #f8fafc;
+      border-left: 4px solid #0f766e;
+      padding: 10px 14px;
+      margin: 8px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+    }
+
+    .opinion-meta {
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      nav { display: none; }
+      body { background: #fff; }
+      .panel { box-shadow: none; border-color: #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+
+  <header></header>
+
+  <nav>
+    <div class="wrap">
+      <div class="nav-links">
+        <a href="#tong-quan">TỔNG QUAN CHI TIẾT</a>
+        <a href="#y-kien-mo">Ý KIẾN BỔ SUNG (D1, D2)</a>
+      </div>
+      <div class="filter-box">
+        <label for="classFilter"><strong>Lọc dữ liệu chi tiết:</strong></label>
+        <select id="classFilter">
+          <option value="all">Tổng hợp cả hai lớp (87 HS)</option>
+          <option value="10A2">Lớp 10A2 (41 HS)</option>
+          <option value="10A4">Lớp 10A4 (46 HS)</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="tong-quan" class="panel">
+      <h2>TỔNG QUAN KẾT QUẢ KHẢO SÁT CHI TIẾT (THANG ĐO 1–4, LOẠI BỎ "K")</h2>
+      <p id="summaryText">Đang tải dữ liệu...</p>
+      <div id="detailTables"></div>
+    </section>
+
+    <section id="y-kien-mo" class="panel">
+      <h2>PHẦN D: TỔNG HỢP Ý KIẾN BỔ SUNG CỦA HỌC SINH (D1 &amp; D2)</h2>
+      <p>Các phản hồi tiêu biểu từ học sinh hai lớp 10A2 và 10A4 (đã lược bỏ các mục trống hoặc không có ý kiến):</p>
+      <div id="openCommentsBox"></div>
+    </section>
+  </main>
+
+  <script>
+    const DATA = {
+      "10A2": {"n": 41, "regular": 32, "A": [{"pre": [1, 19, 12, 9], "post": [0, 1, 12, 28]}, {"pre": [0, 20, 11, 9], "post": [0, 2, 12, 27]}, {"pre": [3, 19, 13, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 17, 15, 5], "post": [0, 2, 12, 27]}, {"pre": [2, 21, 13, 5], "post": [0, 4, 9, 28]}, {"pre": [1, 22, 12, 6], "post": [0, 1, 11, 29]}, {"pre": [2, 18, 13, 8], "post": [0, 6, 11, 24]}, {"pre": [2, 20, 12, 7], "post": [1, 1, 15, 24]}, {"pre": [2, 15, 15, 9], "post": [0, 3, 10, 28]}, {"pre": [1, 16, 14, 10], "post": [0, 1, 15, 25]}, {"pre": [1, 17, 17, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 15, 15, 8], "post": [0, 2, 12, 27]}], "B": [[28, 18, 14, 21, 5, 17, 1, 0], [8, 13, 14, 22, 6, 15, 7, 0]], "C": [[0, 1, 15, 25], [0, 1, 22, 18], [0, 3, 19, 19], [0, 1, 14, 26], [0, 1, 17, 23], [0, 1, 18, 22], [0, 3, 20, 18]]},
+      "10A4": {"n": 46, "regular": 42, "A": [{"pre": [0, 18, 16, 12], "post": [0, 1, 13, 31]}, {"pre": [0, 14, 13, 19], "post": [0, 4, 12, 30]}, {"pre": [1, 11, 20, 13], "post": [1, 1, 21, 22]}, {"pre": [3, 8, 20, 14], "post": [0, 2, 16, 28]}, {"pre": [2, 10, 21, 13], "post": [1, 0, 20, 25]}, {"pre": [1, 13, 22, 9], "post": [1, 2, 19, 23]}, {"pre": [1, 11, 21, 13], "post": [1, 0, 22, 22]}, {"pre": [2, 12, 18, 14], "post": [1, 3, 16, 25]}, {"pre": [0, 6, 15, 25], "post": [0, 2, 11, 32]}, {"pre": [0, 7, 11, 27], "post": [0, 2, 14, 29]}, {"pre": [1, 7, 22, 16], "post": [1, 1, 22, 22]}, {"pre": [1, 11, 17, 17], "post": [1, 2, 16, 27]}], "B": [[24, 24, 19, 20, 9, 16, 2, 1], [4, 6, 10, 15, 5, 15, 15, 3]], "C": [[2, 0, 26, 18], [1, 0, 29, 15], [2, 0, 30, 14], [3, 2, 24, 17], [4, 0, 25, 16], [2, 0, 24, 20], [2, 3, 26, 15]]}
+    };
+
+    const D1_COMMENTS = [{"lop": "10A4", "hs": "Nguyễn Thành Tâm", "y_kien": "..,"}, {"lop": "10A4", "hs": "Nguyễn Trung Nhân", "y_kien": "Nội dung giúp em nhiều nhất là FORM phân tích tác phẩm văn học, vì FORM giúp em biết cách triển khai ý, tìm dẫn chứng và phân tích các chi tiết nghệ thuật trong tác phẩm. Nhờ đó, em có thể viết đoạn văn mạch lạc, đầy đủ ý và tự tin hơn khi làm bài Ngữ văn."}, {"lop": "10A4", "hs": "Quách Ngọc Hân", "y_kien": "biết cách học,soạn bài dễ hơn"}, {"lop": "10A4", "hs": "Trần Thị Duy Anh", "y_kien": "vì nó giúp em định hướng rõ trong bài tập"}, {"lop": "10A4", "hs": "Nguyễn Hữu Khánh", "y_kien": "cho soạn bài ít lại 1 chút"}, {"lop": "10A4", "hs": "Lê Trần Kim Ngọc", "y_kien": "From làm bài văn nghị luận vì nó rõ ràng rành mạch hợp lí"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Trình Trình", "y_kien": "Phần Viết vì có mở bài kết bài rất đa dạng"}, {"lop": "10A4", "hs": "Dương Phương Quyên", "y_kien": "Em không có ý kiến"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Phương Quyên", "y_kien": "Phần sau khi đọc"}, {"lop": "10A4", "hs": "Nguyễn Thị Mỹ Diệu", "y_kien": "Form bài viết"}, {"lop": "10A4", "hs": "Chau Sane Sô Rya", "y_kien": "Form bài viết mẫu.Vì nó giúp em ghi bài được và tốt hơn"}, {"lop": "10A4", "hs": "Ngô Thị Ngọc Hân", "y_kien": "Form phần bài viết giúp em nhiều nhất vì giúp em không bị bí ý khi viết và đầy đủ các đoạn hơn."}, {"lop": "10A4", "hs": "Nguyễn Ngọc Thư Kỷ", "y_kien": "biết cách học soạn bài dễ hơn"}, {"lop": "10A4", "hs": "Chau Phát Lợi", "y_kien": "Không có"}, {"lop": "10A4", "hs": "NGUYÊN PHÚC VINH", "y_kien": "Giúp viết được một câu trả lời chuẩn sát và đầy đủ ý nhất"}, {"lop": "10A4", "hs": "Hồ Quốc huy", "y_kien": "Phần có ma trận giúp giải quyết câu hỏi"}, {"lop": "10A4", "hs": "Lê Huỳnh Mai Khanh", "y_kien": "các mẫu phân chia dễ hiểu mình cần làm gì ở dạng đó vì có thể dễ dàng tiếp thu học tập dễ dàng làm bài ở đa số dạng bài"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Quy", "y_kien": "Dễ làm bài các dạng thông hiểu"}, {"lop": "10A4", "hs": "Nguyễn Hoàng Tuấn Khanh", "y_kien": "form bài văn"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Như Ý", "y_kien": "các form của bài viết"}, {"lop": "10A4", "hs": "Hồ Thành Phú", "y_kien": "Vì câu chữ của em không biểu đạt được hết í mà em muốn thêm vào câu trả lời"}, {"lop": "10A4", "hs": "Đinh Thanh Triều", "y_kien": "Mẫu viết vì nó có định hướng sẵn"}, {"lop": "10A4", "hs": "Vanh Ra Đin", "y_kien": "Các form Nghị luận xã hội và văn học"}, {"lop": "10A4", "hs": "Dương Hữu Nhân", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Nguyễn Thị Kim Ngọc", "y_kien": "viết đoạn văn, vì nó giúp em có thể triển khai ý rõ ràng,..."}, {"lop": "10A4", "hs": "Quang Nhã Thanh", "y_kien": "những form kết bài mở bài giúp em nhiều nhất trong form tập hướng dẫn"}, {"lop": "10A4", "hs": "Nguyễn Thiên Hữu", "y_kien": "phần hướng dẫn trả lời mẫu"}, {"lop": "10A4", "hs": "Hồ Cao Vinh", "y_kien": ".Vì Định hướng các câu trả lời cho các văn bản"}, {"lop": "10A4", "hs": "Chau Sâm Nang", "y_kien": "Những form mở bài kết bài và các form trả lời câu hỏi vì nó thuận giúp em định hướng để trả lời"}, {"lop": "10A4", "hs": "Ôn Trần Chí Nhân", "y_kien": "dễ đễ học bài"}, {"lop": "10A4", "hs": "Phạm Minh Tuyết", "y_kien": "các gợi ý form viết trước khi trả lời câu hỏi , phân chia giúp dễ hiểu hơn"}, {"lop": "10A4", "hs": "Quách Diệp Khang", "y_kien": "Các câu trl phần thông hiểu"}, {"lop": "10A4", "hs": "Trần Đình Lạc Thanh", "y_kien": "các from viết đoạn văn giúp em biết cách triển khai ý rõ ràng, đầy đủ và mạch lạc hơn"}, {"lop": "10A4", "hs": "Mai Thị Lan Anh", "y_kien": "phần sau khi đọc"}, {"lop": "10A4", "hs": "Nguyễn Cửu Hương Giang", "y_kien": "Các FORM viết đoạn văn giúp em biết cách triển khai ý rõ ràng, đầy đủ và mạch lạc hơn."}, {"lop": "10A4", "hs": "Nguỵ Gia Hân", "y_kien": "phân chia mẫu để hiểu cần lm gì ở bài đó ,để dễ dàng hc tập"}, {"lop": "10A4", "hs": "Trần Hoàng Phúc", "y_kien": "From bài tập"}, {"lop": "10A2", "hs": "Nguyễn Minh Khôi", "y_kien": "không biết"}, {"lop": "10A2", "hs": "Lê Hoàng An", "y_kien": "Nội dung form nhận biết và thông hiểu bởi nó giúp em có được dữ kiện cho các câu sau, giúp em làm văn phân tích chắc chắn hơn."}, {"lop": "10A4", "hs": "Trần Minh Đạt", "y_kien": "Viết mẫu vì có định hướng sẵn để mình biết đường mà làm tốt hơn"}, {"lop": "10A2", "hs": "Phạm Hồng Gia Hân", "y_kien": "Form trong các bài đọc hiểu giúp em nhiều nhất vì trước đây em không biết trả lời ra sao"}, {"lop": "10A2", "hs": "Bùi Quốc Nghiệm", "y_kien": "Form viết,định hướng câu và ý đỡ phải mất thời gian suy nghĩ nên đi bước đầu là gì"}, {"lop": "10A2", "hs": "Nguyễn Thị Bảo Yến", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Huỳnh Quốc kiệt", "y_kien": "Form trả lời câu hỏi thông hiểu. Vì giúp em biết viết như thế nào"}, {"lop": "10A2", "hs": "Phạm Thị Hồng Xuân", "y_kien": "form có thể giúp em làm được bài, không còn phụ thuộc vào văn mẫu trên mạng nữa"}, {"lop": "10A2", "hs": "Chau Lâm Ngọc Nga", "y_kien": "form viết văn và mẫu dẫn chứng, vì dễ hiểu , dễ nhớ và dễ áp dụng"}, {"lop": "10A2", "hs": "Hà Mỹ Duyên", "y_kien": "Rất nhiều nội dung và Form trong taoaj hướng dẫn đã giúp em hiểu và biết trả lời câu hỏi trong bài."}, {"lop": "10A2", "hs": "Phạm Huỳnh Bích Ngọc", "y_kien": "Form câu trả lời thông hiểu, vì có cách hướng dẫn dễ hiểu giúp em biết cách trả lời 1 cách chính xác"}, {"lop": "10A2", "hs": "Chau Việt Hoàng Long", "y_kien": "Dàn ý , các bài mẫu phần viết"}, {"lop": "10A2", "hs": "Nguyễn Văn Khánh", "y_kien": "Form chỗ viết đoạn và các form bài viết giúp em nhiều nhất. Vì nó giúp em có ý để làm văn và biết thêm ý đúng không lạc đề"}, {"lop": "10A2", "hs": "Nguyễn Huỳnh Minh Nhựt", "y_kien": "Form viết đoạn vì nó giúp em viết nhiều hơn biết tự điều chỉnh vag chỉnh sửa"}, {"lop": "10A2", "hs": "Võ Trung Kiên", "y_kien": "Không có ý kiến gì"}, {"lop": "10A2", "hs": "Lê Quốc Bảo", "y_kien": "Phần hướng dẫn chia bước và tự kiểm tra giúp em nhiều nhất vì dễ biết nên làm gì trước, tránh học lan man."}];
+    const D2_COMMENTS = [{"lop": "10A4", "hs": "Nguyễn Thành Tâm", "y_kien": "..,"}, {"lop": "10A4", "hs": "Nguyễn Trung Nhân", "y_kien": "Em mong thầy/cô bổ sung thêm nhiều văn mẫu, FORM phân tích cụ thể cho từng dạng đề và hướng dẫn cách tìm ý, triển khai luận điểm. Đồng thời, có thêm bài tập thực hành kèm đáp án để em dễ hiểu, ghi nhớ và vận dụng tốt hơn khi tự học Ngữ văn."}, {"lop": "10A4", "hs": "Quách Ngọc Hân", "y_kien": "không,em không gặp bất lợi"}, {"lop": "10A4", "hs": "Nguyễn Hữu Khánh", "y_kien": "hiện ổn"}, {"lop": "10A4", "hs": "Lê Trần Kim Ngọc", "y_kien": "Em nghĩ thầy cô nên ghi rõ những from khó hiểu trong bài tại nhiều khi còn nhiều from chưa rõ lắm ạ"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Trình Trình", "y_kien": "Em thấy ổn rồi không cần điều chỉnh gì nữa ạ"}, {"lop": "10A4", "hs": "Dương Phương Quyên", "y_kien": "Em hông muốn em thấy vậy là đc rồi"}, {"lop": "10A4", "hs": "Chau Sane Sô Rya", "y_kien": "Bổ sung trang số dòng để ghi nhiều hơn"}, {"lop": "10A4", "hs": "Ngô Thị Ngọc Hân", "y_kien": "Em thấy việc điều chỉnh và bổ sung hiện tại đã ổn để việc tự học thuận lợi."}, {"lop": "10A4", "hs": "Chau Phát Lợi", "y_kien": "Không có"}, {"lop": "10A4", "hs": "NGUYÊN PHÚC VINH", "y_kien": "Không cần thiết"}, {"lop": "10A4", "hs": "Hồ Quốc huy", "y_kien": "Em thấy như thế ổn rồI nếu được có thể thêm một số ý ở chỗ trống"}, {"lop": "10A4", "hs": "Lê Huỳnh Mai Khanh", "y_kien": "Em mong thầy/cô có thêm bảng tóm tắt hoặc ví dụ mẫu theo từng dạng kèm các bước làm cụ thể để việc tự học ở nhà dễ dàng hơn"}, {"lop": "10A4", "hs": "Huỳnh Hồ Ngọc Yến", "y_kien": "Luyện đề nhiều hơn và chỉnh sửa"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Quy", "y_kien": "Cho nhiều bài thực hành giảm bớt lý thuyết"}, {"lop": "10A4", "hs": "Nguyễn Hoàng Tuấn Khanh", "y_kien": "sao cũng được"}, {"lop": "10A4", "hs": "Nguyễn Ngọc Như Ý", "y_kien": "em muốn có thêm các bài tập để luyện đề trên mạng hơn"}, {"lop": "10A4", "hs": "Hồ Thành Phú", "y_kien": "Em thấy thầy cô nên in ra các form để em dễ dàng hơn trong việc làm bài"}, {"lop": "10A4", "hs": "Đinh Thanh Triều", "y_kien": "Hướng dẫn cụ thể và dễ hiểu hơn"}, {"lop": "10A4", "hs": "Dương Hữu Nhân", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Nguyễn Thị Kim Ngọc", "y_kien": "bổ sung thêm ví dụ mẫu"}, {"lop": "10A4", "hs": "Hồ Cao Vinh", "y_kien": "Form cho tụi thực hiện theo"}, {"lop": "10A4", "hs": "Chau Sâm Nang", "y_kien": "Cô tận tâm với học sinh không ý kiến"}, {"lop": "10A4", "hs": "Ôn Trần Chí Nhân", "y_kien": "em cảm thấy rất ổn khi đã học thêm from"}, {"lop": "10A4", "hs": "Phạm Minh Tuyết", "y_kien": "thầy cô nên thêm bảng tóm tắt hoặc ví dụ mẫu theo từng dạng kèm các bước làm cụ thể để việc tự học ở nhà dễ dàng hơn"}, {"lop": "10A4", "hs": "Quách Diệp Khang", "y_kien": "em thấy như vậy là tốt rồi ạ"}, {"lop": "10A4", "hs": "Trần Đình Lạc Thanh", "y_kien": "bổ sung thêm ví dụ và hướng dẫn ngắn gọn , dễ hiểu hơn"}, {"lop": "10A4", "hs": "Mai Thị Lan Anh", "y_kien": "dạ em thấy vậy ổn roi cô"}, {"lop": "10A4", "hs": "Nguyễn Cửu Hương Giang", "y_kien": "bổ sung thêm ví dụ mẫu và hướng dẫn ngắn gọn, dễ hiểu hơnem"}, {"lop": "10A4", "hs": "Nguỵ Gia Hân", "y_kien": "thầy cô thêm tóm tắt hoặc ví dụ mẫu theo từng dạng kèm bước lm cụ thể"}, {"lop": "10A4", "hs": "Trần Hoàng Phúc", "y_kien": "Thầy cô cho học sinh from"}, {"lop": "10A2", "hs": "Nguyễn Minh Khôi", "y_kien": "không biết"}, {"lop": "10A2", "hs": "Lê Hoàng An", "y_kien": "Không có"}, {"lop": "10A4", "hs": "Trần Minh Đạt", "y_kien": "Dạ em thấy như vậy là ổn rồi ạ"}, {"lop": "10A2", "hs": "Phạm Hồng Gia Hân", "y_kien": "Không ạ"}, {"lop": "10A2", "hs": "Bùi Quốc Nghiệm", "y_kien": "Không có ý muốn"}, {"lop": "10A2", "hs": "Nguyễn Thị Bảo Yến", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Huỳnh Quốc kiệt", "y_kien": "Không có"}, {"lop": "10A2", "hs": "Chau Lâm Ngọc Nga", "y_kien": "cho đề mẫu để thực hành làm"}, {"lop": "10A2", "hs": "Phạm Huỳnh Bích Ngọc", "y_kien": "không ạ"}, {"lop": "10A2", "hs": "Võ Trung Kiên", "y_kien": "Không có ý kiến gì"}, {"lop": "10A2", "hs": "Lê Quốc Bảo", "y_kien": "Em mong thầy/cô thêm 1 ví dụ đã điền mẫu cho mỗi FORM và rút gọn giải thích thành gạch đầu dòng để dễ tra cứu."}];
+
+    const ITEM_LABELS_A = [
+      "A1. Tự xác định yêu cầu chuẩn bị bài",
+      "A2. Lựa chọn cách thực hiện nhiệm vụ tự học",
+      "A3. Tự hoàn thành bằng lời mình, không chép bài mẫu",
+      "A4. Tự kiểm tra và sửa điểm chưa đạt",
+      "A5. Tìm chi tiết, dẫn chứng phù hợp từ văn bản",
+      "A6. Sắp xếp ý theo trình tự phù hợp",
+      "A7. Giải thích, phân tích ý nghĩa/tác dụng dẫn chứng",
+      "A8. Vận dụng cách làm vào văn bản/nhiệm vụ mới",
+      "A9. Xác định tác giả/đơn vị công bố thông tin số",
+      "A10. Đối chiếu thông tin số với SGK/văn bản gốc",
+      "A11. Giải thích lí do dùng hoặc loại bỏ thông tin số",
+      "A12. Ghi nguồn thông tin số đã sử dụng"
+    ];
+
+    (function initDetailSection() {
+      const selectEl = document.getElementById("classFilter");
+      const summaryEl = document.getElementById("summaryText");
+      const tablesEl = document.getElementById("detailTables");
+
+      const sumArr = arr => arr.reduce((a, b) => a + b, 0);
+      const meanArr = arr => sumArr(arr) ? arr.reduce((s, c, idx) => s + c * (idx + 1), 0) / sumArr(arr) : 0;
+
+      function renderDetail(mode) {
+        let aItems;
+        let labelText;
+        if (mode === "all") {
+          aItems = DATA["10A2"].A.map((x, i) => ({
+            pre: [0, 1, 2, 3].map(k => x.pre[k] + DATA["10A4"].A[i].pre[k]),
+            post: [0, 1, 2, 3].map(k => x.post[k] + DATA["10A4"].A[i].post[k])
+          }));
+          labelText = "Tổng hợp 87 học sinh (41 HS lớp 10A2 + 46 HS lớp 10A4)";
+        } else {
+          aItems = DATA[mode].A;
+          labelText = "Lớp " + mode + " (" + DATA[mode].n + " học sinh)";
+        }
+
+        summaryEl.innerHTML = "Đang hiển thị chi tiết 12 chỉ báo phần A cho: <strong>" + labelText + "</strong>.";
+
+        let rowsHtml = "";
+        aItems.forEach((item, idx) => {
+          const mPre = meanArr(item.pre);
+          const mPost = meanArr(item.post);
+          const diff = mPost - mPre;
+          rowsHtml += `
+            <tr>
+              <td>${ITEM_LABELS_A[idx]}</td>
+              <td>${sumArr(item.pre)}</td>
+              <td>${mPre.toFixed(2)}</td>
+              <td>${sumArr(item.post)}</td>
+              <td>${mPost.toFixed(2)}</td>
+              <td><strong>+${diff.toFixed(2)}</strong></td>
+            </tr>
+          `;
+        });
+
+        tablesEl.innerHTML = `
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chỉ báo năng lực (Phần A)</th>
+                  <th>SL hợp lệ (Trước)</th>
+                  <th>ĐTB Trước</th>
+                  <th>SL hợp lệ (Hiện nay)</th>
+                  <th>ĐTB Hiện nay</th>
+                  <th>Chênh lệch</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      selectEl.addEventListener("change", () => renderDetail(selectEl.value));
+      renderDetail("all");
+
+      const commentsBox = document.getElementById("openCommentsBox");
+      const renderList = (title, list) => `
+        <h3>${title} (${list.length} ý kiến)</h3>
+        ${list.map(item => `
+          <div class="opinion-card">
+            <div class="opinion-meta">${item.hs} – Lớp ${item.lop}</div>
+            <div>${item.y_kien}</div>
+          </div>
+        `).join("")}
+      `;
+      commentsBox.innerHTML =
+        renderList("D1. Nội dung hoặc FORM giúp em nhiều nhất", D1_COMMENTS) +
+        renderList("D2. Đề xuất điều chỉnh, bổ sung của học sinh", D2_COMMENTS);
+    })();
+  </script>
 
 <script>
 // ====================================================
@@ -22,38 +330,39 @@ const filter =
 // 1. THIẾT KẾ LẠI TIÊU ĐỀ WEBSITE
 // ====================================================
 
-document.title = "Báo cáo sáng kiến Ngữ văn 10 - Đinh Thị Thanh Tâm";
+document.title = "Báo cáo sáng kiến Ngữ văn 10 - GV: Đinh Thị Thanh Tâm";
 
 document.querySelector("header").innerHTML = `
-    <div style="max-width:1100px;margin:auto;text-align:center">
+    <div style="max-width:1120px;margin:auto;text-align:center">
 
-        <h3 style="color:white">
+        <h3 style="color:white;margin:0 0 6px">
             TRƯỜNG THPT NGUYỄN TRUNG TRỰC 2
         </h3>
 
-        <p>NĂM HỌC 2026 – 2027</p>
+        <p style="margin:0 0 12px">NĂM HỌC 2026 – 2027</p>
 
         <hr style="opacity:0.3">
 
-        <h2 style="color:white">
+        <h2 style="color:white;margin:14px 0 6px">
             BÁO CÁO KẾT QUẢ KHẢO SÁT SÁNG KIẾN
         </h2>
 
         <h1 style="
             color:white;
-            font-size:clamp(22px,3vw,34px);
-            line-height:1.5;
-            text-transform:uppercase
+            font-size:clamp(21px,3vw,32px);
+            line-height:1.45;
+            text-transform:uppercase;
+            margin:10px 0 14px
         ">
             ${TEN_DE_TAI}
         </h1>
 
-        <h2 style="color:#ffe29a;font-size:25px">
+        <h2 style="color:#ffe29a;font-size:24px;margin:8px 0 12px">
             GV: ${GIAO_VIEN}
         </h2>
 
-        <p>Đối tượng khảo sát: Học sinh lớp 10A2 và 10A4</p>
-        <p>Thời điểm khảo sát: 14/12/2026</p>
+        <p style="margin:4px 0">Đối tượng khảo sát: Học sinh lớp 10A2 và 10A4</p>
+        <p style="margin:4px 0">Thời điểm khảo sát: 14/12/2026</p>
 
     </div>
 `;
@@ -85,8 +394,6 @@ const labels = [
     "Tổng hợp 12 chỉ báo"
 ];
 
-// Chuẩn hóa định dạng dữ liệu từ mã code trước.
-
 function readData(k){
 
     const d = DATA[k];
@@ -109,8 +416,6 @@ function readData(k){
 
 const lopA2 = readData("10A2");
 const lopA4 = readData("10A4");
-
-// Cộng dữ liệu thực tế của cả hai lớp.
 
 const tongHop = {
 
@@ -301,6 +606,12 @@ function createReport(key,d){
     const agreement = i =>
         pct(d.C[i][2]+d.C[i][3],sum(d.C[i]));
 
+    const nhanXetRieng = key === "10A2"
+        ? `Lớp 10A2 có điểm xuất phát thấp hơn (<strong>${fmt(total.before)}</strong>) nhưng bứt phá mạnh nhất với mức tăng <strong>+${fmt(total.gain)}</strong> điểm (lên <strong>${fmt(total.after)}</strong>), tỉ lệ đạt mức 4 ("Tự làm được") tăng từ <strong>${fmt(total.indBefore)}%</strong> lên <strong>${fmt(total.indAfter)}%</strong>. Điều này cho thấy tập hướng dẫn theo từng bước và hệ thống FORM đặc biệt phát huy tác dụng rõ rệt với nhóm học sinh còn lúng túng khi tự học.`
+        : key === "10A4"
+        ? `Lớp 10A4 có nền tảng khởi đầu cao hơn (<strong>${fmt(total.before)}</strong>) và vẫn duy trì đà tiến bộ ổn định lên <strong>${fmt(total.after)}</strong> (tăng <strong>+${fmt(total.gain)}</strong> điểm), tỉ lệ đạt mức 4 tăng từ <strong>${fmt(total.indBefore)}%</strong> lên <strong>${fmt(total.indAfter)}%</strong>. Học liệu giúp học sinh chuẩn hóa thao tác phân tích, kiểm chứng thông tin số và củng cố thói quen tự học có phương pháp.`
+        : `Trên toàn bộ <strong>87 hồ sơ hợp lệ</strong>, điểm trung bình tăng đồng đều ở cả 3 nhóm năng lực (Năng lực tự học, Thao tác tư duy và Kiểm chứng thông tin số), nâng điểm chung từ <strong>${fmt(total.before)}</strong> lên <strong>${fmt(total.after)}</strong> (<strong>+${fmt(total.gain)}</strong> điểm) và đưa tỉ lệ mức 4 từ <strong>${fmt(total.indBefore)}%</strong> lên <strong>${fmt(total.indAfter)}%</strong>.`;
+
     return `
 
         <article class="panel class-report"
@@ -313,6 +624,7 @@ function createReport(key,d){
             <p>
                 Số hồ sơ khảo sát:
                 <strong>${d.n}</strong>
+                (Sử dụng thường xuyên: <strong>${d.regular}</strong> HS)
             </p>
 
             <div class="report-numbers">
@@ -332,6 +644,11 @@ function createReport(key,d){
                     <strong>+${fmt(total.gain)}</strong>
                 </div>
 
+            </div>
+
+            <div class="highlight-box">
+                <h3>Nhận xét hiệu quả nổi bật (${tenLop})</h3>
+                <p style="margin:0">${nhanXetRieng}</p>
             </div>
 
             <h3>1. Kết quả theo nhóm năng lực</h3>
@@ -387,13 +704,13 @@ function createReport(key,d){
             <p>
                 Số học sinh chưa biết bắt đầu từ đâu
                 giảm từ ${d.B[0][0]} xuống
-                ${d.B[1][0]} học sinh.
+                ${d.B[1][0]} lượt chọn.
             </p>
 
             <p>
                 Khó khăn còn phổ biến nhất:
                 <strong>${difficulties[hardest]}</strong>,
-                có ${d.B[1][hardest]}/${d.n} học sinh,
+                có ${d.B[1][hardest]} lượt chọn / ${d.n} hồ sơ,
                 chiếm
                 ${fmt(pct(d.B[1][hardest],d.n))}%.
             </p>
@@ -490,6 +807,17 @@ section.innerHTML = `
     <article class="panel">
 
         <h2>ĐỐI SÁNH HIỆU QUẢ CẢ HAI LỚP</h2>
+
+        <div class="highlight-box">
+            <h3>Tổng kết minh chứng hiệu quả của sáng kiến</h3>
+            <ul style="margin:6px 0 0;padding-left:20px">
+                <li><strong>Tỉ lệ sử dụng cao và ổn định:</strong> 74/87 học sinh (85,06%) sử dụng tập hướng dẫn <em>Thường xuyên</em>, cho thấy học liệu gần gũi, dễ tiếp cận trong thực tế tự học.</li>
+                <li><strong>Tăng điểm toàn diện ở cả 3 nhóm năng lực:</strong> Trên 87 hồ sơ, nhóm Năng lực tự học tăng +0,76 điểm (2,82 → 3,58), Thao tác tư duy tăng +0,73 điểm (2,78 → 3,50) và Kiểm chứng thông tin số tăng +0,55 điểm (3,02 → 3,57).</li>
+                <li><strong>Tỉ lệ tự làm được (mức 4) bứt phá mạnh:</strong> Tăng từ 26,97% lên 61,04% (tăng +34,07 điểm phần trăm), giúp học sinh chủ động hơn thay vì lệ thuộc vào hướng dẫn có sẵn.</li>
+                <li><strong>Giảm rõ rệt tình trạng lúng túng ban đầu:</strong> Lượt chọn khó khăn "Chưa biết bắt đầu từ đâu" (B1) giảm từ 52 lượt xuống còn 12 lượt sau khi áp dụng học liệu.</li>
+                <li><strong>Mức độ đồng thuận cao đối với các thành phần học liệu:</strong> Cả 7 tiêu chí C1–C7 đều đạt tỉ lệ đồng thuận (mức 3–4) trên 90%, nổi bật nhất là Bản đồ đọc theo thể loại (97,67%), FORM và khung trả lời (96,55%) và Câu hỏi tự kiểm (96,55%).</li>
+            </ul>
+        </div>
 
         ${createTable(
 
@@ -646,8 +974,6 @@ section.innerHTML = `
 
 `;
 
-// Chèn báo cáo trước phần tổng quan cũ.
-
 const target = document.getElementById("tong-quan");
 
 target.parentNode.insertBefore(section,target);
@@ -744,8 +1070,6 @@ section.querySelectorAll("[data-report]")
 
     });
 
-// Bổ sung mục điều hướng trên đầu trang.
-
 const nav =
     document.querySelector("nav .wrap") ||
     document.querySelector("nav");
@@ -761,3 +1085,5 @@ nav.prepend(link);
 })();
 
 </script>
+</body>
+</html>
