@@ -62,6 +62,7 @@
     .chapter-card h2 { margin: 0; font-size: clamp(18px, 2vw, 22px); color: var(--blue); }
     body.dark-mode .chapter-card h2 { color: #93C5FD; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 18px; margin-top: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; margin-top: 12px; }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
     .chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; }
     .chart-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
@@ -72,6 +73,14 @@
     .canvas-wrap { position: relative; height: 290px; }
     .comment-box { margin-top: 11px; padding: 10px 13px; border-radius: 10px; background: var(--surface); border-left: 4px solid var(--teal); font-size: 13px; }
     .comment-box.blue { border-left-color: var(--blue); }
+    .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .insight-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; border-left: 4px solid var(--blue); font-size: 13.5px; }
+    .insight-card.teal { border-left-color: var(--teal-dark); }
+    .insight-card.amber { border-left-color: var(--amber-dark); }
+    .insight-card h3 { margin: 0 0 6px; font-size: 14px; color: var(--blue); }
+    body.dark-mode .insight-card h3 { color: #93C5FD; }
+    .sol-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; border-top: 4px solid var(--sol-c, var(--blue)); font-size: 13.5px; }
+    .sol-card h3 { margin: 0 0 6px; font-size: 14.5px; }
     .table-box { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
@@ -90,9 +99,9 @@
   <div class="story-ribbon">
     <div class="story-ribbon-inner">
       <span class="story-step active">1. TRƯỚC ÁP DỤNG (TX1 / KHẢO SÁT CŨ)</span> →
-      <span class="story-step active">2. KHẢO SÁT 12 CHỈ BÁO (A1–A12)</span> →
-      <span class="story-step active">3. SAU ÁP DỤNG (TX4 &amp; GK1)</span> →
-      <span class="story-step active">4. ĐỐI CHIẾU 10A2 vs 10A4</span> →
+      <span class="story-step active">2. KHẢO SÁT &amp; NHẬN XÉT (A1–A12)</span> →
+      <span class="story-step active">3. GIẢI PHÁP SÁNG KIẾN</span> →
+      <span class="story-step active">4. SAU ÁP DỤNG (TX4 &amp; GK1)</span> →
       <span class="story-step active">5. TỔNG HỢP (N = 92)</span>
     </div>
   </div>
@@ -133,11 +142,12 @@
         </div>
       </div>
       <div class="sec-pills">
-        <a class="sec-pill" href="#sec-survey">1. Khảo sát Trước–Sau (A1–A12)</a>
-        <a class="sec-pill" href="#sec-10a2">2. Điểm số 10A2 (TX1–TX4)</a>
-        <a class="sec-pill" href="#sec-10a4">3. Điểm số 10A4 (TX1–TX4)</a>
-        <a class="sec-pill" href="#sec-compare">4. Đối chiếu Trước–Sau 2 lớp</a>
-        <a class="sec-pill" href="#sec-pooled">5. Tổng hợp N = 92</a>
+        <a class="sec-pill" href="#sec-survey">1. Khảo sát &amp; Đánh giá (A1–A12)</a>
+        <a class="sec-pill" href="#sec-solutions">2. Giải pháp áp dụng sáng kiến</a>
+        <a class="sec-pill" href="#sec-10a2">3. Điểm số 10A2 (TX1–TX4)</a>
+        <a class="sec-pill" href="#sec-10a4">4. Điểm số 10A4 (TX1–TX4)</a>
+        <a class="sec-pill" href="#sec-compare">5. Đối chiếu 2 lớp</a>
+        <a class="sec-pill" href="#sec-pooled">6. Tổng hợp N = 92</a>
       </div>
     </div>
   </nav>
@@ -145,11 +155,11 @@
   <main class="container">
     <div id="kpiRow" class="kpi-grid"></div>
 
-    <!-- 1. KHẢO SÁT TRƯỚC - SAU -->
+    <!-- 1. KHẢO SÁT TRƯỚC - SAU & ĐÁNH GIÁ NHẬN XÉT -->
     <section id="sec-survey" class="chapter-card">
       <div class="chapter-head">
-        <h2>1. Phân tích khảo sát học sinh: Trước vs Sau khi sử dụng học liệu (A1–A12)</h2>
-        <span class="chapter-tag">Thang đo 4 mức độ • Chuyển biến tích cực</span>
+        <h2>1. Phân tích, đánh giá &amp; nhận xét khảo sát học sinh (Trước vs Sau)</h2>
+        <span class="chapter-tag">Thang đo 4 mức độ • n = 87 HS</span>
       </div>
       <div class="grid-2">
         <div class="chart-box">
@@ -166,23 +176,94 @@
             <button class="btn-dl-chart" onclick="downloadChartPNG('chartSurveyRadar','02_Radar_A1_A12')">⬇ PNG</button>
           </div>
           <div class="canvas-wrap"><canvas id="chartSurveyRadar"></canvas></div>
-          <div class="comment-box"><strong>Luận điểm:</strong> Sau khi dùng học liệu theo đặc trưng thể loại, HS chủ động hơn ở cả khâu lập kế hoạch tự học và kiểm chứng thông tin số.</div>
+          <div class="comment-box"><strong>Đánh giá chung:</strong> Cả hai lớp đều chuyển dịch mạnh sang mức 3–4 sau khi sử dụng học liệu theo đặc trưng thể loại.</div>
         </div>
       </div>
+
+      <div id="surveyInsights" class="insight-grid"></div>
       <div id="tableSurvey" class="table-box"></div>
     </section>
 
-    <!-- 2. 10A2 -->
+    <!-- 2. GIẢI PHÁP ÁP DỤNG SÁNG KIẾN -->
+    <section id="sec-solutions" class="chapter-card">
+      <div class="chapter-head">
+        <h2>2. Hệ thống giải pháp áp dụng sáng kiến &amp; cơ chế tác động có lợi</h2>
+        <span class="chapter-tag">Gắn trực tiếp với minh chứng</span>
+      </div>
+      <div class="grid-4">
+        <div class="sol-card" style="--sol-c:#1E3A8A;">
+          <h3>Giải pháp 1: Khung đọc hiểu theo thể loại</h3>
+          <p>Chuẩn hóa câu hỏi gợi mở, bảng đối chiếu đặc trưng thể loại (tự sự, thơ, nghị luận, văn bản thông tin) giúp HS tránh đọc lan man.</p>
+          <div class="comment-box blue"><strong>Minh chứng:</strong> Nhóm A5–A8 tăng ổn định; tỉ lệ HS ≥ 8,0 ở TX4 đạt <strong>62,0%</strong> toàn khối.</div>
+        </div>
+        <div class="sol-card" style="--sol-c:#0D9488;">
+          <h3>Giải pháp 2: Tập hướng dẫn tự học phân tầng</h3>
+          <p>Chia nhiệm vụ theo mức độ nhận thức và mẫu điền khuyết khung lập luận, hỗ trợ HS yếu–trung bình vượt ngưỡng dưới 5,0.</p>
+          <div class="comment-box"><strong>Minh chứng:</strong> <strong>0/92 HS</strong> dưới 5,0 ở TX4 (so với 9/92 HS ở TX1).</div>
+        </div>
+        <div class="sol-card" style="--sol-c:#8B5CF6;">
+          <h3>Giải pháp 3: Học liệu số &amp; kiểm chứng AI</h3>
+          <p>Tích hợp Padlet/Google Classroom, phiếu kiểm chứng nguồn (A9–A11) để HS khai thác AI có trách nhiệm, không sao chép.</p>
+          <div class="comment-box"><strong>Minh chứng:</strong> Nhóm năng lực số (A9–A12) duy trì mức cao nhất sau tác động.</div>
+        </div>
+        <div class="sol-card" style="--sol-c:#D97706;">
+          <h3>Giải pháp 4: Phản hồi thường xuyên theo chặng</h3>
+          <p>Dùng kết quả TX1–TX3 điều chỉnh kịp thời nhóm HS chậm tiến độ trước khi bước vào TX4 và GK1.</p>
+          <div class="comment-box"><strong>Minh chứng:</strong> <strong>69/92 HS (75,0%)</strong> tăng điểm từ TX1 sang TX4.</div>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí đối chiếu</th>
+              <th>Trước khi áp dụng giải pháp</th>
+              <th>Sau khi áp dụng giải pháp</th>
+              <th>Đánh giá hướng có lợi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thái độ &amp; năng lực tự học (A1–A4)</strong></td>
+              <td>Đọc theo cảm tính, ngại lập kế hoạch tự học</td>
+              <td>Chủ động bám mục tiêu thể loại, tự rà soát bài</td>
+              <td class="pos">Tăng rõ rệt, giảm phụ thuộc GV</td>
+            </tr>
+            <tr>
+              <td><strong>Khai thác học liệu số &amp; AI (A9–A12)</strong></td>
+              <td>Dễ sao chép rời rạc, thiếu kiểm chứng nguồn</td>
+              <td>Biết đối chiếu, chọn lọc và nộp đúng quy chuẩn</td>
+              <td class="pos">Hình thành thói quen học thuật số</td>
+            </tr>
+            <tr>
+              <td><strong>Điểm TX1 → TX4 (N = 92)</strong></td>
+              <td>10A2: 6,97 • 10A4: 7,03 (9 HS &lt; 5,0)</td>
+              <td>10A2: 7,68 • 10A4: 8,33 (0 HS &lt; 5,0)</td>
+              <td class="pos">Tăng đều cả 2 lớp; thu hẹp phân hóa</td>
+            </tr>
+            <tr>
+              <td><strong>Nhóm đạt ≥ 8,0 (TX1 → TX4)</strong></td>
+              <td>26/92 HS (28,3%)</td>
+              <td>57/92 HS (62,0%)</td>
+              <td class="pos">Mở rộng diện khá – giỏi rõ nét</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 10A2 -->
     <section id="sec-10a2" class="chapter-card">
       <div class="chapter-head">
-        <h2>2. Phân tích điểm số lớp 10A2 (TX1 → TX4, GK1 &amp; ĐTB HK I tạm tính)</h2>
+        <h2>3. Phân tích điểm số lớp 10A2 (TX1 → TX4, GK1 &amp; ĐTB HK I tạm tính)</h2>
         <span class="chapter-tag">46/46 HS • 29/46 HS tăng TX1→TX4</span>
       </div>
       <div id="table10A2" class="table-box"></div>
       <div class="grid-2">
         <div class="chart-box">
           <div class="chart-head-row">
-            <div><div class="chart-title">10A2 – Diễn biến điểm TB &amp; Trung vị</div><div class="chart-meta">Từ TX1 (trước/đầu giai đoạn) đến TX4 &amp; GK1</div></div>
+            <div><div class="chart-title">10A2 – Diễn biến điểm TB &amp; Trung vị</div><div class="chart-meta">Từ TX1 đến TX4 &amp; GK1</div></div>
             <button class="btn-dl-chart" onclick="downloadChartPNG('chartTrend10A2','03_10A2_Dien_bien_TX1_TX4')">⬇ PNG</button>
           </div>
           <div class="canvas-wrap"><canvas id="chartTrend10A2"></canvas></div>
@@ -195,20 +276,20 @@
           <div class="canvas-wrap"><canvas id="chartBands10A2"></canvas></div>
         </div>
       </div>
-      <div class="callout"><strong>Tác động có lợi 10A2:</strong> ĐTB TX4 tăng <strong>+0,72</strong> so với TX1 (6,97 → 7,68), không còn HS dưới 5,0 điểm ở cột TX4, ĐTB tạm tính HK I đạt <strong>7,64</strong>.</div>
+      <div class="callout"><strong>Nhận xét 10A2:</strong> TX4 tăng <strong>+0,72</strong> so với TX1 (6,97 → 7,68), không còn HS dưới 5,0; ĐTB tạm tính HK I đạt <strong>7,64</strong>.</div>
     </section>
 
-    <!-- 3. 10A4 -->
+    <!-- 4. 10A4 -->
     <section id="sec-10a4" class="chapter-card">
       <div class="chapter-head">
-        <h2>3. Phân tích điểm số lớp 10A4 (TX1 → TX4, GK1 &amp; ĐTB HK I tạm tính)</h2>
+        <h2>4. Phân tích điểm số lớp 10A4 (TX1 → TX4, GK1 &amp; ĐTB HK I tạm tính)</h2>
         <span class="chapter-tag">46/46 HS • 40/46 HS tăng TX1→TX4</span>
       </div>
       <div id="table10A4" class="table-box"></div>
       <div class="grid-2">
         <div class="chart-box">
           <div class="chart-head-row">
-            <div><div class="chart-title">10A4 – Diễn biến điểm TB &amp; Trung vị</div><div class="chart-meta">TX4 bứt phá lên 8,33; độ lệch chuẩn giảm còn 0,83</div></div>
+            <div><div class="chart-title">10A4 – Diễn biến điểm TB &amp; Trung vị</div><div class="chart-meta">TX4 bứt phá lên 8,33; ĐLC giảm còn 0,83</div></div>
             <button class="btn-dl-chart" onclick="downloadChartPNG('chartTrend10A4','05_10A4_Dien_bien_TX1_TX4')">⬇ PNG</button>
           </div>
           <div class="canvas-wrap"><canvas id="chartTrend10A4"></canvas></div>
@@ -221,13 +302,13 @@
           <div class="canvas-wrap"><canvas id="chartBands10A4"></canvas></div>
         </div>
       </div>
-      <div class="callout"><strong>Tác động có lợi 10A4:</strong> ĐTB TX4 tăng <strong>+1,30</strong> so với TX1 (7,03 → 8,33), <strong>87,0%</strong> HS tăng điểm, ĐTB tạm tính HK I đạt <strong>7,67</strong>.</div>
+      <div class="callout"><strong>Nhận xét 10A4:</strong> TX4 tăng <strong>+1,30</strong> so với TX1 (7,03 → 8,33), <strong>87,0%</strong> HS tăng điểm; ĐTB tạm tính HK I đạt <strong>7,67</strong>.</div>
     </section>
 
-    <!-- 4. SO SÁNH -->
+    <!-- 5. SO SÁNH -->
     <section id="sec-compare" class="chapter-card">
       <div class="chapter-head">
-        <h2>4. Đối chiếu Trước – Sau giữa hai lớp (10A2 vs 10A4)</h2>
+        <h2>5. Đối chiếu Trước – Sau giữa hai lớp (10A2 vs 10A4)</h2>
         <span class="chapter-tag">Đủ TX1–TX4, GK1 &amp; ĐTB</span>
       </div>
       <div id="tableCompare" class="table-box"></div>
@@ -249,10 +330,10 @@
       </div>
     </section>
 
-    <!-- 5. TỔNG HỢP N = 92 -->
+    <!-- 6. TỔNG HỢP N = 92 -->
     <section id="sec-pooled" class="chapter-card">
       <div class="chapter-head">
-        <h2>5. Tổng hợp toàn bộ hai lớp (N = 92 học sinh)</h2>
+        <h2>6. Tổng hợp toàn bộ hai lớp (N = 92 học sinh)</h2>
         <span class="chapter-tag">69/92 HS (75,0%) tăng TX1→TX4</span>
       </div>
       <div id="tablePooled" class="table-box"></div>
@@ -368,6 +449,37 @@
       ].map(([l,v,s,b])=>`<div class="kpi-card" style="--bar:${b}"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
     }
 
+    function renderSurveyInsights() {
+      const sv = SURVEY_DATA[currentScope];
+      const items = LABELS_A.map(([code,desc,grp],i)=>{
+        const x = sv.A[i], preM = m4(x.pre), postM = m4(x.post);
+        return { code, desc, grp, preM, postM, diff: postM - preM, p34Post: pct34(x.post) };
+      });
+      const gMean = (a,b,t) => items.slice(a,b).reduce((s,x)=>s+x[t],0)/(b-a);
+      const topGain = [...items].sort((a,b)=>b.diff-a.diff)[0];
+      const lowestPost = [...items].sort((a,b)=>a.postM-b.postM)[0];
+      const regPct = fmt(sv.regular/sv.n*100,1);
+
+      document.getElementById("surveyInsights").innerHTML = `
+        <div class="insight-card">
+          <h3>Nhận xét 3 nhóm năng lực</h3>
+          <p><strong>Tự học (A1–A4):</strong> ${fmt(gMean(0,4,"preM"))} → <strong>${fmt(gMean(0,4,"postM"))}</strong> (+${fmt(gMean(0,4,"postM")-gMean(0,4,"preM"))})</p>
+          <p><strong>Tư duy (A5–A8):</strong> ${fmt(gMean(4,8,"preM"))} → <strong>${fmt(gMean(4,8,"postM"))}</strong> (+${fmt(gMean(4,8,"postM")-gMean(4,8,"preM"))})</p>
+          <p><strong>Số (A9–A12):</strong> ${fmt(gMean(8,12,"preM"))} → <strong>${fmt(gMean(8,12,"postM"))}</strong> (+${fmt(gMean(8,12,"postM")-gMean(8,12,"preM"))})</p>
+        </div>
+        <div class="insight-card teal">
+          <h3>Điểm sáng nổi bật nhất</h3>
+          <p>Chỉ báo <strong>${topGain.code}</strong> (${topGain.desc}) tăng mạnh nhất <strong>+${fmt(topGain.diff)}</strong>, đạt <strong>${fmt(topGain.p34Post,1)}%</strong> ở mức 3–4.</p>
+          <p>Tỉ lệ HS sử dụng học liệu thường xuyên đạt <strong>${regPct}%</strong> (${sv.regular}/${sv.n}).</p>
+        </div>
+        <div class="insight-card amber">
+          <h3>Đánh giá hạn chế &amp; hướng tiếp nối</h3>
+          <p>Chỉ báo cần củng cố thêm là <strong>${lowestPost.code}</strong> (${lowestPost.desc}, ĐTB Sau: <strong>${fmt(lowestPost.postM)}</strong>).</p>
+          <p>Ở HK II nên tăng bài tập so sánh liên văn bản và kiểm chứng nguồn AI có dẫn chứng.</p>
+        </div>
+      `;
+    }
+
     function renderTable(id, obj) {
       const cols = [["TX1","TX1"],["TX2","TX2"],["TX3","TX3"],["TX4","TX4 (Mới)"],["GK1","GK1"],["DTB","ĐTB HK I"]];
       document.getElementById(id).innerHTML = `<table><thead><tr><th>Cột</th><th class="center">n</th><th class="num">ĐTB</th><th class="num">Trung vị</th><th class="num">ĐLC</th><th class="num">Min–Max</th><th class="num">&lt;5,0</th><th class="num">5,0–&lt;6,5</th><th class="num">6,5–&lt;8,0</th><th class="num">8,0–10,0</th></tr></thead><tbody>${
@@ -379,9 +491,8 @@
       const sv = SURVEY_DATA[currentScope];
       const q = searchQuery.trim().toLowerCase();
       const rows = LABELS_A.map(([code,desc,grp],i)=>{
-        const x = sv.A[i], preM = m4(x.pre), postM = m4(x.post), diff = postM - preM;
-        const p34Pre = pct34(x.pre), p34Post = pct34(x.post);
-        return { code, desc, grp, preM, postM, diff, p34Pre, p34Post };
+        const x = sv.A[i], preM = m4(x.pre), postM = m4(x.post);
+        return { code, desc, grp, preM, postM, diff: postM - preM, p34Pre: pct34(x.pre), p34Post: pct34(x.post) };
       }).filter(r => !q || `${r.code} ${r.desc} ${r.grp}`.toLowerCase().includes(q));
       document.getElementById("tableSurvey").innerHTML = `<table><thead><tr><th>Mã</th><th>Chỉ báo tự đánh giá (Trước → Sau)</th><th>Nhóm</th><th class="num">Mức 3–4 (Trước→Sau)</th><th class="num">ĐTB Trước</th><th class="num">ĐTB Sau</th><th class="num">Chênh lệch</th></tr></thead><tbody>${
         rows.map(r=>`<tr><td><strong>${r.code}</strong></td><td>${r.desc}</td><td>${r.grp}</td><td class="num">${fmt(r.p34Pre,1)}% → ${fmt(r.p34Post,1)}%</td><td class="num">${fmt(r.preM)}</td><td class="num"><strong>${fmt(r.postM)}</strong></td><td class="num pos">+${fmt(r.diff)}</td></tr>`).join("")
@@ -390,7 +501,7 @@
 
     function renderAll() {
       const c = colors();
-      renderKPIs(); renderSurveyTable();
+      renderKPIs(); renderSurveyInsights(); renderSurveyTable();
       const sv = SURVEY_DATA[currentScope];
       const gAvg = (a,b,t) => Array.from({length:b-a},(_,i)=>m4(sv.A[a+i][t])).reduce((x,y)=>x+y,0)/(b-a);
       mkChart("chartSurveyGroups",{type:"bar",data:{labels:["Tự học","Tư duy","Số"],datasets:[{label:"Trước",data:[gAvg(0,4,"pre"),gAvg(4,8,"pre"),gAvg(8,12,"pre")],backgroundColor:c.slate,borderRadius:6},{label:"Sau",data:[gAvg(0,4,"post"),gAvg(4,8,"post"),gAvg(8,12,"post")],backgroundColor:c.blue,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:1,max:4,ticks:{color:c.ink}},x:{ticks:{color:c.ink}}}}});
