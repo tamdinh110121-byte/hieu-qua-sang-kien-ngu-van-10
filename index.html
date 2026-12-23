@@ -3,168 +3,653 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minh Chứng Sáng Kiến Ngữ Văn 10 – GV: Đinh Thị Thanh Tâm (2026–2027)</title>
+  <title>Báo Cáo Sáng Kiến Ngữ Văn 10 (Cập nhật TX4) – GV: Đinh Thị Thanh Tâm (2026–2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --blue: #1E3A8A; --teal: #0F766E; --amber: #D97706;
-      --purple: #7C3AED; --bg: #F8FAFC; --surface: #FFFFFF;
-      --soft: #F1F5F9; --ink: #0F172A; --muted: #475569; --border: #E2E8F0;
-      --radius: 18px; --shadow: 0 14px 34px -14px rgba(30,58,138,0.14);
+      --blue: #1E3A8A;
+      --blue-dark: #0F245C;
+      --teal: #14B8A6;
+      --teal-dark: #0D9488;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --purple: #8B5CF6;
+      --slate: #64748B;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --shadow: 0 14px 34px -14px rgba(30, 58, 138, 0.14);
+      --radius: 18px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    body.dark-mode {
+      --bg: #081224;
+      --surface: #0F1F3A;
+      --surface-soft: #162B4F;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #233B64;
+      --shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.65);
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
-    .hero { background: linear-gradient(135deg, #1E3A8A 0%, #172554 50%, #0F766E 100%); color: #FFF; padding: 36px 20px 40px; }
-    .hero-inner, .nav-wrap, .container { max-width: 1320px; margin: 0 auto; }
-    .hero-badge { display: inline-block; padding: 5px 13px; border-radius: 999px; background: rgba(255,255,255,0.15); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(19px, 2.5vw, 29px); line-height: 1.3; font-weight: 800; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13.5px; color: #E2E8F0; }
-    .sticky-nav { position: sticky; top: 0; z-index: 50; background: rgba(248,250,252,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-    .nav-wrap { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
-    .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, button { font-family: inherit; font-size: 13px; border-radius: 10px; border: 1px solid var(--border); padding: 7px 12px; cursor: pointer; font-weight: 600; }
-    select { background: #FFF; color: var(--ink); }
-    .btn-amber { background: var(--amber); color: #FFF; border-color: var(--amber); }
-    .btn-teal { background: var(--teal); color: #FFF; border-color: var(--teal); }
-    .btn-blue { background: var(--blue); color: #FFF; border-color: var(--blue); }
-    .container { padding: 24px 16px 64px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); border-top: 4px solid var(--c, var(--blue)); }
-    .kpi .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .kpi .val { font-size: 27px; font-weight: 800; margin: 4px 0; }
-    .kpi .sub { font-size: 12px; color: var(--muted); }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 22px; box-shadow: var(--shadow); }
-    .card h2 { margin: 0 0 14px; font-size: 20px; color: var(--blue); border-bottom: 2px solid var(--soft); padding-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 18px; }
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
-    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; }
-    .box-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-    .box-title { font-size: 14.5px; font-weight: 700; margin: 0; }
-    .box-sub { font-size: 12px; color: var(--muted); }
-    .btn-dl { background: rgba(15,118,110,0.1); color: var(--teal); border: 1px solid var(--teal); font-size: 11.5px; padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
-    .btn-dl:hover { background: var(--teal); color: #FFF; }
-    .wrap { position: relative; height: 295px; }
-    .note { margin-top: 10px; padding: 10px 13px; border-radius: 10px; background: #FFF; border-left: 4px solid var(--teal); font-size: 13px; }
-    .tbl { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #FFF; margin-bottom: 14px; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .story-ribbon {
+      background: #0B1736;
+      color: #E2E8F0;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .story-ribbon-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .story-step {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+    .story-step.active {
+      background: linear-gradient(135deg, var(--teal), #0EA5E9);
+      color: #FFFFFF;
+    }
+    .story-arrow { color: #64748B; font-weight: 700; }
+
+    .hero {
+      background: linear-gradient(135deg, #1E3A8A 0%, #172554 48%, #0F766E 100%);
+      color: #FFFFFF;
+      padding: 38px 20px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.28), transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(139, 92, 246, 0.24), transparent 48%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(20, 184, 166, 0.28);
+      border: 1px solid rgba(94, 234, 212, 0.55);
+      color: #CCFBF1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(20px, 2.7vw, 30px);
+      line-height: 1.28;
+      font-weight: 800;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      font-size: 14px;
+      color: #E2E8F0;
+    }
+    .hero-meta span strong { color: #FFFFFF; }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+    body.dark-mode .sticky-nav { background: rgba(8, 18, 36, 0.95); }
+    .nav-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .select-control, .btn-ui {
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      transition: var(--transition);
+    }
+    .select-control { font-weight: 600; cursor: pointer; }
+    .btn-ui {
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ui:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .btn-ui.primary { background: var(--blue); color: #FFF; border-color: var(--blue); }
+    .btn-ui.teal { background: var(--teal-dark); color: #FFF; border-color: var(--teal-dark); }
+    .btn-ui.amber { background: var(--amber-dark); color: #FFF; border-color: var(--amber-dark); }
+
+    .sec-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .sec-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .sec-pill:hover { color: var(--blue); background: var(--surface); }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 26px 16px 70px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent-bar, var(--blue));
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+    .kpi-val { font-size: 27px; font-weight: 800; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--surface-soft);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .chapter-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(30, 58, 138, 0.1);
+      color: var(--blue);
+    }
+    body.dark-mode .chapter-tag { background: rgba(20, 184, 166, 0.18); color: #5EEAD4; }
+    .chapter-card h2 {
+      margin: 0;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 800;
+      color: var(--blue);
+    }
+    body.dark-mode .chapter-card h2 { color: #93C5FD; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .chapter-card { padding: 18px 14px; }
+    }
+
+    .chart-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .chart-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .chart-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 0 0 2px; }
+    .chart-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .btn-dl-chart {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--teal-dark);
+      background: rgba(20, 184, 166, 0.1);
+      color: var(--teal-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-dl-chart:hover { background: var(--teal-dark); color: #FFF; }
+    body.dark-mode .btn-dl-chart { color: #5EEAD4; border-color: #5EEAD4; }
+
+    .canvas-wrap { position: relative; height: 295px; width: 100%; }
+
+    .comment-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border-left: 4px solid var(--teal);
+      font-size: 13px;
+    }
+    .comment-box.blue { border-left-color: var(--blue); }
+
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-top: 12px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    th { background: var(--soft); text-align: left; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: var(--surface-soft); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .center { text-align: center; }
-    .tag-ok { background: #CCFBF1; color: #0F766E; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .toast { position: fixed; bottom: 18px; right: 18px; background: #0F172A; color: #FFF; padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; transition: 0.25s; pointer-events: none; }
-    .toast.show { opacity: 1; }
+    .badge-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(20, 184, 166, 0.16);
+      color: #0F766E;
+    }
+    .badge-na {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      color: #B45309;
+    }
+
+    .callout {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background: #0F172A;
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      .sticky-nav, .btn-dl-chart, .toast { display: none !important; }
+      .chapter-card { box-shadow: none; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
+  <div class="story-ribbon">
+    <div class="story-ribbon-inner">
+      <span class="story-step active">1. TỔNG QUAN</span><span class="story-arrow">→</span>
+      <span class="story-step">2. KHẢO SÁT (10A2 &amp; 10A4)</span><span class="story-arrow">→</span>
+      <span class="story-step active">3. ĐIỂM SỐ (TX1–TX4 &amp; GK1)</span><span class="story-arrow">→</span>
+      <span class="story-step">4. SO SÁNH HAI LỚP</span><span class="story-arrow">→</span>
+      <span class="story-step">5. TỔNG HỢP (N = 92)</span>
+    </div>
+  </div>
+
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">HỒ SƠ MINH CHỨNG SÁNG KIẾN CẤP TỈNH • CẬP NHẬT TX4 • NĂM HỌC 2026–2027</div>
+      <div class="hero-top">
+        <span class="hero-badge">BÁO CÁO NGHIÊN CỨU KHOA HỌC GIÁO DỤC • SÁNG KIẾN CẤP TỈNH</span>
+        <span class="hero-status">Cập nhật: 23/12/2026 • Đã có TX1, TX2, TX3, TX4, GK1 &amp; ĐTB tạm tính HK I</span>
+      </div>
       <h1>XÂY DỰNG VÀ SỬ DỤNG HỆ THỐNG HỌC LIỆU HƯỚNG DẪN TỰ HỌC THEO ĐẶC TRƯNG THỂ LOẠI NHẰM PHÁT TRIỂN NĂNG LỰC TỰ HỌC VÀ NĂNG LỰC SỐ CHO HỌC SINH LỚP 10 TRONG MÔN NGỮ VĂN</h1>
       <div class="hero-meta">
         <span>Tác giả: <strong>GV: Đinh Thị Thanh Tâm</strong></span>
         <span>Đơn vị: <strong>Trường THPT Nguyễn Trung Trực 2</strong></span>
-        <span>Quy mô: <strong>10A2 (46 HS) &amp; 10A4 (46 HS) • Khảo sát: 87 HS</strong></span>
+        <span>Năm học: <strong>2026–2027</strong></span>
+        <span>Đối tượng: <strong>10A2 (46 HS) &amp; 10A4 (46 HS) • Khảo sát: 87 HS</strong></span>
       </div>
     </div>
   </header>
 
   <nav class="sticky-nav">
     <div class="nav-wrap">
-      <div class="group">
-        <label for="scope" style="font-size:13px;font-weight:700;">Phạm vi:</label>
-        <select id="scope">
-          <option value="ALL">Tổng hợp hai lớp (N = 92)</option>
-          <option value="10A2">Lớp 10A2 (46 HS)</option>
-          <option value="10A4">Lớp 10A4 (46 HS)</option>
-        </select>
+      <div class="nav-controls">
+        <div class="control-group">
+          <label for="scopeFilter" style="font-size:12.5px;font-weight:700;">Phạm vi:</label>
+          <select id="scopeFilter" class="select-control">
+            <option value="ALL">Tổng hợp cả hai lớp (10A2 + 10A4)</option>
+            <option value="10A2">Lớp 10A2</option>
+            <option value="10A4">Lớp 10A4</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <button id="btnDownloadAll" class="btn-ui amber" type="button">⬇ Tải tất cả ảnh biểu đồ (PNG)</button>
+          <button id="btnExportCsv" class="btn-ui teal" type="button">Xuất CSV tổng hợp</button>
+          <button id="btnTheme" class="btn-ui" type="button">Sáng / Tối</button>
+          <button id="btnPrint" class="btn-ui primary" type="button">In / Lưu PDF</button>
+        </div>
       </div>
-      <div class="group">
-        <button id="btnAllPng" class="btn-amber" type="button">⬇ Tải tất cả ảnh HD (PNG)</button>
-        <button id="btnCsv" class="btn-teal" type="button">Xuất CSV</button>
-        <button id="btnPrint" class="btn-blue" type="button">In / Lưu PDF</button>
+      <div class="sec-pills">
+        <a class="sec-pill" href="#sec-survey">1. Khảo sát 10A2 &amp; 10A4</a>
+        <a class="sec-pill" href="#sec-10a2">2. Điểm số 10A2 (có TX4)</a>
+        <a class="sec-pill" href="#sec-10a4">3. Điểm số 10A4 (có TX4)</a>
+        <a class="sec-pill" href="#sec-compare">4. So sánh 2 lớp (có TX4)</a>
+        <a class="sec-pill" href="#sec-pooled">5. Tổng hợp N = 92</a>
       </div>
     </div>
   </nav>
 
   <main class="container">
-    <div id="kpis" class="kpi-grid"></div>
+    <div id="kpiRow" class="kpi-grid"></div>
 
-    <section class="card">
-      <h2>1. Minh chứng chuyển biến từ TX1 → TX4 &amp; ĐTB tạm tính HK I</h2>
+    <!-- 1. KHẢO SÁT -->
+    <section id="sec-survey" class="chapter-card">
+      <div class="chapter-head">
+        <h2>1. Kết quả khảo sát học sinh (10A2: n = 41 • 10A4: n = 46)</h2>
+        <span class="chapter-tag">Thang đo 4 mức độ</span>
+      </div>
       <div class="grid-2">
-        <div class="box">
-          <div class="box-head">
-            <div><div class="box-title">So sánh điểm trung bình các cột đánh giá (10A2 vs 10A4)</div><div class="box-sub">Thang điểm 10 • Đầy đủ TX1, TX2, TX3, TX4, GK1, ĐTB HK I</div></div>
-            <button class="btn-dl" onclick="dlChart('cMeans','01_So_sanh_DTB_10A2_10A4_TX4')">⬇ Tải ảnh HD</button>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">So sánh 3 nhóm năng lực (Trước vs Hiện nay) – Theo phạm vi đang chọn</div>
+              <div class="chart-meta">Năng lực tự học (A1–A4) • Thao tác tư duy (A5–A8) • Kiểm chứng thông tin số (A9–A12)</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartSurveyGroups', 'Khao_sat_3_nhom_nang_luc')">⬇ Tải ảnh PNG</button>
           </div>
-          <div class="wrap"><canvas id="cMeans"></canvas></div>
-          <div class="note"><strong>Luận điểm sáng kiến:</strong> Điểm TX4 tăng rõ ở cả hai lớp (10A2: 7,68; 10A4: 8,33), giúp ĐTB tạm tính HK I duy trì ở mức khá cao (7,64 và 7,67).</div>
+          <div class="canvas-wrap"><canvas id="chartSurveyGroups"></canvas></div>
+          <div id="noteSurveyGroups" class="comment-box blue"></div>
         </div>
-        <div class="box">
-          <div class="box-head">
-            <div><div class="box-title">Tỉ lệ HS đạt từ 8,0 điểm trở lên qua các giai đoạn</div><div class="box-sub">Đơn vị: % học sinh (TX1 → TX4 → GK1 → ĐTB HK I)</div></div>
-            <button class="btn-dl" onclick="dlChart('cHigh','02_Ty_le_HS_dat_8_diem_tro_len')">⬇ Tải ảnh HD</button>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">Biểu đồ Radar – 12 chỉ báo tự đánh giá hiện tại (10A2 vs 10A4)</div>
+              <div class="chart-meta">Điểm trung bình trên thang đo 4 mức (chỉ báo A1 đến A12)</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartSurveyRadar', 'Radar_12_chi_bao_khao_sat')">⬇ Tải ảnh PNG</button>
           </div>
-          <div class="wrap"><canvas id="cHigh"></canvas></div>
-          <div class="note"><strong>Luận điểm sáng kiến:</strong> Trên toàn khối (N = 92), nhóm ≥ 8,0 tăng từ 28,3% (TX1) lên 62,0% (TX4) và 60,9% (GK1).</div>
+          <div class="canvas-wrap"><canvas id="chartSurveyRadar"></canvas></div>
+          <div class="comment-box"><strong>Nhận xét:</strong> Hai lớp có hồ sơ năng lực tự đánh giá hiện tại khá tương đồng, nổi bật ở nhóm xác định yêu cầu bài học và kiểm chứng thông tin số.</div>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>2. Minh chứng tác động riêng biệt theo lớp (TX1 → TX4)</h2>
+    <!-- 2. LỚP 10A2 -->
+    <section id="sec-10a2" class="chapter-card">
+      <div class="chapter-head">
+        <h2>2. Phân tích điểm số lớp 10A2 (Cập nhật TX1–TX4, GK1 &amp; ĐTB HK I tạm tính)</h2>
+        <span class="chapter-tag">46/46 HS hợp lệ</span>
+      </div>
+      <div id="table10A2" class="table-box"></div>
       <div class="grid-2">
-        <div class="box">
-          <div class="box-head">
-            <div><div class="box-title">Lớp 10A2 – Xu hướng ĐTB &amp; Trung vị (TX1–TX4, GK1, ĐTB)</div><div class="box-sub">63,0% HS tăng điểm từ TX1 sang TX4 (+0,72)</div></div>
-            <button class="btn-dl" onclick="dlChart('c10A2','03_10A2_Xu_huong_diem_TX4')">⬇ Tải ảnh HD</button>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">Lớp 10A2 – Diễn biến điểm TB &amp; Trung vị (TX1 → TX4, GK1, ĐTB)</div>
+              <div class="chart-meta">Thang điểm 10 • Dữ liệu gốc 46 HS lớp 10A2</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartTrend10A2', '10A2_Dien_bien_diem_TX1_TX4_GK1')">⬇ Tải ảnh PNG</button>
           </div>
-          <div class="wrap"><canvas id="c10A2"></canvas></div>
+          <div class="canvas-wrap"><canvas id="chartTrend10A2"></canvas></div>
         </div>
-        <div class="box">
-          <div class="box-head">
-            <div><div class="box-title">Lớp 10A4 – Xu hướng ĐTB &amp; Trung vị (TX1–TX4, GK1, ĐTB)</div><div class="box-sub">87,0% HS tăng điểm từ TX1 sang TX4 (+1,30) • 80,4% đạt ≥ 8,0 ở TX4</div></div>
-            <button class="btn-dl" onclick="dlChart('c10A4','04_10A4_Xu_huong_diem_TX4')">⬇ Tải ảnh HD</button>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">Lớp 10A2 – Phân bố 4 khoảng điểm (TX4 &amp; ĐTB HK I tạm tính)</div>
+              <div class="chart-meta">Tỉ lệ % học sinh theo khoảng điểm</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartBands10A2', '10A2_Khoang_diem_TX4_DTB')">⬇ Tải ảnh PNG</button>
           </div>
-          <div class="wrap"><canvas id="c10A4"></canvas></div>
+          <div class="canvas-wrap"><canvas id="chartBands10A2"></canvas></div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Nhận xét nhanh lớp 10A2 (có TX4):</strong> Điểm TX4 đạt trung bình <strong>7,68</strong> (Trung vị <strong>7,50</strong>; không có HS dưới 5,0; điểm cao nhất <strong>10,00</strong>). Tính từ TX1 sang TX4, có <strong>29/46 HS (63,0%)</strong> tăng điểm (chênh lệch TB <strong>+0,72</strong>). ĐTB môn HK I tạm tính đạt <strong>7,64</strong>.
+      </div>
+    </section>
+
+    <!-- 3. LỚP 10A4 -->
+    <section id="sec-10a4" class="chapter-card">
+      <div class="chapter-head">
+        <h2>3. Phân tích điểm số lớp 10A4 (Cập nhật TX1–TX4, GK1 &amp; ĐTB HK I tạm tính)</h2>
+        <span class="chapter-tag">46/46 HS hợp lệ</span>
+      </div>
+      <div id="table10A4" class="table-box"></div>
+      <div class="grid-2">
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">Lớp 10A4 – Diễn biến điểm TB &amp; Trung vị (TX1 → TX4, GK1, ĐTB)</div>
+              <div class="chart-meta">Thang điểm 10 • Dữ liệu gốc 46 HS lớp 10A4</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartTrend10A4', '10A4_Dien_bien_diem_TX1_TX4_GK1')">⬇ Tải ảnh PNG</button>
+          </div>
+          <div class="canvas-wrap"><canvas id="chartTrend10A4"></canvas></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">Lớp 10A4 – Phân bố 4 khoảng điểm (TX4 &amp; ĐTB HK I tạm tính)</div>
+              <div class="chart-meta">Tỉ lệ % học sinh theo khoảng điểm</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartBands10A4', '10A4_Khoang_diem_TX4_DTB')">⬇ Tải ảnh PNG</button>
+          </div>
+          <div class="canvas-wrap"><canvas id="chartBands10A4"></canvas></div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Nhận xét nhanh lớp 10A4 (có TX4):</strong> Điểm TX4 tăng bật mạnh lên trung bình <strong>8,33</strong> (Trung vị <strong>8,50</strong>; ĐLC thu hẹp còn <strong>0,83</strong>; không có HS dưới 5,5; <strong>80,4%</strong> đạt ≥ 8,0). Có <strong>40/46 HS (87,0%)</strong> tăng điểm từ TX1 sang TX4 (chênh lệch TB <strong>+1,30</strong>). ĐTB môn HK I tạm tính đạt <strong>7,67</strong>.
+      </div>
+    </section>
+
+    <!-- 4. SO SÁNH 2 LỚP -->
+    <section id="sec-compare" class="chapter-card">
+      <div class="chapter-head">
+        <h2>4. So sánh lớp 10A2 và 10A4 (Đủ TX1, TX2, TX3, TX4, GK1 &amp; ĐTB HK I)</h2>
+        <span class="chapter-tag">Đối sánh trực tiếp</span>
+      </div>
+      <div id="tableCompare" class="table-box"></div>
+      <div class="grid-2">
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">So sánh điểm trung bình từng cột (10A2 vs 10A4)</div>
+              <div class="chart-meta">Gồm TX1, TX2, TX3, TX4, GK1 và ĐTB HK I tạm tính</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartCompareMeans', 'So_sanh_DTB_10A2_10A4_co_TX4')">⬇ Tải ảnh PNG</button>
+          </div>
+          <div class="canvas-wrap"><canvas id="chartCompareMeans"></canvas></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">So sánh cơ cấu khoảng điểm TX4 (10A2 vs 10A4)</div>
+              <div class="chart-meta">Tỉ lệ % học sinh theo 4 khoảng điểm ở TX4</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartCompareTX4Bands', 'So_sanh_khoang_diem_TX4_10A2_10A4')">⬇ Tải ảnh PNG</button>
+          </div>
+          <div class="canvas-wrap"><canvas id="chartCompareTX4Bands"></canvas></div>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>3. Minh chứng năng lực tự học &amp; năng lực số (Khảo sát 87 HS)</h2>
+    <!-- 5. TỔNG HỢP N = 92 -->
+    <section id="sec-pooled" class="chapter-card">
+      <div class="chapter-head">
+        <h2>5. Tổng hợp toàn bộ hai lớp (N = 92 học sinh)</h2>
+        <span class="chapter-tag">Số liệu gộp trực tiếp</span>
+      </div>
+      <div id="tablePooled" class="table-box"></div>
       <div class="grid-2">
-        <div class="box">
-          <div class="box-head">
-            <div><div class="box-title">Chuyển biến 3 nhóm năng lực (Trước vs Hiện nay)</div><div class="box-sub">Thang đo 4 mức độ • Tự học (A1–A4), Tư duy (A5–A8), Số (A9–A12)</div></div>
-            <button class="btn-dl" onclick="dlChart('cSurvey','05_Khao_sat_3_nhom_nang_luc')">⬇ Tải ảnh HD</button>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">Tổng hợp (N = 92) – Xu hướng điểm trung bình TX1 → TX4 &amp; GK1</div>
+              <div class="chart-meta">Điểm trung bình và trung vị tính trên toàn bộ 92 HS</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartPooledTrend', 'Tong_hop_N92_xu_huong_TX1_TX4_GK1')">⬇ Tải ảnh PNG</button>
           </div>
-          <div class="wrap"><canvas id="cSurvey"></canvas></div>
+          <div class="canvas-wrap"><canvas id="chartPooledTrend"></canvas></div>
         </div>
-        <div class="box">
-          <div class="box-head">
-            <div><div class="box-title">Cơ cấu 4 khoảng điểm TX4 (10A2 vs 10A4)</div><div class="box-sub">0/92 HS dưới 5,0 điểm ở cột TX4</div></div>
-            <button class="btn-dl" onclick="dlChart('cBands','06_Co_cau_khoang_diem_TX4')">⬇ Tải ảnh HD</button>
+        <div class="chart-box">
+          <div class="chart-head-row">
+            <div>
+              <div class="chart-title">Tổng hợp (N = 92) – Cơ cấu khoảng điểm TX1 vs TX4 vs GK1</div>
+              <div class="chart-meta">Tỉ lệ % học sinh toàn khối tham gia</div>
+            </div>
+            <button class="btn-dl-chart" onclick="downloadChartPNG('chartPooledBands', 'Tong_hop_N92_khoang_diem_TX1_TX4_GK1')">⬇ Tải ảnh PNG</button>
           </div>
-          <div class="wrap"><canvas id="cBands"></canvas></div>
+          <div class="canvas-wrap"><canvas id="chartPooledBands"></canvas></div>
         </div>
       </div>
-    </section>
-
-    <section class="card">
-      <h2>4. Bảng thống kê đối chiếu phục vụ phụ lục báo cáo</h2>
-      <div id="tblWrap" class="tbl"></div>
     </section>
   </main>
 
-  <div id="toast" class="toast"></div>
+  <div id="toastBar" class="toast"></div>
 
   <script>
-    const RAW = {
+    const SURVEY_DATA = {
+      "10A2": {"n":41,"regular":32,"A":[{"pre":[1,19,12,9],"post":[0,1,12,28]},{"pre":[0,20,11,9],"post":[0,2,12,27]},{"pre":[3,19,13,6],"post":[0,2,14,25]},{"pre":[3,17,15,5],"post":[0,2,12,27]},{"pre":[2,21,13,5],"post":[0,4,9,28]},{"pre":[1,22,12,6],"post":[0,1,11,29]},{"pre":[2,18,13,8],"post":[0,6,11,24]},{"pre":[2,20,12,7],"post":[1,1,15,24]},{"pre":[2,15,15,9],"post":[0,3,10,28]},{"pre":[1,16,14,10],"post":[0,1,15,25]},{"pre":[1,17,17,6],"post":[0,2,14,25]},{"pre":[3,15,15,8],"post":[0,2,12,27]}]},
+      "10A4": {"n":46,"regular":42,"A":[{"pre":[0,18,16,12],"post":[0,1,13,31]},{"pre":[0,14,13,19],"post":[0,4,12,30]},{"pre":[1,11,20,13],"post":[1,1,21,22]},{"pre":[3,8,20,14],"post":[0,2,16,28]},{"pre":[2,10,21,13],"post":[1,0,20,25]},{"pre":[1,13,22,9],"post":[1,2,19,23]},{"pre":[1,11,21,13],"post":[1,0,22,22]},{"pre":[2,12,18,14],"post":[1,3,16,25]},{"pre":[0,6,15,25],"post":[0,2,11,32]},{"pre":[0,7,11,27],"post":[0,2,14,29]},{"pre":[1,7,22,16],"post":[1,1,22,22]},{"pre":[1,11,17,17],"post":[1,2,16,27]}]},
+      "ALL": {"n":87,"regular":74,"A":[{"pre":[1,37,28,21],"post":[0,2,25,59]},{"pre":[0,34,24,28],"post":[0,6,24,57]},{"pre":[4,30,33,19],"post":[1,3,35,47]},{"pre":[6,25,35,19],"post":[0,4,28,55]},{"pre":[4,31,34,18],"post":[1,4,29,53]},{"pre":[2,35,34,15],"post":[1,3,30,52]},{"pre":[3,29,34,21],"post":[1,6,33,46]},{"pre":[4,32,30,21],"post":[2,4,31,49]},{"pre":[2,21,30,34],"post":[0,5,21,60]},{"pre":[1,23,25,37],"post":[0,3,29,54]},{"pre":[2,24,39,22],"post":[1,3,36,47]},{"pre":[4,26,32,25],"post":[1,4,28,54]}]}
+    };
+
+    const RAW_SCORES = {
       "10A2": {
         TX1:[8.5,9,8,7.5,8.5,7.5,5,4.75,8.75,5.25,6.25,7.5,7.5,7.25,9,9,6.75,4.5,8,7,8,3,6.25,4.75,3.25,9,6.5,4.75,9.25,7.75,5,6.5,5.75,8,5,5.75,6.75,7.75,7.5,9,8.25,7.5,6.25,8,7.25,8.25],
         TX2:[9.5,8.75,8.25,8.5,9.25,6.25,4.5,7,8.75,6.5,4.5,8.5,8.5,4.75,8.75,8.25,5,7,9.25,8.5,8.5,4.75,6.5,7,6,8.75,8.75,7.25,9.25,7.5,4.5,5.75,6.75,8.75,7.5,8.75,7,7,9.5,8,5.75,5.75,7.25,8.5,6.25,8.75],
@@ -182,113 +667,293 @@
         DTB:[8.5,7.6,4.7,8.3,8.3,5.9,6.8,8.1,8.3,8.5,8.8,8,7.8,5.4,6.6,7.1,8.5,6.9,8.3,6.4,7.1,8,7.8,9.2,8.3,6.3,9.1,6.5,7.7,7.2,7.8,8.3,8.4,7.3,8.7,8.4,8.6,7.4,6,8.2,8,7.2,8.4,7.1,7.7,9.2]
       }
     };
-    const SURVEY = {
-      "10A2": { n:41, A:[{pre:[1,19,12,9],post:[0,1,12,28]},{pre:[0,20,11,9],post:[0,2,12,27]},{pre:[3,19,13,6],post:[0,2,14,25]},{pre:[3,17,15,5],post:[0,2,12,27]},{pre:[2,21,13,5],post:[0,4,9,28]},{pre:[1,22,12,6],post:[0,1,11,29]},{pre:[2,18,13,8],post:[0,6,11,24]},{pre:[2,20,12,7],post:[1,1,15,24]},{pre:[2,15,15,9],post:[0,3,10,28]},{pre:[1,16,14,10],post:[0,1,15,25]},{pre:[1,17,17,6],post:[0,2,14,25]},{pre:[3,15,15,8],post:[0,2,12,27]}] },
-      "10A4": { n:46, A:[{pre:[0,18,16,12],post:[0,1,13,31]},{pre:[0,14,13,19],post:[0,4,12,30]},{pre:[1,11,20,13],post:[1,1,21,22]},{pre:[3,8,20,14],post:[0,2,16,28]},{pre:[2,10,21,13],post:[1,0,20,25]},{pre:[1,13,22,9],post:[1,2,19,23]},{pre:[1,11,21,13],post:[1,0,22,22]},{pre:[2,12,18,14],post:[1,3,16,25]},{pre:[0,6,15,25],post:[0,2,11,32]},{pre:[0,7,11,27],post:[0,2,14,29]},{pre:[1,7,22,16],post:[1,1,22,22]},{pre:[1,11,17,17],post:[1,2,16,27]}] }
-    };
 
-    const stats = arr => {
-      const a = [...arr].sort((x,y)=>x-y), n = a.length;
-      const mean = a.reduce((s,v)=>s+v,0)/n;
-      const med = n%2 ? a[(n-1)/2] : (a[n/2-1]+a[n/2])/2;
-      const std = Math.sqrt(a.reduce((s,v)=>s+(v-mean)**2,0)/(n-1));
-      const bands = [a.filter(v=>v<5).length, a.filter(v=>v>=5&&v<6.5).length, a.filter(v=>v>=6.5&&v<8).length, a.filter(v=>v>=8).length].map(c=>({c,p:c/n*100}));
-      return { n, mean, med, std, min:a[0], max:a[n-1], bands };
-    };
-    const pool = col => RAW["10A2"][col].concat(RAW["10A4"][col]);
-    const fmt = (v,d=2) => Number(v).toFixed(d).replace(".",",");
-    const m4 = r => (r[0]+r[1]*2+r[2]*3+r[3]*4)/(r[0]+r[1]+r[2]+r[3]);
-    const toast = msg => { const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2200); };
+    function calcStats(arr) {
+      const a = arr.filter(v => typeof v === 'number' && !isNaN(v)).sort((x, y) => x - y);
+      const n = a.length;
+      const mean = a.reduce((s, v) => s + v, 0) / n;
+      const med = n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+      const std = Math.sqrt(a.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / (n - 1));
+      const b1 = a.filter(v => v < 5).length;
+      const b2 = a.filter(v => v >= 5 && v < 6.5).length;
+      const b3 = a.filter(v => v >= 6.5 && v < 8).length;
+      const b4 = a.filter(v => v >= 8).length;
+      return {
+        n, mean, med, std, min: a[0], max: a[n - 1],
+        bands: [
+          { label: "<5,0", count: b1, pct: b1 / n * 100 },
+          { label: "5,0–<6,5", count: b2, pct: b2 / n * 100 },
+          { label: "6,5–<8,0", count: b3, pct: b3 / n * 100 },
+          { label: "8,0–10,0", count: b4, pct: b4 / n * 100 }
+        ]
+      };
+    }
+
+    function getPooled(col) {
+      return RAW_SCORES["10A2"][col].concat(RAW_SCORES["10A4"][col]);
+    }
+
+    function fmt(v, d = 2) { return Number(v).toFixed(d).replace(".", ","); }
+    function mean4(r) { return (r[0] + r[1] * 2 + r[2] * 3 + r[3] * 4) / (r[0] + r[1] + r[2] + r[3]); }
+    function showToast(m) {
+      const el = document.getElementById("toastBar");
+      el.textContent = m; el.classList.add("show");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
 
     const charts = {};
-    const make = (id, cfg) => { if(charts[id]) charts[id].destroy(); charts[id]=new Chart(document.getElementById(id), cfg); };
+    function mkChart(id, cfg) {
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(document.getElementById(id), cfg);
+    }
 
-    function dlChart(id, name) {
-      const src = document.getElementById(id);
-      const title = src.closest(".box").querySelector(".box-title").textContent;
-      const padTop = 44;
-      const out = document.createElement("canvas");
-      out.width = src.width * 2; out.height = (src.height + padTop) * 2;
-      const ctx = out.getContext("2d");
-      ctx.scale(2, 2);
-      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, src.width, src.height + padTop);
-      ctx.fillStyle = "#1E3A8A"; ctx.font = "700 14px 'Be Vietnam Pro', sans-serif";
-      ctx.fillText(title, 14, 26);
-      ctx.drawImage(src, 0, padTop);
+    function downloadChartPNG(canvasId, fileName) {
+      const src = document.getElementById(canvasId);
+      if (!src) return;
+      const tmp = document.createElement("canvas");
+      tmp.width = src.width;
+      tmp.height = src.height;
+      const ctx = tmp.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, tmp.width, tmp.height);
+      ctx.drawImage(src, 0, 0);
       const a = document.createElement("a");
-      a.download = `${name}.png`; a.href = out.toDataURL("image/png", 1.0); a.click();
-      toast(`Đã tải ${name}.png`);
+      a.download = `${fileName}.png`;
+      a.href = tmp.toDataURL("image/png", 1.0);
+      a.click();
+      showToast(`Đã tải ảnh: ${fileName}.png`);
     }
 
-    let scope = "ALL";
-    function render() {
-      const cols = ["TX1","TX2","TX3","TX4","GK1","DTB"];
-      const lbls = ["TX1","TX2","TX3","TX4","GK1","ĐTB HK I"];
-      const getS = col => stats(scope==="ALL" ? pool(col) : RAW[scope][col]);
-      const sTX4 = getS("TX4"), sGK1 = getS("GK1"), sDTB = getS("DTB"), sTX1 = getS("TX1");
-      const scopes = scope==="ALL" ? ["10A2","10A4"] : [scope];
-      const inc4 = scopes.reduce((acc,cl)=>acc+RAW[cl].TX4.filter((v,i)=>v>RAW[cl].TX1[i]).length,0);
-      const totN = scope==="ALL" ? 92 : 46;
-
-      document.getElementById("kpis").innerHTML = [
-        ["ĐTB Thường xuyên 4", fmt(sTX4.mean), `Tăng ${fmt(sTX4.mean-sTX1.mean)} so với TX1 • ${inc4}/${totN} HS tăng`, "#0F766E"],
-        ["Tỉ lệ ≥ 8,0 ở TX4", `${fmt(sTX4.bands[3].p,1)}%`, `Từ ${fmt(sTX1.bands[3].p,1)}% (TX1) • 0 HS dưới 5,0`, "#1E3A8A"],
-        ["ĐTB Giữa kì I (GK1)", fmt(sGK1.mean), `Trung vị ${fmt(sGK1.med)} • ≥8,0: ${fmt(sGK1.bands[3].p,1)}%`, "#7C3AED"],
-        ["ĐTB Môn HK I tạm tính", fmt(sDTB.mean), `Trung vị ${fmt(sDTB.med)} • ≥8,0: ${fmt(sDTB.bands[3].p,1)}%`, "#D97706"]
-      ].map(([l,v,s,c])=>`<div class="kpi" style="--c:${c}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join("");
-
-      make("cMeans", { type:"bar", data:{ labels:lbls, datasets:[
-        { label:"10A2", data:cols.map(k=>stats(RAW["10A2"][k]).mean), backgroundColor:"#1E3A8A", borderRadius:6 },
-        { label:"10A4", data:cols.map(k=>stats(RAW["10A4"][k]).mean), backgroundColor:"#14B8A6", borderRadius:6 }
-      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:6, max:9.2 } } } });
-
-      const hCols = ["TX1","TX4","GK1","DTB"], hLbls = ["TX1","TX4","GK1","ĐTB HK I"];
-      const hData = cl => hCols.map(k=>Number(stats(RAW[cl][k]).bands[3].p.toFixed(1)));
-      make("cHigh", { type:"bar", data:{ labels:hLbls, datasets:[
-        { label:"10A2 (% ≥8,0)", data:hData("10A2"), backgroundColor:"#1E3A8A", borderRadius:6 },
-        { label:"10A4 (% ≥8,0)", data:hData("10A4"), backgroundColor:"#0F766E", borderRadius:6 }
-      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:0, max:95 } } } });
-
-      ["10A2","10A4"].forEach((cl,idx)=> make("c"+cl, { type:"line", data:{ labels:lbls, datasets:[
-        { label:"ĐTB", data:cols.map(k=>stats(RAW[cl][k]).mean), borderColor:idx?"#0F766E":"#1E3A8A", tension:0.25, pointRadius:5 },
-        { label:"Trung vị", data:cols.map(k=>stats(RAW[cl][k]).med), borderColor:"#D97706", tension:0.25, pointRadius:5 }
-      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:6.2, max:9.2 } } } }));
-
-      const sList = scope==="ALL" ? [SURVEY["10A2"],SURVEY["10A4"]] : [SURVEY[scope]];
-      const gAvg = (a,b,t) => sList.reduce((acc,s)=>acc+Array.from({length:b-a},(_,i)=>m4(s.A[a+i][t])).reduce((x,y)=>x+y,0)/(b-a),0)/sList.length;
-      make("cSurvey", { type:"bar", data:{ labels:["Năng lực tự học","Thao tác tư duy","Kiểm chứng số"], datasets:[
-        { label:"Trước đây", data:[gAvg(0,4,"pre"),gAvg(4,8,"pre"),gAvg(8,12,"pre")], backgroundColor:"#94A3B8", borderRadius:6 },
-        { label:"Hiện nay", data:[gAvg(0,4,"post"),gAvg(4,8,"post"),gAvg(8,12,"post")], backgroundColor:"#1E3A8A", borderRadius:6 }
-      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:1, max:4 } } } });
-
-      make("cBands", { type:"bar", data:{ labels:["<5,0","5,0–<6,5","6,5–<8,0","8,0–10,0"], datasets:[
-        { label:"10A2 – TX4 (%)", data:stats(RAW["10A2"].TX4).bands.map(b=>b.p), backgroundColor:"#1E3A8A", borderRadius:6 },
-        { label:"10A4 – TX4 (%)", data:stats(RAW["10A4"].TX4).bands.map(b=>b.p), backgroundColor:"#14B8A6", borderRadius:6 }
-      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:0, max:90 } } } });
-
-      const rows = ["10A2","10A4","ALL"].map(cl=>{
-        const s4 = stats(cl==="ALL"?pool("TX4"):RAW[cl].TX4);
-        const sg = stats(cl==="ALL"?pool("GK1"):RAW[cl].GK1);
-        const sd = stats(cl==="ALL"?pool("DTB"):RAW[cl].DTB);
-        const lbl = cl==="ALL"?"Tổng hợp (N=92)":`Lớp ${cl} (46 HS)`;
-        return `<tr><td><strong>${lbl}</strong></td><td class="num">${fmt(s4.mean)} (Med ${fmt(s4.med)})</td><td class="num">${fmt(s4.bands[3].p,1)}%</td><td class="num">${fmt(sg.mean)}</td><td class="num"><strong>${fmt(sd.mean)}</strong></td><td class="center"><span class="tag-ok">Đủ TX1–TX4</span></td></tr>`;
-      }).join("");
-      document.getElementById("tblWrap").innerHTML = `<table><thead><tr><th>Phạm vi</th><th class="num">TX4</th><th class="num">≥8,0 (TX4)</th><th class="num">GK1</th><th class="num">ĐTB HK I</th><th class="center">Trạng thái</th></tr></thead><tbody>${rows}</tbody></table>`;
+    function downloadAllCharts() {
+      const list = [
+        ['chartSurveyGroups', 'Khao_sat_3_nhom_nang_luc'],
+        ['chartSurveyRadar', 'Radar_12_chi_bao_khao_sat'],
+        ['chartTrend10A2', '10A2_Dien_bien_diem_TX1_TX4_GK1'],
+        ['chartBands10A2', '10A2_Khoang_diem_TX4_DTB'],
+        ['chartTrend10A4', '10A4_Dien_bien_diem_TX1_TX4_GK1'],
+        ['chartBands10A4', '10A4_Khoang_diem_TX4_DTB'],
+        ['chartCompareMeans', 'So_sanh_DTB_10A2_10A4_co_TX4'],
+        ['chartCompareTX4Bands', 'So_sanh_khoang_diem_TX4_10A2_10A4'],
+        ['chartPooledTrend', 'Tong_hop_N92_xu_huong_TX1_TX4_GK1'],
+        ['chartPooledBands', 'Tong_hop_N92_khoang_diem_TX1_TX4_GK1']
+      ];
+      list.forEach(([id, name], idx) => {
+        setTimeout(() => downloadChartPNG(id, name), idx * 420);
+      });
     }
 
-    document.getElementById("scope").addEventListener("change", e=>{ scope=e.target.value; render(); });
-    document.getElementById("btnPrint").addEventListener("click", ()=>window.print());
-    document.getElementById("btnAllPng").addEventListener("click", ()=>{
-      [["cMeans","01_So_sanh_DTB_10A2_10A4_TX4"],["cHigh","02_Ty_le_HS_dat_8_diem_tro_len"],["c10A2","03_10A2_Xu_huong_diem_TX4"],["c10A4","04_10A4_Xu_huong_diem_TX4"],["cSurvey","05_Khao_sat_3_nhom_nang_luc"],["cBands","06_Co_cau_khoang_diem_TX4"]]
-        .forEach(([id,n],i)=>setTimeout(()=>dlChart(id,n), i*450));
+    let currentScope = "ALL";
+    function colors() {
+      const dark = document.body.classList.contains("dark-mode");
+      return {
+        ink: dark ? "#F8FAFC" : "#0F172A",
+        blue: "#1E3A8A", teal: "#14B8A6", amber: "#F59E0B", purple: "#8B5CF6", slate: "#64748B"
+      };
+    }
+
+    function renderKPIs() {
+      const getArr = col => currentScope === "ALL" ? getPooled(col) : RAW_SCORES[currentScope][col];
+      const stTX4 = calcStats(getArr("TX4"));
+      const stGK1 = calcStats(getArr("GK1"));
+      const stDTB = calcStats(getArr("DTB"));
+      const sv = SURVEY_DATA[currentScope];
+      const scopeName = currentScope === "ALL" ? "Cả 2 lớp (92 HS)" : `Lớp ${currentScope} (46 HS)`;
+
+      const items = [
+        { lbl: `ĐTB Thường xuyên 4 (${scopeName})`, val: fmt(stTX4.mean), sub: `Trung vị: ${fmt(stTX4.med)} • Min–Max: ${fmt(stTX4.min)}–${fmt(stTX4.max)}`, bar: "#14B8A6" },
+        { lbl: `ĐTB Giữa kì I (${scopeName})`, val: fmt(stGK1.mean), sub: `Trung vị: ${fmt(stGK1.med)} • ĐLC: ${fmt(stGK1.std)}`, bar: "#1E3A8A" },
+        { lbl: `ĐTB Môn HK I tạm tính`, val: fmt(stDTB.mean), sub: `Trung vị: ${fmt(stDTB.med)} • ĐLC: ${fmt(stDTB.std)}`, bar: "#8B5CF6" },
+        { lbl: `Tỉ lệ ≥ 8,0 điểm ở TX4`, val: `${fmt(stTX4.bands[3].pct, 1)}%`, sub: `${stTX4.bands[3].count}/${stTX4.n} HS • Dưới 5,0: ${stTX4.bands[0].count} HS`, bar: "#F59E0B" },
+        { lbl: `HS khảo sát thường xuyên`, val: `${sv.regular}/${sv.n}`, sub: `Đạt ${fmt(sv.regular / sv.n * 100, 1)}% HS tham gia phiếu`, bar: "#0EA5E9" }
+      ];
+      document.getElementById("kpiRow").innerHTML = items.map(k => `
+        <div class="kpi-card" style="--accent-bar:${k.bar}">
+          <div class="kpi-label">${k.lbl}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTable(targetId, dataObj) {
+      const cols = [["TX1","Thường xuyên 1"],["TX2","Thường xuyên 2"],["TX3","Thường xuyên 3"],["TX4","Thường xuyên 4 (Mới)"],["GK1","Giữa kì I"],["DTB","ĐTB HK I tạm tính"]];
+      document.getElementById(targetId).innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Cột điểm</th><th class="center">n</th><th class="num">ĐTB</th><th class="num">Trung vị</th>
+              <th class="num">ĐLC</th><th class="num">Min–Max</th>
+              <th class="num">&lt;5,0</th><th class="num">5,0–&lt;6,5</th><th class="num">6,5–&lt;8,0</th><th class="num">8,0–10,0</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cols.map(([k, lbl]) => {
+              const s = calcStats(dataObj[k]);
+              return `<tr>
+                <td><strong>${lbl}</strong> ${k === 'TX4' ? '<span class="badge-ok">MỚI</span>' : ''}</td>
+                <td class="center">${s.n}</td>
+                <td class="num"><strong>${fmt(s.mean)}</strong></td>
+                <td class="num">${fmt(s.med)}</td>
+                <td class="num">${fmt(s.std)}</td>
+                <td class="num">${fmt(s.min)}–${fmt(s.max)}</td>
+                <td class="num">${s.bands[0].count} (${fmt(s.bands[0].pct,1)}%)</td>
+                <td class="num">${s.bands[1].count} (${fmt(s.bands[1].pct,1)}%)</td>
+                <td class="num">${s.bands[2].count} (${fmt(s.bands[2].pct,1)}%)</td>
+                <td class="num"><strong>${s.bands[3].count} (${fmt(s.bands[3].pct,1)}%)</strong></td>
+              </tr>`;
+            }).join("")}
+            <tr>
+              <td><strong>TX5 / CK1</strong></td>
+              <td class="center" colspan="9"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAll() {
+      const c = colors();
+      renderKPIs();
+
+      const sv = SURVEY_DATA[currentScope];
+      const avgGrp = (s, a, b, type) => {
+        let sum = 0; for (let i = a; i < b; i++) sum += mean4(s.A[i][type]); return sum / (b - a);
+      };
+      mkChart("chartSurveyGroups", {
+        type: "bar",
+        data: {
+          labels: ["Năng lực tự học", "Thao tác tư duy", "Kiểm chứng số"],
+          datasets: [
+            { label: "Trước đây", data: [avgGrp(sv,0,4,'pre'), avgGrp(sv,4,8,'pre'), avgGrp(sv,8,12,'pre')], backgroundColor: c.slate, borderRadius: 6 },
+            { label: "Hiện nay", data: [avgGrp(sv,0,4,'post'), avgGrp(sv,4,8,'post'), avgGrp(sv,8,12,'post')], backgroundColor: c.blue, borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 1, max: 4, ticks: { color: c.ink } }, x: { ticks: { color: c.ink } } } }
+      });
+      document.getElementById("noteSurveyGroups").innerHTML = `<strong>Phạm vi ${currentScope === 'ALL' ? 'cả 2 lớp (87 HS)' : currentScope}:</strong> Cả 3 nhóm chỉ báo đều tăng rõ rệt trên thang đo 4 mức.`;
+
+      mkChart("chartSurveyRadar", {
+        type: "radar",
+        data: {
+          labels: Array.from({length: 12}, (_, i) => `A${i+1}`),
+          datasets: [
+            { label: "10A2", data: SURVEY_DATA["10A2"].A.map(x => mean4(x.post)), borderColor: c.blue, backgroundColor: "rgba(30,58,138,0.16)" },
+            { label: "10A4", data: SURVEY_DATA["10A4"].A.map(x => mean4(x.post)), borderColor: c.teal, backgroundColor: "rgba(20,184,166,0.16)" }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 2.5, max: 4.0 } } }
+      });
+
+      ["10A2", "10A4"].forEach(cl => {
+        renderTable(`table${cl}`, RAW_SCORES[cl]);
+        const keys = ["TX1","TX2","TX3","TX4","GK1","DTB"];
+        const lbls = ["TX1","TX2","TX3","TX4","GK1","ĐTB HK I"];
+        mkChart(`chartTrend${cl}`, {
+          type: "line",
+          data: {
+            labels: lbls,
+            datasets: [
+              { label: "Điểm TB", data: keys.map(k => calcStats(RAW_SCORES[cl][k]).mean), borderColor: c.blue, backgroundColor: c.blue, tension: 0.25, pointRadius: 5 },
+              { label: "Trung vị", data: keys.map(k => calcStats(RAW_SCORES[cl][k]).med), borderColor: c.teal, backgroundColor: c.teal, tension: 0.25, pointRadius: 5 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 6, max: 9.5, ticks: { color: c.ink } }, x: { ticks: { color: c.ink } } } }
+        });
+        const sTX4 = calcStats(RAW_SCORES[cl].TX4);
+        const sDTB = calcStats(RAW_SCORES[cl].DTB);
+        mkChart(`chartBands${cl}`, {
+          type: "bar",
+          data: {
+            labels: ["<5,0", "5,0–<6,5", "6,5–<8,0", "8,0–10,0"],
+            datasets: [
+              { label: "TX4 (% HS)", data: sTX4.bands.map(b => b.pct), backgroundColor: c.teal, borderRadius: 6 },
+              { label: "ĐTB HK I (% HS)", data: sDTB.bands.map(b => b.pct), backgroundColor: c.purple, borderRadius: 6 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 85, ticks: { color: c.ink } }, x: { ticks: { color: c.ink } } } }
+        });
+      });
+
+      const cmpKeys = ["TX1","TX2","TX3","TX4","GK1","DTB"];
+      const cmpNames = { TX1:"TX1", TX2:"TX2", TX3:"TX3", TX4:"TX4 (Mới)", GK1:"GK1", DTB:"ĐTB HK I" };
+      document.getElementById("tableCompare").innerHTML = `
+        <table>
+          <thead><tr><th>Cột</th><th class="num">10A2 ĐTB (SD)</th><th class="num">10A4 ĐTB (SD)</th><th class="num">Chênh lệch (10A2 − 10A4)</th></tr></thead>
+          <tbody>${cmpKeys.map(k => {
+            const s2 = calcStats(RAW_SCORES["10A2"][k]), s4 = calcStats(RAW_SCORES["10A4"][k]);
+            const diff = s2.mean - s4.mean;
+            return `<tr><td><strong>${cmpNames[k]}</strong></td><td class="num">${fmt(s2.mean)} (${fmt(s2.std)})</td><td class="num">${fmt(s4.mean)} (${fmt(s4.std)})</td><td class="num"><strong>${diff > 0 ? '+' : ''}${fmt(diff)}</strong></td></tr>`;
+          }).join("")}</tbody>
+        </table>
+      `;
+      mkChart("chartCompareMeans", {
+        type: "bar",
+        data: {
+          labels: cmpKeys.map(k => cmpNames[k]),
+          datasets: [
+            { label: "10A2", data: cmpKeys.map(k => calcStats(RAW_SCORES["10A2"][k]).mean), backgroundColor: c.blue, borderRadius: 6 },
+            { label: "10A4", data: cmpKeys.map(k => calcStats(RAW_SCORES["10A4"][k]).mean), backgroundColor: c.teal, borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 6, max: 9.2, ticks: { color: c.ink } }, x: { ticks: { color: c.ink } } } }
+      });
+      mkChart("chartCompareTX4Bands", {
+        type: "bar",
+        data: {
+          labels: ["<5,0", "5,0–<6,5", "6,5–<8,0", "8,0–10,0"],
+          datasets: [
+            { label: "10A2 – TX4 (%)", data: calcStats(RAW_SCORES["10A2"].TX4).bands.map(b => b.pct), backgroundColor: c.blue, borderRadius: 6 },
+            { label: "10A4 – TX4 (%)", data: calcStats(RAW_SCORES["10A4"].TX4).bands.map(b => b.pct), backgroundColor: c.teal, borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 85, ticks: { color: c.ink } }, x: { ticks: { color: c.ink } } } }
+      });
+
+      const pooledObj = { TX1: getPooled("TX1"), TX2: getPooled("TX2"), TX3: getPooled("TX3"), TX4: getPooled("TX4"), GK1: getPooled("GK1"), DTB: getPooled("DTB") };
+      renderTable("tablePooled", pooledObj);
+      mkChart("chartPooledTrend", {
+        type: "line",
+        data: {
+          labels: ["TX1","TX2","TX3","TX4","GK1","ĐTB HK I"],
+          datasets: [
+            { label: "ĐTB (N=92)", data: cmpKeys.map(k => calcStats(pooledObj[k]).mean), borderColor: c.blue, backgroundColor: c.blue, tension: 0.25, pointRadius: 5 },
+            { label: "Trung vị (N=92)", data: cmpKeys.map(k => calcStats(pooledObj[k]).med), borderColor: c.amber, backgroundColor: c.amber, tension: 0.25, pointRadius: 5 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 6.5, max: 9.0, ticks: { color: c.ink } }, x: { ticks: { color: c.ink } } } }
+      });
+      mkChart("chartPooledBands", {
+        type: "bar",
+        data: {
+          labels: ["<5,0", "5,0–<6,5", "6,5–<8,0", "8,0–10,0"],
+          datasets: [
+            { label: "TX1 (%)", data: calcStats(pooledObj.TX1).bands.map(b => b.pct), backgroundColor: c.slate },
+            { label: "TX4 (%)", data: calcStats(pooledObj.TX4).bands.map(b => b.pct), backgroundColor: c.teal },
+            { label: "GK1 (%)", data: calcStats(pooledObj.GK1).bands.map(b => b.pct), backgroundColor: c.blue }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 75, ticks: { color: c.ink } }, x: { ticks: { color: c.ink } } } }
+      });
+    }
+
+    document.getElementById("scopeFilter").addEventListener("change", e => { currentScope = e.target.value; renderAll(); });
+    document.getElementById("btnTheme").addEventListener("click", () => { document.body.classList.toggle("dark-mode"); renderAll(); });
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    document.getElementById("btnDownloadAll").addEventListener("click", downloadAllCharts);
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const rows = [["Lop","Cot","N","DTB","TrungVi","DLC","Min","Max","Duoi5_Pct","5_65_Pct","65_8_Pct","8_10_Pct"]];
+      ["10A2","10A4"].forEach(cl => {
+        ["TX1","TX2","TX3","TX4","GK1","DTB"].forEach(k => {
+          const s = calcStats(RAW_SCORES[cl][k]);
+          rows.push([cl, k, s.n, s.mean.toFixed(2), s.med.toFixed(2), s.std.toFixed(2), s.min, s.max, ...s.bands.map(b => b.pct.toFixed(2))]);
+        });
+      });
+      const blob = new Blob(["\uFEFF" + rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "tong_hop_diem_10A2_10A4_co_TX4.csv"; a.click();
+      showToast("Đã xuất file CSV tổng hợp có TX4!");
     });
-    document.getElementById("btnCsv").addEventListener("click", ()=>{
-      const rows=[["Lop","Cot","DTB","TrungVi","DLC","TyLe_8_10"]];
-      ["10A2","10A4"].forEach(cl=>["TX1","TX2","TX3","TX4","GK1","DTB"].forEach(k=>{ const s=stats(RAW[cl][k]); rows.push([cl,k,s.mean.toFixed(2),s.med.toFixed(2),s.std.toFixed(2),s.bands[3].p.toFixed(1)]); }));
-      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.join(",")).join("\n")],{type:"text/csv;charset=utf-8;"}));
-      a.download="minh_chung_sang_kien_10A2_10A4_TX4.csv"; a.click(); toast("Đã xuất CSV!");
-    });
-    render();
+
+    renderAll();
   </script>
 </body>
 </html>
