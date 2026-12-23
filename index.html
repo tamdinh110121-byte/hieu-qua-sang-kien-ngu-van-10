@@ -3,1954 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo Cáo Sáng Kiến Ngữ Văn 10 – GV: Đinh Thị Thanh Tâm (2026–2027)</title>
+  <title>Minh Chứng Sáng Kiến Ngữ Văn 10 – GV: Đinh Thị Thanh Tâm (2026–2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --blue: #1E3A8A;
-      --blue-dark: #0F245C;
-      --teal: #14B8A6;
-      --teal-dark: #0D9488;
-      --amber: #F59E0B;
-      --amber-dark: #D97706;
-      --purple: #8B5CF6;
-      --purple-dark: #7C3AED;
-      --slate: #64748B;
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --surface-soft: #F1F5F9;
-      --ink: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --shadow: 0 14px 34px -14px rgba(30, 58, 138, 0.14);
-      --radius: 18px;
-      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --blue: #1E3A8A; --teal: #0F766E; --teal-bright: #14B8A6; --amber: #D97706;
+      --purple: #7C3AED; --slate: #64748B; --bg: #F8FAFC; --surface: #FFFFFF;
+      --soft: #F1F5F9; --ink: #0F172A; --muted: #475569; --border: #E2E8F0;
+      --radius: 18px; --shadow: 0 14px 34px -14px rgba(30,58,138,0.14);
     }
-
-    body.dark-mode {
-      --bg: #081224;
-      --surface: #0F1F3A;
-      --surface-soft: #162B4F;
-      --ink: #F8FAFC;
-      --muted: #94A3B8;
-      --border: #233B64;
-      --shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.65);
-    }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-
-    /* Top Story Ribbon */
-    .story-ribbon {
-      background: #0B1736;
-      color: #E2E8F0;
-      font-size: 12px;
-      padding: 8px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .story-ribbon-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .story-step {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      color: #CBD5E1;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-    }
-    .story-step.active {
-      background: linear-gradient(135deg, var(--teal), #0EA5E9);
-      color: #FFFFFF;
-    }
-    .story-arrow { color: #64748B; font-weight: 700; }
-
-    /* Hero Header */
-    .hero {
-      background: linear-gradient(135deg, #1E3A8A 0%, #172554 48%, #0F766E 100%);
-      color: #FFFFFF;
-      padding: 40px 20px 44px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.28), transparent 45%),
-                  radial-gradient(circle at 12% 85%, rgba(139, 92, 246, 0.24), transparent 48%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.24);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .hero-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #FEF3C7;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(20px, 2.7vw, 31px);
-      line-height: 1.28;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      font-size: 14px;
-      color: #E2E8F0;
-      margin-top: 12px;
-    }
-    .hero-meta span strong { color: #FFFFFF; }
-
-    /* Sticky Navigation & Control Bar */
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(248, 250, 252, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
-    }
-    body.dark-mode .sticky-nav {
-      background: rgba(8, 18, 36, 0.94);
-    }
-    .nav-wrap {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .nav-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .control-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .select-control, .search-control, .btn-ui {
-      font-family: inherit;
-      font-size: 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 7px 12px;
-      transition: var(--transition);
-    }
-    .select-control { font-weight: 600; cursor: pointer; }
-    .search-control { min-width: 210px; }
-    .btn-ui {
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-ui:hover {
-      border-color: var(--blue);
-      transform: translateY(-1px);
-    }
-    .btn-ui.primary {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
-    }
-    .btn-ui.teal {
-      background: var(--teal-dark);
-      color: #FFFFFF;
-      border-color: var(--teal-dark);
-    }
-
-    .sec-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
-    }
-    .sec-pill {
-      flex: 0 0 auto;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface-soft);
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      transition: var(--transition);
-    }
-    .sec-pill:hover {
-      color: var(--blue);
-      border-color: rgba(30, 58, 138, 0.25);
-      background: var(--surface);
-    }
-
-    /* Layout Container */
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 28px 16px 72px;
-    }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 26px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      transition: var(--transition);
-    }
-    .kpi-card:hover { transform: translateY(-3px); }
-    .kpi-card::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: var(--accent-bar, var(--blue));
-    }
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-    }
-    .kpi-val {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--ink);
-      margin: 6px 0 4px;
-      line-height: 1.15;
-    }
-    .kpi-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Section Cards */
-    .chapter-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .chapter-card.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .chapter-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 2px solid var(--surface-soft);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
-    .chapter-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(30, 58, 138, 0.1);
-      color: var(--blue);
-    }
-    body.dark-mode .chapter-tag {
-      background: rgba(20, 184, 166, 0.18);
-      color: #5EEAD4;
-    }
-    .chapter-card h2 {
-      margin: 0;
-      font-size: clamp(18px, 2vw, 22px);
-      font-weight: 800;
-      color: var(--blue);
-    }
-    body.dark-mode .chapter-card h2 { color: #93C5FD; }
-    .chapter-card h3 {
-      margin: 22px 0 10px;
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Grids & Chart Boxes */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 20px;
-      margin-top: 14px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-top: 14px;
-    }
-    @media (max-width: 640px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .chapter-card { padding: 18px 16px; }
-    }
-
-    .chart-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .chart-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 4px;
-    }
-    .chart-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .canvas-wrap {
-      position: relative;
-      height: 290px;
-      width: 100%;
-    }
-    .canvas-wrap.tall { height: 340px; }
-    .comment-box {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: var(--surface);
-      border-left: 4px solid var(--teal);
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .comment-box.amber { border-left-color: var(--amber); }
-    .comment-box.purple { border-left-color: var(--purple); }
-    .comment-box.blue { border-left-color: var(--blue); }
-
-    /* Tables & Fallback */
-    .table-box {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      margin-top: 12px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
-    }
-    th {
-      background: var(--surface-soft);
-      font-weight: 700;
-      color: var(--ink);
-    }
-    tr:last-child td { border-bottom: none; }
+    body { margin: 0; font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .hero { background: linear-gradient(135deg, #1E3A8A 0%, #172554 50%, #0F766E 100%); color: #FFF; padding: 36px 20px 40px; }
+    .hero-inner, .nav-wrap, .container { max-width: 1320px; margin: 0 auto; }
+    .hero-badge { display: inline-block; padding: 5px 13px; border-radius: 999px; background: rgba(255,255,255,0.15); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(19px, 2.5vw, 29px); line-height: 1.3; font-weight: 800; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13.5px; color: #E2E8F0; }
+    .sticky-nav { position: sticky; top: 0; z-index: 50; background: rgba(248,250,252,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav-wrap { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+    .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button { font-family: inherit; font-size: 13px; border-radius: 10px; border: 1px solid var(--border); padding: 7px 12px; cursor: pointer; font-weight: 600; }
+    select { background: #FFF; color: var(--ink); }
+    .btn-amber { background: var(--amber); color: #FFF; border-color: var(--amber); }
+    .btn-teal { background: var(--teal); color: #FFF; border-color: var(--teal); }
+    .btn-blue { background: var(--blue); color: #FFF; border-color: var(--blue); }
+    .container { padding: 24px 16px 64px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); border-top: 4px solid var(--c, var(--blue)); }
+    .kpi .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 27px; font-weight: 800; margin: 4px 0; }
+    .kpi .sub { font-size: 12px; color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 22px; box-shadow: var(--shadow); }
+    .card h2 { margin: 0 0 14px; font-size: 20px; color: var(--blue); border-bottom: 2px solid var(--soft); padding-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 18px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; }
+    .box-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .box-title { font-size: 14.5px; font-weight: 700; margin: 0; }
+    .box-sub { font-size: 12px; color: var(--muted); }
+    .btn-dl { background: rgba(15,118,110,0.1); color: var(--teal); border: 1px solid var(--teal); font-size: 11.5px; padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
+    .btn-dl:hover { background: var(--teal); color: #FFF; }
+    .wrap { position: relative; height: 295px; }
+    .note { margin-top: 10px; padding: 10px 13px; border-radius: 10px; background: #FFF; border-left: 4px solid var(--teal); font-size: 13px; }
+    .tbl { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #FFF; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { background: var(--soft); text-align: left; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .center { text-align: center; }
-    .badge-na {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(245, 158, 11, 0.16);
-      color: #B45309;
-    }
-    body.dark-mode .badge-na { color: #FCD34D; }
-
-    /* Flowchart & Infographic */
-    .flow-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
-    }
-    .flow-step {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--blue);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-    }
-    .flow-step:nth-child(2n) { border-top-color: var(--teal); }
-    .flow-step:nth-child(3n) { border-top-color: var(--purple); }
-    .flow-step strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--blue); }
-    body.dark-mode .flow-step strong { color: #93C5FD; }
-
-    .callout {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      margin: 12px 0;
-    }
-
-    /* Boxplot custom SVG/HTML */
-    .bp-row {
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-    .bp-row:last-child { border-bottom: none; }
-    .bp-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .bp-track {
-      position: relative;
-      height: 24px;
-      background: var(--surface-soft);
-      border-radius: 6px;
-    }
-    .bp-whisker {
-      position: absolute;
-      top: 11px;
-      height: 2px;
-      background: var(--slate);
-    }
-    .bp-box {
-      position: absolute;
-      top: 4px;
-      height: 16px;
-      border-radius: 4px;
-      background: rgba(30, 58, 138, 0.25);
-      border: 2px solid var(--blue);
-    }
-    .bp-med {
-      position: absolute;
-      top: 2px;
-      width: 3px;
-      height: 20px;
-      background: var(--amber-dark);
-    }
-
-    /* Council presentation mode */
-    body.council-mode .nav-wrap .sec-pills,
-    body.council-mode .search-control { display: none; }
-    body.council-mode .chapter-card { font-size: 15px; }
-    body.council-mode .kpi-val { font-size: 34px; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 100;
-      background: #0F172A;
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: var(--transition);
-      pointer-events: none;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media print {
-      .sticky-nav, .toast, #btnTheme, #btnFull, #btnCouncil, #btnPrint, #btnExportCsv { display: none !important; }
-      .chapter-card { opacity: 1 !important; transform: none !important; box-shadow: none; break-inside: avoid; }
-    }
+    .tag-ok { background: #CCFBF1; color: #0F766E; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #0F172A; color: #FFF; padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; transition: 0.25s; pointer-events: none; }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <!-- Story Progression Ribbon -->
-  <div class="story-ribbon" aria-label="Tiến trình câu chuyện nghiên cứu">
-    <div class="story-ribbon-inner">
-      <span class="story-step active">1. THỰC TRẠNG</span><span class="story-arrow">→</span>
-      <span class="story-step">2. GIẢI PHÁP CẢI TIẾN</span><span class="story-arrow">→</span>
-      <span class="story-step">3. TRIỂN KHAI</span><span class="story-arrow">→</span>
-      <span class="story-step">4. KHẢO SÁT</span><span class="story-arrow">→</span>
-      <span class="story-step">5. KẾT QUẢ HỌC TẬP</span><span class="story-arrow">→</span>
-      <span class="story-step">6. ĐỐI CHIẾU MINH CHỨNG</span><span class="story-arrow">→</span>
-      <span class="story-step">7. ĐÁNH GIÁ HIỆU QUẢ</span><span class="story-arrow">→</span>
-      <span class="story-step">8. KẾT LUẬN</span>
-    </div>
-  </div>
-
-  <!-- Hero Header -->
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-top">
-        <span class="hero-badge">BÁO CÁO NGHIÊN CỨU KHOA HỌC GIÁO DỤC • SÁNG KIẾN CẤP TỈNH</span>
-        <span class="hero-status">Cập nhật: 15/12/2026 • Đánh giá hiệu quả bước đầu (HK I)</span>
-      </div>
+      <div class="hero-badge">HỒ SƠ MINH CHỨNG SÁNG KIẾN CẤP TỈNH • NĂM HỌC 2026–2027</div>
       <h1>XÂY DỰNG VÀ SỬ DỤNG HỆ THỐNG HỌC LIỆU HƯỚNG DẪN TỰ HỌC THEO ĐẶC TRƯNG THỂ LOẠI NHẰM PHÁT TRIỂN NĂNG LỰC TỰ HỌC VÀ NĂNG LỰC SỐ CHO HỌC SINH LỚP 10 TRONG MÔN NGỮ VĂN</h1>
       <div class="hero-meta">
-        <span>Tác giả: <strong>Đinh Thị Thanh Tâm</strong></span>
+        <span>Tác giả: <strong>GV: Đinh Thị Thanh Tâm</strong></span>
         <span>Đơn vị: <strong>Trường THPT Nguyễn Trung Trực 2</strong></span>
-        <span>Năm học: <strong>2026–2027</strong></span>
-        <span>Đối tượng áp dụng: <strong>Lớp 10A2 (46 HS sổ điểm; 41 HS khảo sát) &amp; Lớp 10A4 (46 HS sổ điểm; 46 HS khảo sát)</strong></span>
+        <span>Quy mô: <strong>10A2 (46 HS) &amp; 10A4 (46 HS) • Khảo sát: 87 HS</strong></span>
       </div>
     </div>
   </header>
 
-  <!-- Sticky Navigation -->
-  <nav class="sticky-nav" aria-label="Điều hướng chuyên mục báo cáo">
+  <nav class="sticky-nav">
     <div class="nav-wrap">
-      <div class="nav-controls">
-        <div class="control-group">
-          <label for="scopeFilter" style="font-size:12.5px;font-weight:700;">Phạm vi phân tích:</label>
-          <select id="scopeFilter" class="select-control">
-            <option value="ALL">Tổng hợp cả hai lớp (10A2 + 10A4)</option>
-            <option value="10A2">Lớp 10A2</option>
-            <option value="10A4">Lớp 10A4</option>
-          </select>
-          <input id="storySearch" type="search" class="search-control" placeholder="Tìm từ khóa chuyên mục, chỉ báo..." />
-        </div>
-        <div class="control-group">
-          <button id="btnTheme" class="btn-ui" type="button">Sáng / Tối</button>
-          <button id="btnCouncil" class="btn-ui primary" type="button">Trình chiếu Hội đồng</button>
-          <button id="btnFull" class="btn-ui" type="button">Toàn màn hình</button>
-          <button id="btnExportCsv" class="btn-ui teal" type="button">Xuất CSV tổng hợp</button>
-          <button id="btnPrint" class="btn-ui" type="button">In / Lưu PDF</button>
-        </div>
+      <div class="group">
+        <label for="scope" style="font-size:13px;font-weight:700;">Phạm vi:</label>
+        <select id="scope">
+          <option value="ALL">Tổng hợp hai lớp (N = 92)</option>
+          <option value="10A2">Lớp 10A2 (46 HS)</option>
+          <option value="10A4">Lớp 10A4 (46 HS)</option>
+        </select>
       </div>
-      <div class="sec-pills">
-        <a class="sec-pill" href="#sec-1">1. Tổng quan</a>
-        <a class="sec-pill" href="#sec-2">2. Cải tiến học liệu</a>
-        <a class="sec-pill" href="#sec-3">3. Phương pháp &amp; Xử lí</a>
-        <a class="sec-pill" href="#sec-4">4. Khảo sát 10A2</a>
-        <a class="sec-pill" href="#sec-5">5. Khảo sát 10A4</a>
-        <a class="sec-pill" href="#sec-6">6. Tổng hợp khảo sát</a>
-        <a class="sec-pill" href="#sec-7">7. Điểm số 10A2</a>
-        <a class="sec-pill" href="#sec-8">8. Điểm số 10A4</a>
-        <a class="sec-pill" href="#sec-9">9. So sánh 2 lớp</a>
-        <a class="sec-pill" href="#sec-10">10. Tổng hợp điểm</a>
-        <a class="sec-pill" href="#sec-11">11. Đối chiếu minh chứng</a>
-        <a class="sec-pill" href="#sec-12">12. Hiệu quả sáng kiến</a>
-        <a class="sec-pill" href="#sec-13">13. Hạn chế &amp; Khuyến nghị</a>
-        <a class="sec-pill" href="#sec-14">14. Kết luận &amp; Nhân rộng</a>
-        <a class="sec-pill" href="#sec-15">15. Phương pháp &amp; Nguồn</a>
+      <div class="group">
+        <button id="btnAllPng" class="btn-amber" type="button">⬇ Tải tất cả ảnh HD (PNG)</button>
+        <button id="btnCsv" class="btn-teal" type="button">Xuất CSV</button>
+        <button id="btnPrint" class="btn-blue" type="button">In / Lưu PDF</button>
       </div>
     </div>
   </nav>
 
   <main class="container">
-    <!-- Dynamic KPI Row -->
-    <div id="kpiRow" class="kpi-grid"></div>
+    <div id="kpis" class="kpi-grid"></div>
 
-    <!-- 1. Tổng quan sáng kiến -->
-    <section id="sec-1" class="chapter-card" data-keywords="thực trạng tổng quan tự học năng lực số đặc trưng thể loại 10a2 10a4">
-      <div class="chapter-head">
-        <h2>1. Tổng quan sáng kiến (Giai đoạn 1: THỰC TRẠNG)</h2>
-        <span class="chapter-tag">Chuyên mục 01 / 15</span>
-      </div>
-      <p>Trong chương trình Ngữ văn lớp 10 theo định hướng phát triển phẩm chất và năng lực, việc đọc hiểu văn bản theo thể loại (thơ, truyện, văn bản nghị luận, văn bản thông tin) đòi hỏi học sinh chủ động huy động tri thức thể loại, thao tác tư duy văn học và năng lực khai thác thông tin số đáng tin cậy. Qua thực tiễn giảng dạy tại <strong>Trường THPT Nguyễn Trung Trực 2</strong> năm học 2026–2027, nhiều học sinh lớp 10 còn lúng túng khi tự chuẩn bị bài ở nhà: chưa xác định rõ trọng tâm theo đặc trưng thể loại, dễ sao chép lời giải có sẵn trên mạng hoặc lạm dụng công cụ AI thiếu kiểm chứng, dẫn đến hạn chế về khả năng tự tổ chức ý và lập luận cá nhân.</p>
-      <div class="flow-row">
-        <div class="flow-step"><strong>Bước 1. Khảo sát thực trạng</strong>Nhận diện thói quen tự học, khó khăn nhận thức và mức độ sử dụng học liệu của HS lớp 10A2 và 10A4.</div>
-        <div class="flow-step"><strong>Bước 2. Thiết kế học liệu thể loại</strong>Xây dựng khung hướng dẫn tự học gắn với đặc trưng từng thể loại văn bản lớp 10.</div>
-        <div class="flow-step"><strong>Bước 3. Triển khai &amp; hỗ trợ số</strong>Tích hợp Form hướng dẫn, bản đồ đọc, giải mã mẫu, quy tắc kiểm chứng nguồn số và AI có trách nhiệm.</div>
-        <div class="flow-step"><strong>Bước 4. Đa nguồn minh chứng</strong>Đối chiếu kết quả khảo sát tự đánh giá với kết quả đánh giá thường xuyên (TX1–TX3) và giữa kì I (GK1).</div>
-      </div>
-    </section>
-
-    <!-- 2. Mục tiêu và nội dung cải tiến học liệu -->
-    <section id="sec-2" class="chapter-card" data-keywords="mục tiêu giải pháp cải tiến học liệu c1 c7 thể loại năng lực số">
-      <div class="chapter-head">
-        <h2>2. Mục tiêu và nội dung cải tiến học liệu (Giai đoạn 2: GIẢI PHÁP CẢI TIẾN)</h2>
-        <span class="chapter-tag">Chuyên mục 02 / 15</span>
-      </div>
-      <p>Sáng kiến hướng tới mục tiêu kép: (i) bồi dưỡng <strong>năng lực tự học</strong> và thao tác tư duy đọc hiểu – viết gắn với đặc trưng thể loại Ngữ văn 10; (ii) rèn luyện <strong>năng lực số</strong> theo hướng khai thác chủ động, kiểm chứng thông tin và sử dụng công cụ số/AI có trách nhiệm, liêm chính học thuật.</p>
-      <div class="grid-3">
-        <div class="chart-box">
-          <div class="chart-title">C1 &amp; C2: Khung nhiệm vụ và Bản đồ thể loại</div>
-          <div class="comment-box blue">Hệ thống Form gợi mở từng chặng đọc kết hợp bản đồ đọc theo đặc trưng thể loại giúp học sinh biết cần đọc gì, tìm dấu hiệu nghệ thuật nào thay vì đọc dàn trải.</div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">C3, C6 &amp; C7: Giải mã mẫu, Tự kiểm và Định lượng</div>
-          <div class="comment-box">Hoạt động giải mã bài mẫu giúp nhận diện cách lập luận và diễn đạt chuẩn; câu hỏi tự kiểm hỗ trợ tự rà soát trước khi nộp; khối lượng nhiệm vụ được chia bậc vừa sức.</div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">C4 &amp; C5: Kiểm chứng nguồn số &amp; AI trách nhiệm</div>
-          <div class="comment-box purple">Hướng dẫn đối chiếu nguồn thông tin trên mạng, quy định ghi chú/kiểm chứng khi sử dụng hỗ trợ số và AI, hạn chế tình trạng sao chép thiếu hiểu biết.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Phương pháp khảo sát và xử lí dữ liệu -->
-    <section id="sec-3" class="chapter-card" data-keywords="phương pháp khảo sát xử lí dữ liệu bảo mật làm sạch excel thang đo">
-      <div class="chapter-head">
-        <h2>3. Phương pháp khảo sát và xử lí dữ liệu (Giai đoạn 3: TRIỂN KHAI &amp; QUY TRÌNH)</h2>
-        <span class="chapter-tag">Chuyên mục 03 / 15</span>
-      </div>
-      <p>Hệ thống minh chứng kết hợp dữ liệu khảo sát học sinh (thang đo 4 mức độ) và dữ liệu sổ điểm chi tiết môn Ngữ văn Học kì I năm học 2026–2027 (thang điểm 10). Toàn bộ dữ liệu được kiểm tra trùng lặp, kiểm tra giá trị thiếu và phạm vi hợp lệ [0; 10]; <strong>không tự động chuyển ô điểm trống thành 0</strong>; <strong>không loại bỏ học sinh có điểm thấp</strong>; và <strong>tuyệt đối không công khai họ tên, mã định danh hay bảng điểm cá nhân</strong> trên mã nguồn hoặc giao diện báo cáo.</p>
-      <div id="auditSummaryBox" class="table-box"></div>
-      <div class="comment-box amber"><strong>Nguyên tắc đối chiếu thang đo:</strong> Kết quả khảo sát tự đánh giá (thang 4 mức) và điểm kiểm tra đánh giá của giáo viên (thang 10) đo lường hai khía cạnh khác nhau. Việc đối chiếu được thực hiện ở cấp độ lớp và tổng thể, không đồng nhất điểm khảo sát với điểm số môn học hay quy chụp quan hệ nhân quả tuyệt đối khi độ khó và nội dung từng bài đánh giá có thể khác nhau.</div>
-    </section>
-
-    <!-- 4. Phân tích khảo sát lớp 10A2 -->
-    <section id="sec-4" class="chapter-card" data-keywords="khảo sát lớp 10a2 tự học tư duy kiểm chứng thông tin số">
-      <div class="chapter-head">
-        <h2>4. Phân tích khảo sát lớp 10A2 (Giai đoạn 4: KHẢO SÁT)</h2>
-        <span class="chapter-tag">Chuyên mục 04 / 15</span>
-      </div>
-      <p>Khảo sát lớp <strong>10A2</strong> ghi nhận <strong>41 học sinh</strong> tham gia trả lời phiếu (trong đó <strong>32 học sinh</strong> sử dụng học liệu thường xuyên – chiếm 78,05%, và <strong>9 học sinh</strong> sử dụng một vài lần – chiếm 21,95%). Dữ liệu dưới đây giữ nguyên toàn bộ số liệu khảo sát của lớp 10A2.</p>
-      <div id="survey10A2Narrative" class="callout"></div>
+    <section class="card">
+      <h2>1. Minh chứng chuyển biến từ TX1 → TX4 &amp; ĐTB tạm tính HK I</h2>
       <div class="grid-2">
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A2 – So sánh điểm trung bình 3 nhóm năng lực (Trước vs Hiện nay)</div>
-          <div class="chart-meta">Đơn vị: Điểm trung bình trên thang đo 4 mức (n = 41 HS lớp 10A2)</div>
-          <div class="canvas-wrap"><canvas id="chartSurveyGroups10A2"></canvas></div>
-          <div id="noteSurveyGroups10A2" class="comment-box"></div>
+        <div class="box">
+          <div class="box-head">
+            <div><div class="box-title">So sánh điểm trung bình các cột đánh giá (10A2 vs 10A4)</div><div class="box-sub">Thang điểm 10 • Đầy đủ TX1, TX2, TX3, TX4, GK1, ĐTB HK I</div></div>
+            <button class="btn-dl" onclick="dlChart('cMeans','01_So_sanh_DTB_10A2_10A4_TX4')">⬇ Tải ảnh HD</button>
+          </div>
+          <div class="wrap"><canvas id="cMeans"></canvas></div>
+          <div class="note"><strong>Luận điểm sáng kiến:</strong> Điểm TX4 tăng rõ ở cả hai lớp (10A2: 7,68; 10A4: 8,33), giúp ĐTB tạm tính HK I duy trì ở mức khá cao (7,64 và 7,67).</div>
         </div>
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A2 – Mức độ đồng thuận với 7 thành phần học liệu (C1–C7)</div>
-          <div class="chart-meta">Đơn vị: Số lượng học sinh theo 4 mức độ đồng thuận (n = 41 HS lớp 10A2)</div>
-          <div class="canvas-wrap"><canvas id="chartSurveyC10A2"></canvas></div>
-          <div id="noteSurveyC10A2" class="comment-box purple"></div>
+        <div class="box">
+          <div class="box-head">
+            <div><div class="box-title">Tỉ lệ HS đạt từ 8,0 điểm trở lên qua các giai đoạn</div><div class="box-sub">Đơn vị: % học sinh (TX1 → TX4 → GK1 → ĐTB HK I)</div></div>
+            <button class="btn-dl" onclick="dlChart('cHigh','02_Ty_le_HS_dat_8_diem_tro_len')">⬇ Tải ảnh HD</button>
+          </div>
+          <div class="wrap"><canvas id="cHigh"></canvas></div>
+          <div class="note"><strong>Luận điểm sáng kiến:</strong> Trên toàn khối (N = 92), nhóm ≥ 8,0 tăng từ 28,3% (TX1) lên 62,0% (TX4) và 60,9% (GK1).</div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Phân tích khảo sát lớp 10A4 -->
-    <section id="sec-5" class="chapter-card" data-keywords="khảo sát lớp 10a4 tự học tư duy kiểm chứng thông tin số">
-      <div class="chapter-head">
-        <h2>5. Phân tích khảo sát lớp 10A4 (Giai đoạn 4: KHẢO SÁT)</h2>
-        <span class="chapter-tag">Chuyên mục 05 / 15</span>
-      </div>
-      <p>Khảo sát lớp <strong>10A4</strong> ghi nhận <strong>46 học sinh</strong> tham gia trả lời phiếu (trong đó <strong>42 học sinh</strong> sử dụng học liệu thường xuyên – chiếm 91,30%, và <strong>4 học sinh</strong> sử dụng một vài lần – chiếm 8,70%). Phân tích dưới đây giữ nguyên toàn bộ dữ liệu khảo sát lớp 10A4 và nêu bật sắc thái riêng của tập thể lớp.</p>
-      <div id="survey10A4Narrative" class="callout"></div>
+    <section class="card">
+      <h2>2. Minh chứng tác động riêng biệt theo lớp (TX1 → TX4)</h2>
       <div class="grid-2">
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A4 – So sánh điểm trung bình 3 nhóm năng lực (Trước vs Hiện nay)</div>
-          <div class="chart-meta">Đơn vị: Điểm trung bình trên thang đo 4 mức (n = 46 HS lớp 10A4)</div>
-          <div class="canvas-wrap"><canvas id="chartSurveyGroups10A4"></canvas></div>
-          <div id="noteSurveyGroups10A4" class="comment-box"></div>
+        <div class="box">
+          <div class="box-head">
+            <div><div class="box-title">Lớp 10A2 – Xu hướng ĐTB &amp; Trung vị (TX1–TX4, GK1, ĐTB)</div><div class="box-sub">63,0% HS tăng điểm từ TX1 sang TX4 (+0,72)</div></div>
+            <button class="btn-dl" onclick="dlChart('c10A2','03_10A2_Xu_huong_diem_TX4')">⬇ Tải ảnh HD</button>
+          </div>
+          <div class="wrap"><canvas id="c10A2"></canvas></div>
         </div>
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A4 – Mức độ đồng thuận với 7 thành phần học liệu (C1–C7)</div>
-          <div class="chart-meta">Đơn vị: Số lượng học sinh theo 4 mức độ đồng thuận (n = 46 HS lớp 10A4)</div>
-          <div class="canvas-wrap"><canvas id="chartSurveyC10A4"></canvas></div>
-          <div id="noteSurveyC10A4" class="comment-box purple"></div>
+        <div class="box">
+          <div class="box-head">
+            <div><div class="box-title">Lớp 10A4 – Xu hướng ĐTB &amp; Trung vị (TX1–TX4, GK1, ĐTB)</div><div class="box-sub">87,0% HS tăng điểm từ TX1 sang TX4 (+1,30) • 80,4% đạt ≥ 8,0 ở TX4</div></div>
+            <button class="btn-dl" onclick="dlChart('c10A4','04_10A4_Xu_huong_diem_TX4')">⬇ Tải ảnh HD</button>
+          </div>
+          <div class="wrap"><canvas id="c10A4"></canvas></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. So sánh và đánh giá tổng hợp kết quả khảo sát -->
-    <section id="sec-6" class="chapter-card" data-keywords="so sánh tổng hợp khảo sát 12 chỉ báo a1 a12 khó khăn b1 b8 radar likert">
-      <div class="chapter-head">
-        <h2>6. So sánh và đánh giá tổng hợp kết quả khảo sát (Giai đoạn 4: KHẢO SÁT)</h2>
-        <span class="chapter-tag">Chuyên mục 06 / 15</span>
-      </div>
-      <p>Tổng hợp khảo sát trên <strong>87 học sinh</strong> (41 HS lớp 10A2 và 46 HS lớp 10A4) cho thấy sự chuyển dịch tích cực ở cả ba nhóm chỉ báo (Năng lực tự học A1–A4, Thao tác tư duy A5–A8, Kiểm chứng thông tin số A9–A12) đồng thời làm rõ các khó khăn còn gặp phải (B1–B8) và mức độ đánh giá từng thành phần học liệu (C1–C7).</p>
+    <section class="card">
+      <h2>3. Minh chứng năng lực tự học &amp; năng lực số (Khảo sát 87 HS)</h2>
       <div class="grid-2">
-        <div class="chart-box">
-          <div class="chart-title">Biểu đồ Radar – Hồ sơ 12 chỉ báo tự đánh giá hiện tại (10A2 vs 10A4)</div>
-          <div class="chart-meta">Đơn vị: Điểm trung bình thang đo 4 mức (chỉ báo A1 đến A12)</div>
-          <div class="canvas-wrap tall"><canvas id="chartSurveyRadar"></canvas></div>
-          <div id="noteSurveyRadar" class="comment-box blue"></div>
+        <div class="box">
+          <div class="box-head">
+            <div><div class="box-title">Chuyển biến 3 nhóm năng lực (Trước vs Hiện nay)</div><div class="box-sub">Thang đo 4 mức độ • Tự học (A1–A4), Tư duy (A5–A8), Số (A9–A12)</div></div>
+            <button class="btn-dl" onclick="dlChart('cSurvey','05_Khao_sat_3_nhom_nang_luc')">⬇ Tải ảnh HD</button>
+          </div>
+          <div class="wrap"><canvas id="cSurvey"></canvas></div>
         </div>
-        <div class="chart-box">
-          <div class="chart-title">Biểu đồ Likert – Cơ cấu mức độ đồng thuận học liệu C1–C7 (Phạm vi đang chọn)</div>
-          <div class="chart-meta">Đơn vị: Tỉ lệ % học sinh theo 4 mức (Rất không đồng ý → Rất đồng ý)</div>
-          <div class="canvas-wrap tall"><canvas id="chartSurveyLikert"></canvas></div>
-          <div id="noteSurveyLikert" class="comment-box teal"></div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="chart-box">
-          <div class="chart-title">Biểu đồ Dumbbell – Chuyển dịch mức độ khó khăn (B1–B8: Trước vs Hiện nay)</div>
-          <div class="chart-meta">Đơn vị: Số lượt học sinh ghi nhận gặp khó khăn ở từng mức</div>
-          <div class="canvas-wrap"><canvas id="chartSurveyDumbbell"></canvas></div>
-          <div id="noteSurveyDumbbell" class="comment-box amber"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Bảng đối sánh chi tiết 12 chỉ báo (A1–A12) theo lớp</div>
-          <div id="surveyIndicatorTable" class="table-box"></div>
+        <div class="box">
+          <div class="box-head">
+            <div><div class="box-title">Cơ cấu 4 khoảng điểm TX4 (10A2 vs 10A4)</div><div class="box-sub">0/92 HS dưới 5,0 điểm ở cột TX4</div></div>
+            <button class="btn-dl" onclick="dlChart('cBands','06_Co_cau_khoang_diem_TX4')">⬇ Tải ảnh HD</button>
+          </div>
+          <div class="wrap"><canvas id="cBands"></canvas></div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Phân tích điểm số lớp 10A2 -->
-    <section id="sec-7" class="chapter-card" data-keywords="phân tích điểm số lớp 10a2 tx1 tx2 tx3 gk1 trung vị độ lệch chuẩn khoảng điểm">
-      <div class="chapter-head">
-        <h2>7. Phân tích điểm số lớp 10A2 (Giai đoạn 5: KẾT QUẢ HỌC TẬP)</h2>
-        <span class="chapter-tag">Chuyên mục 07 / 15</span>
-      </div>
-      <p>Phân tích độc lập trên bảng điểm môn Ngữ văn Học kì I của <strong>lớp 10A2</strong> (sĩ số <strong>46 học sinh</strong>; 46 học sinh có dữ liệu hợp lệ đầy đủ ở TX1, TX2, TX3 và GK1; chưa có dữ liệu TX4, TX5, CK1).</p>
-      <div id="tableStats10A2" class="table-box"></div>
-      <div id="commentStats10A2" class="comment-box blue"></div>
-
-      <div class="grid-2">
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A2 – Histogram phân bố điểm TX1, TX2, TX3 và GK1</div>
-          <div class="chart-meta">Đơn vị: Số lượng học sinh theo từng khoảng điểm (Thang điểm 10)</div>
-          <div class="canvas-wrap"><canvas id="chartHist10A2"></canvas></div>
-          <div id="noteHist10A2" class="comment-box"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A2 – Cơ cấu tỉ lệ học sinh theo 4 khoảng điểm phân tích</div>
-          <div class="chart-meta">Đơn vị: Tỉ lệ % học sinh (&lt;5,0; 5,0–&lt;6,5; 6,5–&lt;8,0; 8,0–10,0)</div>
-          <div class="canvas-wrap"><canvas id="chartBands10A2"></canvas></div>
-          <div id="noteBands10A2" class="comment-box purple"></div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A2 – Phân tích trung vị, tứ phân vị và biên độ phân tán</div>
-          <div class="chart-meta">Đơn vị: Điểm (Thang điểm 10) – Min, Q1, Trung vị (Q2), Q3, Max</div>
-          <div id="boxPlot10A2"></div>
-          <div id="noteBox10A2" class="comment-box amber"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A2 – Biến động tăng / giảm / không đổi giữa các cặp đánh giá</div>
-          <div class="chart-meta">Đơn vị: Tỉ lệ % học sinh trên tổng số cặp đối sánh hợp lệ (n = 46)</div>
-          <div class="canvas-wrap"><canvas id="chartTrans10A2"></canvas></div>
-          <div id="noteTrans10A2" class="comment-box teal"></div>
-        </div>
-      </div>
-      <div id="highlights10A2" class="callout"></div>
-    </section>
-
-    <!-- 8. Phân tích điểm số lớp 10A4 -->
-    <section id="sec-8" class="chapter-card" data-keywords="phân tích điểm số lớp 10a4 tx1 tx2 tx3 gk1 trung vị độ lệch chuẩn khoảng điểm">
-      <div class="chapter-head">
-        <h2>8. Phân tích điểm số lớp 10A4 (Giai đoạn 5: KẾT QUẢ HỌC TẬP)</h2>
-        <span class="chapter-tag">Chuyên mục 08 / 15</span>
-      </div>
-      <p>Phân tích độc lập trên bảng điểm môn Ngữ văn Học kì I của <strong>lớp 10A4</strong> (sĩ số <strong>46 học sinh</strong>; 46 học sinh có dữ liệu hợp lệ đầy đủ ở TX1, TX2, TX3 và GK1; chưa có dữ liệu TX4, TX5, CK1).</p>
-      <div id="tableStats10A4" class="table-box"></div>
-      <div id="commentStats10A4" class="comment-box blue"></div>
-
-      <div class="grid-2">
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A4 – Histogram phân bố điểm TX1, TX2, TX3 và GK1</div>
-          <div class="chart-meta">Đơn vị: Số lượng học sinh theo từng khoảng điểm (Thang điểm 10)</div>
-          <div class="canvas-wrap"><canvas id="chartHist10A4"></canvas></div>
-          <div id="noteHist10A4" class="comment-box"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A4 – Cơ cấu tỉ lệ học sinh theo 4 khoảng điểm phân tích</div>
-          <div class="chart-meta">Đơn vị: Tỉ lệ % học sinh (&lt;5,0; 5,0–&lt;6,5; 6,5–&lt;8,0; 8,0–10,0)</div>
-          <div class="canvas-wrap"><canvas id="chartBands10A4"></canvas></div>
-          <div id="noteBands10A4" class="comment-box purple"></div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A4 – Phân tích trung vị, tứ phân vị và biên độ phân tán</div>
-          <div class="chart-meta">Đơn vị: Điểm (Thang điểm 10) – Min, Q1, Trung vị (Q2), Q3, Max</div>
-          <div id="boxPlot10A4"></div>
-          <div id="noteBox10A4" class="comment-box amber"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Lớp 10A4 – Biến động tăng / giảm / không đổi giữa các cặp đánh giá</div>
-          <div class="chart-meta">Đơn vị: Tỉ lệ % học sinh trên tổng số cặp đối sánh hợp lệ (n = 46)</div>
-          <div class="canvas-wrap"><canvas id="chartTrans10A4"></canvas></div>
-          <div id="noteTrans10A4" class="comment-box teal"></div>
-        </div>
-      </div>
-      <div id="highlights10A4" class="callout"></div>
-    </section>
-
-    <!-- 9. So sánh kết quả học tập hai lớp -->
-    <section id="sec-9" class="chapter-card" data-keywords="so sánh kết quả học tập hai lớp 10a2 10a4 điểm trung bình phân tán đồng đều">
-      <div class="chapter-head">
-        <h2>9. So sánh kết quả học tập hai lớp 10A2 và 10A4 (Giai đoạn 5: KẾT QUẢ HỌC TẬP)</h2>
-        <span class="chapter-tag">Chuyên mục 09 / 15</span>
-      </div>
-      <p>Đối sánh toàn diện điểm trung bình TX1, TX2, TX3, trung bình 3 cột TX, điểm GK1, cơ cấu khoảng điểm và mức độ phân tán giữa lớp 10A2 và 10A4. <em>Lưu ý chuyên môn:</em> Các khoảng điểm phục vụ phân tích thống kê dữ liệu, không đồng nhất với xếp loại học tập chính thức; không xếp hạng hiệu quả sáng kiến giữa hai lớp chỉ dựa vào điểm trung bình.</p>
-      <div id="tableCompareClasses" class="table-box"></div>
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="chart-box">
-          <div class="chart-title">Grouped Bar Chart – So sánh điểm trung bình các lần đánh giá (10A2 vs 10A4)</div>
-          <div class="chart-meta">Đơn vị: Điểm trung bình (Thang điểm 10)</div>
-          <div class="canvas-wrap"><canvas id="chartCmpMeans"></canvas></div>
-          <div id="noteCmpMeans" class="comment-box blue"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Stacked Bar Chart – Tỉ lệ học sinh theo 4 khoảng điểm ở GK1 (10A2 vs 10A4)</div>
-          <div class="chart-meta">Đơn vị: Tỉ lệ % học sinh trong từng lớp</div>
-          <div class="canvas-wrap"><canvas id="chartCmpStacked"></canvas></div>
-          <div id="noteCmpStacked" class="comment-box teal"></div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="chart-box">
-          <div class="chart-title">Heatmap – Đối sánh điểm trung bình &amp; độ lệch chuẩn theo lớp và cột điểm</div>
-          <div class="chart-meta">Đơn vị: Điểm trung bình (SD) trên thang điểm 10</div>
-          <div id="heatmapScores" class="table-box"></div>
-          <div id="noteHeatmapScores" class="comment-box purple"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Dumbbell Chart – Chênh lệch điểm trung bình giữa hai lớp (10A2 và 10A4)</div>
-          <div class="chart-meta">Đơn vị: Điểm trung bình từng cột đánh giá</div>
-          <div class="canvas-wrap"><canvas id="chartCmpDumbbell"></canvas></div>
-          <div id="noteCmpDumbbell" class="comment-box amber"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. Phân tích tổng hợp điểm số cả hai lớp -->
-    <section id="sec-10" class="chapter-card" data-keywords="phân tích tổng hợp điểm số cả hai lớp 92 học sinh nhóm hỗ trợ">
-      <div class="chapter-head">
-        <h2>10. Phân tích tổng hợp điểm số cả hai lớp (Giai đoạn 5: KẾT QUẢ HỌC TẬP)</h2>
-        <span class="chapter-tag">Chuyên mục 10 / 15</span>
-      </div>
-      <p>Số liệu tổng hợp được tính trực tiếp trên toàn bộ <strong>92 học sinh</strong> hợp lệ của hai lớp (46 HS lớp 10A2 + 46 HS lớp 10A4), <strong>không lấy trung bình cộng đơn giản của hai số trung bình lớp</strong>. Phân tích chỉ ra mặt mạnh và nhóm học sinh cần tiếp tục phụ đạo, củng cố kĩ năng.</p>
-      <div id="tablePooledScores" class="table-box"></div>
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="chart-box">
-          <div class="chart-title">Tổng hợp (N = 92) – Diễn biến điểm trung bình, trung vị và khoảng Q1–Q3</div>
-          <div class="chart-meta">Đơn vị: Điểm (Thang điểm 10) trên toàn bộ dữ liệu hợp lệ hai lớp</div>
-          <div class="canvas-wrap"><canvas id="chartPooledTrend"></canvas></div>
-          <div id="notePooledTrend" class="comment-box blue"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Tổng hợp (N = 92) – Cơ cấu 4 khoảng điểm ở TX1 và GK1</div>
-          <div class="chart-meta">Đơn vị: Tỉ lệ % học sinh toàn khối tham gia (N = 92)</div>
-          <div class="canvas-wrap"><canvas id="chartPooledDoughnut"></canvas></div>
-          <div id="notePooledDoughnut" class="comment-box teal"></div>
-        </div>
-      </div>
-      <div id="pooledSynthesisBox" class="callout"></div>
-    </section>
-
-    <!-- 11. Đối chiếu kết quả khảo sát với điểm số thực tế -->
-    <section id="sec-11" class="chapter-card" data-keywords="đối chiếu khảo sát kết quả học tập thực tế minh chứng tương đồng khác biệt">
-      <div class="chapter-head">
-        <h2>11. Đối chiếu khảo sát và kết quả học tập thực tế (Giai đoạn 6: ĐỐI CHIẾU MINH CHỨNG)</h2>
-        <span class="chapter-tag">Chuyên mục 11 / 15</span>
-      </div>
-      <p>Khảo sát tự đánh giá được thu thập ở mức lớp/khối (10A2: n = 41; 10A4: n = 46; tổng: N = 87) trong khi bảng điểm gồm 92 học sinh/lớp. Do dữ liệu khảo sát ẩn danh/không ghép nối cặp định danh 1–1 tuyệt đối với sổ điểm cá nhân trên hệ thống công khai, báo cáo thực hiện <strong>đối chiếu cấp độ lớp và tổng thể</strong>, không tự suy diễn tương quan cá nhân và không đánh đồng thang đo 4 mức với thang điểm 10.</p>
-      <div id="alignmentTableBox" class="table-box"></div>
-      <div class="comment-box purple"><strong>Phân tích tương đồng và khác biệt giữa hai nguồn minh chứng:</strong> Ở cả hai lớp, sự gia tăng điểm đánh giá thường xuyên từ TX1 sang TX3 đồng pha với xu hướng học sinh đánh giá cao hơn vai trò của bản đồ đọc theo đặc trưng thể loại, khung nhiệm vụ và hoạt động giải mã bài mẫu. Tuy nhiên, ở một số lần kiểm tra có yêu cầu vận dụng tổng hợp cao hơn (như TX2 ở lớp 10A4 với độ lệch chuẩn 1,75 hoặc GK1 khi chuyển sang bài kiểm tra định kì), mức độ phân hóa điểm số vẫn xuất hiện rõ hơn so với mức tự đánh giá thuận lợi trên phiếu khảo sát – cho thấy khoảng cách giữa "nhận biết cách làm" và "làm chủ thao tác dưới áp lực thời gian/độc lập" cần tiếp tục được thu hẹp.</div>
-    </section>
-
-    <!-- 12. Đánh giá hiệu quả tổng hợp của sáng kiến -->
-    <section id="sec-12" class="chapter-card" data-keywords="đánh giá hiệu quả tổng hợp sáng kiến 10 nội dung minh chứng năng lực số">
-      <div class="chapter-head">
-        <h2>12. Đánh giá hiệu quả tổng hợp của sáng kiến (Giai đoạn 7: ĐÁNH GIÁ HIỆU QUẢ)</h2>
-        <span class="chapter-tag">Chuyên mục 12 / 15</span>
-      </div>
-      <p>Phần đánh giá dưới đây tổng hợp 10 khía cạnh cốt lõi trên cơ sở minh chứng thực tế của khảo sát và điểm số hiện có (TX1, TX2, TX3, GK1), tuân thủ nghiêm ngặt phạm vi dữ liệu: không dùng điểm số chung để khẳng định trực tiếp năng lực số nếu bài kiểm tra không đo lường riêng năng lực này; không coi TX1 là điểm "trước thực nghiệm" khi giải pháp đã triển khai ngay từ đầu năm học; không khẳng định quan hệ nhân quả tuyệt đối giữa các bài đánh giá khác nội dung/độ khó.</p>
-      <div id="eff10Box" class="grid-2"></div>
-      <div id="scientificInfographicBox" class="callout"></div>
-    </section>
-
-    <!-- 13. Hạn chế và khuyến nghị -->
-    <section id="sec-13" class="chapter-card" data-keywords="hạn chế tồn tại khuyến nghị giải pháp khắc phục">
-      <div class="chapter-head">
-        <h2>13. Hạn chế và khuyến nghị (Giai đoạn 7: ĐÁNH GIÁ HIỆU QUẢ)</h2>
-        <span class="chapter-tag">Chuyên mục 13 / 15</span>
-      </div>
-      <div class="grid-2">
-        <div class="chart-box">
-          <div class="chart-title">Những hạn chế còn tồn tại</div>
-          <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;">
-            <li>Dữ liệu hiện mới dừng ở giai đoạn giữa Học kì I (TX1, TX2, TX3 và GK1); các cột TX4/TX5, CK1 và điểm trung bình môn cả học kì I chưa hoàn tất.</li>
-            <li>Một bộ phận học sinh còn dao động điểm giữa các lần đánh giá hoặc còn gặp khó khăn khi chuyển hóa thao tác đọc hiểu sang viết lập luận độc lập.</li>
-            <li>Việc tự đánh giá trên phiếu khảo sát mang tính chủ quan của người học, cần tiếp tục đối chiếu với sản phẩm học tập thực tế và tiêu chí đánh giá định kì.</li>
-          </ul>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Khuyến nghị thực tiễn</div>
-          <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;">
-            <li>Duy trì phụ đạo trọng tâm cho nhóm học sinh có điểm dưới 5,0 hoặc biến động giảm mạnh qua từng lần kiểm tra bằng phiếu hướng dẫn chia nhỏ bước thao tác.</li>
-            <li>Tăng cường bài tập kiểm chứng nguồn thông tin số và đối chiếu nhận định AI với ngữ liệu gốc ngay trong giờ học thể loại.</li>
-            <li>Hoàn thiện bộ dữ liệu cuối Học kì I và cả năm học để cập nhật tự động vào hệ thống báo cáo mà không thay đổi cấu trúc.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 14. Kết luận và định hướng nhân rộng -->
-    <section id="sec-14" class="chapter-card" data-keywords="kết luận định hướng nhân rộng triển khai nhà trường">
-      <div class="chapter-head">
-        <h2>14. Kết luận và định hướng nhân rộng (Giai đoạn 8: KẾT LUẬN)</h2>
-        <span class="chapter-tag">Chuyên mục 14 / 15</span>
-      </div>
-      <p>Hệ thống học liệu hướng dẫn tự học theo đặc trưng thể loại bước đầu phát huy tác dụng tích cực trong việc định hướng cách đọc, hỗ trợ học sinh tự kiểm soát tiến độ học tập và nâng cao ý thức khai thác thông tin số có trách nhiệm cho học sinh lớp 10 tại <strong>Trường THPT Nguyễn Trung Trực 2</strong>. Sáng kiến có thể nhân rộng cho các lớp 10 khác trong tổ Ngữ văn và điều chỉnh linh hoạt theo đặc thù từng thể loại ở các khối lớp tiếp theo sau khi cập nhật đầy đủ minh chứng cuối Học kì I năm học 2026–2027.</p>
-    </section>
-
-    <!-- 15. Phương pháp tính toán và nguồn dữ liệu -->
-    <section id="sec-15" class="chapter-card" data-keywords="phương pháp tính toán nguồn dữ liệu cấu trúc cập nhật cuối học kì 1">
-      <div class="chapter-head">
-        <h2>15. Phương pháp tính toán và nguồn dữ liệu (Cấu trúc sẵn sàng cập nhật cuối HK I)</h2>
-        <span class="chapter-tag">Chuyên mục 15 / 15</span>
-      </div>
-      <p>Khối dữ liệu <code>SURVEY_DATA</code> và <code>SCORE_DATA</code> được tách biệt khỏi hàm tính toán và render. Khi kết thúc Học kì I và có thêm điểm <strong>TX4</strong>, điểm <strong>cuối học kì I (CK1)</strong> và <strong>điểm trung bình môn học kì I</strong>, chỉ cần bổ sung giá trị hợp lệ vào khối dữ liệu tương ứng; các cột chưa có điểm tự động hiển thị <strong>CHƯA CẬP NHẬT</strong> và không quy thành điểm 0.</p>
-      <div id="futureReadinessTable" class="table-box"></div>
+    <section class="card">
+      <h2>4. Bảng thống kê đối chiếu phục vụ phụ lục báo cáo</h2>
+      <div id="tblWrap" class="tbl"></div>
     </section>
   </main>
 
-  <div id="toastBar" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. DỮ LIỆU KHẢO SÁT (GIỮ NGUYÊN 100% SỐ LIỆU TỪ HỆ THỐNG HIỆN TẠI)
-    // =========================================================================
-    const SURVEY_DATA = {"10A2": {"n": 41, "regular": 32, "usage": {"Một vài lần": 9, "Thường xuyên": 32}, "A": [{"pre": [1, 19, 12, 9], "post": [0, 1, 12, 28]}, {"pre": [0, 20, 11, 9], "post": [0, 2, 12, 27]}, {"pre": [3, 19, 13, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 17, 15, 5], "post": [0, 2, 12, 27]}, {"pre": [2, 21, 13, 5], "post": [0, 4, 9, 28]}, {"pre": [1, 22, 12, 6], "post": [0, 1, 11, 29]}, {"pre": [2, 18, 13, 8], "post": [0, 6, 11, 24]}, {"pre": [2, 20, 12, 7], "post": [1, 1, 15, 24]}, {"pre": [2, 15, 15, 9], "post": [0, 3, 10, 28]}, {"pre": [1, 16, 14, 10], "post": [0, 1, 15, 25]}, {"pre": [1, 17, 17, 6], "post": [0, 2, 14, 25]}, {"pre": [3, 15, 15, 8], "post": [0, 2, 12, 27]}], "B": [[28, 18, 14, 21, 5, 17, 1, 0], [8, 13, 14, 22, 6, 15, 7, 0]], "C": [[0, 1, 15, 25], [0, 1, 22, 18], [0, 3, 19, 19], [0, 1, 14, 26], [0, 1, 17, 23], [0, 1, 18, 22], [0, 3, 20, 18]]}, "10A4": {"n": 46, "regular": 42, "usage": {"Thường xuyên": 42, "Một vài lần": 4}, "A": [{"pre": [0, 18, 16, 12], "post": [0, 1, 13, 31]}, {"pre": [0, 14, 13, 19], "post": [0, 4, 12, 30]}, {"pre": [1, 11, 20, 13], "post": [1, 1, 21, 22]}, {"pre": [3, 8, 20, 14], "post": [0, 2, 16, 28]}, {"pre": [2, 10, 21, 13], "post": [1, 0, 20, 25]}, {"pre": [1, 13, 22, 9], "post": [1, 2, 19, 23]}, {"pre": [1, 11, 21, 13], "post": [1, 0, 22, 22]}, {"pre": [2, 12, 18, 14], "post": [1, 3, 16, 25]}, {"pre": [0, 6, 15, 25], "post": [0, 2, 11, 32]}, {"pre": [0, 7, 11, 27], "post": [0, 2, 14, 29]}, {"pre": [1, 7, 22, 16], "post": [1, 1, 22, 22]}, {"pre": [1, 11, 17, 17], "post": [1, 2, 16, 27]}], "B": [[24, 24, 19, 20, 9, 16, 2, 1], [4, 6, 10, 15, 5, 15, 15, 3]], "C": [[2, 0, 26, 18], [1, 0, 29, 15], [2, 0, 30, 14], [3, 2, 24, 17], [4, 0, 25, 16], [2, 0, 24, 20], [2, 3, 26, 15]]}, "ALL": {"n": 87, "regular": 74, "usage": {"Thường xuyên": 74, "Một vài lần": 13}, "A": [{"pre": [1, 37, 28, 21], "post": [0, 2, 25, 59]}, {"pre": [0, 34, 24, 28], "post": [0, 6, 24, 57]}, {"pre": [4, 30, 33, 19], "post": [1, 3, 35, 47]}, {"pre": [6, 25, 35, 19], "post": [0, 4, 28, 55]}, {"pre": [4, 31, 34, 18], "post": [1, 4, 29, 53]}, {"pre": [2, 35, 34, 15], "post": [1, 3, 30, 52]}, {"pre": [3, 29, 34, 21], "post": [1, 6, 33, 46]}, {"pre": [4, 32, 30, 21], "post": [2, 4, 31, 49]}, {"pre": [2, 21, 30, 34], "post": [0, 5, 21, 60]}, {"pre": [1, 23, 25, 37], "post": [0, 3, 29, 54]}, {"pre": [2, 24, 39, 22], "post": [1, 3, 36, 47]}, {"pre": [4, 26, 32, 25], "post": [1, 4, 28, 54]}], "B": [[52, 42, 33, 41, 14, 33, 3, 1], [12, 19, 24, 37, 11, 30, 22, 3]], "C": [[2, 1, 41, 43], [1, 1, 51, 33], [2, 3, 49, 33], [3, 3, 38, 43], [4, 1, 42, 39], [2, 1, 42, 42], [2, 6, 46, 33]]}};
-
-    const ITEMS_A = [
-      { code: "A1", name: "Tự xác định yêu cầu chuẩn bị bài" },
-      { code: "A2", name: "Lựa chọn cách thực hiện nhiệm vụ tự học" },
-      { code: "A3", name: "Tự hoàn thành bằng lời mình, không chép bài mẫu" },
-      { code: "A4", name: "Tự kiểm tra và sửa điểm chưa đạt" },
-      { code: "A5", name: "Tìm chi tiết, dẫn chứng phù hợp từ văn bản" },
-      { code: "A6", name: "Sắp xếp ý theo trình tự phù hợp" },
-      { code: "A7", name: "Giải thích, phân tích ý nghĩa/tác dụng dẫn chứng" },
-      { code: "A8", name: "Vận dụng cách làm vào văn bản/nhiệm vụ mới" },
-      { code: "A9", name: "Xác định thông tin cần tìm trên nguồn số" },
-      { code: "A10", name: "Đối chiếu và kiểm chứng độ tin cậy nguồn số" },
-      { code: "A11", name: "Sử dụng thông tin số/AI có trách nhiệm, đúng quy định" },
-      { code: "A12", name: "Tổng hợp và chọn lọc thông tin phù hợp nhiệm vụ" }
-    ];
-
-    const ITEMS_B = [
-      "B1. Chưa biết bắt đầu từ đâu",
-      "B2. Khó tìm chi tiết, dẫn chứng",
-      "B3. Khó phân tích, lí giải, sắp xếp ý",
-      "B4. Khó tự diễn đạt, phụ thuộc bài mẫu",
-      "B5. Khó kiểm chứng thông tin mạng",
-      "B6. Khó tự phát hiện và sửa lỗi",
-      "B7. Khó chọn lọc thông tin trọng tâm",
-      "B8. Khó duy trì tiến độ tự học"
-    ];
-
-    const ITEMS_C = [
-      { code: "C1", name: "Hệ thống FORM và khung trả lời" },
-      { code: "C2", name: "Bản đồ đọc theo đặc trưng thể loại" },
-      { code: "C3", name: "Hoạt động giải mã bài mẫu" },
-      { code: "C4", name: "Hướng dẫn kiểm chứng nguồn số" },
-      { code: "C5", name: "Hướng dẫn sử dụng AI có trách nhiệm" },
-      { code: "C6", name: "Câu hỏi tự kiểm" },
-      { code: "C7", name: "Khối lượng nhiệm vụ học tập" }
-    ];
-
-    const GROUPS_A = [
-      { id: "G1", name: "Năng lực tự học", range: [0, 4], codes: "A1–A4" },
-      { id: "G2", name: "Thao tác tư duy", range: [4, 8], codes: "A5–A8" },
-      { id: "G3", name: "Kiểm chứng thông tin số", range: [8, 12], codes: "A9–A12" }
-    ];
-
-    // =========================================================================
-    // 2. DỮ LIỆU ĐIỂM SỐ TỔNG HỢP (ĐÃ KIỂM ĐỊNH TỪ FILE EXCEL, KHÔNG DỮ LIỆU CÁ NHÂN)
-    // =========================================================================
-    const SCORE_DATA = {"meta": {"updated_at": "15/12/2026", "school_year": "2026–2027", "school": "Trường THPT Nguyễn Trung Trực 2", "author": "Đinh Thị Thanh Tâm", "evaluation_status": "Đánh giá hiệu quả bước đầu (Học kì I – đã có TX1, TX2, TX3, GK1; TX4, TX5, CK1 và ĐTB môn HK1 đang ở trạng thái CHƯA CẬP NHẬT)"}, "10A2": {"code": "10A2", "roster": 46, "audit": {"duplicates": {"stt": 0, "ma_hs": 0, "name_dob": 0}, "valid_per_col": {"TX1": 46, "TX2": 46, "TX3": 46, "GK1": 46}, "missing_per_col": {"TX1": 0, "TX2": 0, "TX3": 0, "GK1": 0}, "invalid_range_per_col": {"TX1": 0, "TX2": 0, "TX3": 0, "GK1": 0}, "future_status": {"TX4": "CHƯA CẬP NHẬT", "TX5": "CHƯA CẬP NHẬT", "CK1": "CHƯA CẬP NHẬT", "DTB_MHK1": "CHƯA CẬP NHẬT"}}, "metrics": {"TX1": {"n_valid": 46, "n_missing": 0, "mean": 6.97, "mean_exact": 6.967, "median": 7.5, "median_exact": 7.5, "std": 1.6, "std_exact": 1.602, "min": 3.0, "max": 9.25, "q25": 5.88, "q75": 8.0, "iqr": 2.12, "range": 6.25, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 6, "pct": 13.04}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 9, "pct": 19.57}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 15, "pct": 32.61}, {"key": "gte8", "label": "8,0 – 10,0", "count": 16, "pct": 34.78}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 2, "pct": 4.35}, {"bin": "4,0–<5,0", "count": 4, "pct": 8.7}, {"bin": "5,0–<6,0", "count": 6, "pct": 13.04}, {"bin": "6,0–<7,0", "count": 7, "pct": 15.22}, {"bin": "7,0–<8,0", "count": 11, "pct": 23.91}, {"bin": "8,0–<9,0", "count": 10, "pct": 21.74}, {"bin": "9,0–10,0", "count": 6, "pct": 13.04}]}, "TX2": {"n_valid": 46, "n_missing": 0, "mean": 7.4, "mean_exact": 7.397, "median": 7.5, "median_exact": 7.5, "std": 1.52, "std_exact": 1.516, "min": 4.5, "max": 9.5, "q25": 6.31, "q75": 8.75, "iqr": 2.44, "range": 5.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 5, "pct": 10.87}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 7, "pct": 15.22}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 12, "pct": 26.09}, {"key": "gte8", "label": "8,0 – 10,0", "count": 22, "pct": 47.83}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 5, "pct": 10.87}, {"bin": "5,0–<6,0", "count": 4, "pct": 8.7}, {"bin": "6,0–<7,0", "count": 6, "pct": 13.04}, {"bin": "7,0–<8,0", "count": 9, "pct": 19.57}, {"bin": "8,0–<9,0", "count": 17, "pct": 36.96}, {"bin": "9,0–10,0", "count": 5, "pct": 10.87}]}, "TX3": {"n_valid": 46, "n_missing": 0, "mean": 7.96, "mean_exact": 7.964, "median": 8.5, "median_exact": 8.5, "std": 1.06, "std_exact": 1.064, "min": 6.0, "max": 9.5, "q25": 7.5, "q75": 8.94, "iqr": 1.44, "range": 3.5, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 0, "pct": 0.0}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 5, "pct": 10.87}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 16, "pct": 34.78}, {"key": "gte8", "label": "8,0 – 10,0", "count": 25, "pct": 54.35}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 0, "pct": 0.0}, {"bin": "5,0–<6,0", "count": 0, "pct": 0.0}, {"bin": "6,0–<7,0", "count": 8, "pct": 17.39}, {"bin": "7,0–<8,0", "count": 13, "pct": 28.26}, {"bin": "8,0–<9,0", "count": 13, "pct": 28.26}, {"bin": "9,0–10,0", "count": 12, "pct": 26.09}]}, "GK1": {"n_valid": 46, "n_missing": 0, "mean": 7.9, "mean_exact": 7.897, "median": 8.0, "median_exact": 8.0, "std": 1.22, "std_exact": 1.216, "min": 4.25, "max": 9.75, "q25": 7.0, "q75": 8.75, "iqr": 1.75, "range": 5.5, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 1, "pct": 2.17}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 3, "pct": 6.52}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 13, "pct": 28.26}, {"key": "gte8", "label": "8,0 – 10,0", "count": 29, "pct": 63.04}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 1, "pct": 2.17}, {"bin": "5,0–<6,0", "count": 3, "pct": 6.52}, {"bin": "6,0–<7,0", "count": 5, "pct": 10.87}, {"bin": "7,0–<8,0", "count": 8, "pct": 17.39}, {"bin": "8,0–<9,0", "count": 20, "pct": 43.48}, {"bin": "9,0–10,0", "count": 9, "pct": 19.57}]}, "TX_MEAN_3": {"n_valid": 46, "n_missing": 0, "mean": 7.44, "mean_exact": 7.443, "median": 7.58, "median_exact": 7.583, "std": 1.24, "std_exact": 1.245, "min": 4.58, "max": 9.33, "q25": 6.5, "q75": 8.48, "iqr": 1.98, "range": 4.75, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 1, "pct": 2.17}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 10, "pct": 21.74}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 14, "pct": 30.43}, {"key": "gte8", "label": "8,0 – 10,0", "count": 21, "pct": 45.65}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 1, "pct": 2.17}, {"bin": "5,0–<6,0", "count": 4, "pct": 8.7}, {"bin": "6,0–<7,0", "count": 13, "pct": 28.26}, {"bin": "7,0–<8,0", "count": 7, "pct": 15.22}, {"bin": "8,0–<9,0", "count": 19, "pct": 41.3}, {"bin": "9,0–10,0", "count": 2, "pct": 4.35}]}}, "transitions": {"TX1_to_TX2": {"n": 46, "inc": 27, "inc_pct": 58.7, "dec": 17, "dec_pct": 36.96, "eq": 2, "eq_pct": 4.35, "mean_diff": 0.43}, "TX2_to_TX3": {"n": 46, "inc": 33, "inc_pct": 71.74, "dec": 7, "dec_pct": 15.22, "eq": 6, "eq_pct": 13.04, "mean_diff": 0.57}, "TX1_to_TX3": {"n": 46, "inc": 33, "inc_pct": 71.74, "dec": 7, "dec_pct": 15.22, "eq": 6, "eq_pct": 13.04, "mean_diff": 1.0}, "TX3_to_GK1": {"n": 46, "inc": 17, "inc_pct": 36.96, "dec": 27, "dec_pct": 58.7, "eq": 2, "eq_pct": 4.35, "mean_diff": -0.07}, "TX_MEAN_3_to_GK1": {"n": 46, "inc": 34, "inc_pct": 73.91, "dec": 11, "dec_pct": 23.91, "eq": 1, "eq_pct": 2.17, "mean_diff": 0.45}}}, "10A4": {"code": "10A4", "roster": 46, "audit": {"duplicates": {"stt": 0, "ma_hs": 0, "name_dob": 0}, "valid_per_col": {"TX1": 46, "TX2": 46, "TX3": 46, "GK1": 46}, "missing_per_col": {"TX1": 0, "TX2": 0, "TX3": 0, "GK1": 0}, "invalid_range_per_col": {"TX1": 0, "TX2": 0, "TX3": 0, "GK1": 0}, "future_status": {"TX4": "CHƯA CẬP NHẬT", "TX5": "CHƯA CẬP NHẬT", "CK1": "CHƯA CẬP NHẬT", "DTB_MHK1": "CHƯA CẬP NHẬT"}}, "metrics": {"TX1": {"n_valid": 46, "n_missing": 0, "mean": 7.03, "mean_exact": 7.027, "median": 7.25, "median_exact": 7.25, "std": 1.12, "std_exact": 1.12, "min": 4.0, "max": 9.0, "q25": 6.5, "q75": 7.75, "iqr": 1.25, "range": 5.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 3, "pct": 6.52}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 6, "pct": 13.04}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 27, "pct": 58.7}, {"key": "gte8", "label": "8,0 – 10,0", "count": 10, "pct": 21.74}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 3, "pct": 6.52}, {"bin": "5,0–<6,0", "count": 4, "pct": 8.7}, {"bin": "6,0–<7,0", "count": 11, "pct": 23.91}, {"bin": "7,0–<8,0", "count": 18, "pct": 39.13}, {"bin": "8,0–<9,0", "count": 8, "pct": 17.39}, {"bin": "9,0–10,0", "count": 2, "pct": 4.35}]}, "TX2": {"n_valid": 46, "n_missing": 0, "mean": 7.28, "mean_exact": 7.278, "median": 7.75, "median_exact": 7.75, "std": 1.75, "std_exact": 1.75, "min": 3.5, "max": 9.5, "q25": 6.25, "q75": 8.75, "iqr": 2.5, "range": 6.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 6, "pct": 13.04}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 7, "pct": 15.22}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 11, "pct": 23.91}, {"key": "gte8", "label": "8,0 – 10,0", "count": 22, "pct": 47.83}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 1, "pct": 2.17}, {"bin": "4,0–<5,0", "count": 5, "pct": 10.87}, {"bin": "5,0–<6,0", "count": 5, "pct": 10.87}, {"bin": "6,0–<7,0", "count": 4, "pct": 8.7}, {"bin": "7,0–<8,0", "count": 9, "pct": 19.57}, {"bin": "8,0–<9,0", "count": 16, "pct": 34.78}, {"bin": "9,0–10,0", "count": 6, "pct": 13.04}]}, "TX3": {"n_valid": 46, "n_missing": 0, "mean": 7.77, "mean_exact": 7.766, "median": 8.25, "median_exact": 8.25, "std": 1.18, "std_exact": 1.18, "min": 5.5, "max": 9.5, "q25": 7.0, "q75": 8.88, "iqr": 1.88, "range": 4.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 0, "pct": 0.0}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 7, "pct": 15.22}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 15, "pct": 32.61}, {"key": "gte8", "label": "8,0 – 10,0", "count": 24, "pct": 52.17}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 0, "pct": 0.0}, {"bin": "5,0–<6,0", "count": 3, "pct": 6.52}, {"bin": "6,0–<7,0", "count": 7, "pct": 15.22}, {"bin": "7,0–<8,0", "count": 12, "pct": 26.09}, {"bin": "8,0–<9,0", "count": 12, "pct": 26.09}, {"bin": "9,0–10,0", "count": 12, "pct": 26.09}]}, "GK1": {"n_valid": 46, "n_missing": 0, "mean": 7.79, "mean_exact": 7.793, "median": 8.0, "median_exact": 8.0, "std": 1.34, "std_exact": 1.342, "min": 3.75, "max": 9.75, "q25": 7.0, "q75": 8.94, "iqr": 1.94, "range": 6.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 1, "pct": 2.17}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 5, "pct": 10.87}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 13, "pct": 28.26}, {"key": "gte8", "label": "8,0 – 10,0", "count": 27, "pct": 58.7}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 1, "pct": 2.17}, {"bin": "4,0–<5,0", "count": 0, "pct": 0.0}, {"bin": "5,0–<6,0", "count": 4, "pct": 8.7}, {"bin": "6,0–<7,0", "count": 6, "pct": 13.04}, {"bin": "7,0–<8,0", "count": 8, "pct": 17.39}, {"bin": "8,0–<9,0", "count": 15, "pct": 32.61}, {"bin": "9,0–10,0", "count": 12, "pct": 26.09}]}, "TX_MEAN_3": {"n_valid": 46, "n_missing": 0, "mean": 7.36, "mean_exact": 7.357, "median": 7.71, "median_exact": 7.708, "std": 1.14, "std_exact": 1.138, "min": 5.0, "max": 9.0, "q25": 6.6, "q75": 8.18, "iqr": 1.57, "range": 4.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 0, "pct": 0.0}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 10, "pct": 21.74}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 17, "pct": 36.96}, {"key": "gte8", "label": "8,0 – 10,0", "count": 19, "pct": 41.3}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 0, "pct": 0.0}, {"bin": "5,0–<6,0", "count": 8, "pct": 17.39}, {"bin": "6,0–<7,0", "count": 6, "pct": 13.04}, {"bin": "7,0–<8,0", "count": 13, "pct": 28.26}, {"bin": "8,0–<9,0", "count": 17, "pct": 36.96}, {"bin": "9,0–10,0", "count": 2, "pct": 4.35}]}}, "transitions": {"TX1_to_TX2": {"n": 46, "inc": 29, "inc_pct": 63.04, "dec": 16, "dec_pct": 34.78, "eq": 1, "eq_pct": 2.17, "mean_diff": 0.25}, "TX2_to_TX3": {"n": 46, "inc": 29, "inc_pct": 63.04, "dec": 12, "dec_pct": 26.09, "eq": 5, "eq_pct": 10.87, "mean_diff": 0.49}, "TX1_to_TX3": {"n": 46, "inc": 28, "inc_pct": 60.87, "dec": 13, "dec_pct": 28.26, "eq": 5, "eq_pct": 10.87, "mean_diff": 0.74}, "TX3_to_GK1": {"n": 46, "inc": 21, "inc_pct": 45.65, "dec": 21, "dec_pct": 45.65, "eq": 4, "eq_pct": 8.7, "mean_diff": 0.03}, "TX_MEAN_3_to_GK1": {"n": 46, "inc": 31, "inc_pct": 67.39, "dec": 13, "dec_pct": 28.26, "eq": 2, "eq_pct": 4.35, "mean_diff": 0.44}}}, "ALL": {"code": "ALL", "roster": 92, "metrics": {"TX1": {"n_valid": 92, "n_missing": 0, "mean": 7.0, "mean_exact": 6.997, "median": 7.25, "median_exact": 7.25, "std": 1.37, "std_exact": 1.375, "min": 3.0, "max": 9.25, "q25": 6.25, "q75": 8.0, "iqr": 1.75, "range": 6.25, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 9, "pct": 9.78}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 15, "pct": 16.3}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 42, "pct": 45.65}, {"key": "gte8", "label": "8,0 – 10,0", "count": 26, "pct": 28.26}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 2, "pct": 2.17}, {"bin": "4,0–<5,0", "count": 7, "pct": 7.61}, {"bin": "5,0–<6,0", "count": 10, "pct": 10.87}, {"bin": "6,0–<7,0", "count": 18, "pct": 19.57}, {"bin": "7,0–<8,0", "count": 29, "pct": 31.52}, {"bin": "8,0–<9,0", "count": 18, "pct": 19.57}, {"bin": "9,0–10,0", "count": 8, "pct": 8.7}]}, "TX2": {"n_valid": 92, "n_missing": 0, "mean": 7.34, "mean_exact": 7.337, "median": 7.75, "median_exact": 7.75, "std": 1.63, "std_exact": 1.629, "min": 3.5, "max": 9.5, "q25": 6.25, "q75": 8.75, "iqr": 2.5, "range": 6.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 11, "pct": 11.96}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 14, "pct": 15.22}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 23, "pct": 25.0}, {"key": "gte8", "label": "8,0 – 10,0", "count": 44, "pct": 47.83}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 1, "pct": 1.09}, {"bin": "4,0–<5,0", "count": 10, "pct": 10.87}, {"bin": "5,0–<6,0", "count": 9, "pct": 9.78}, {"bin": "6,0–<7,0", "count": 10, "pct": 10.87}, {"bin": "7,0–<8,0", "count": 18, "pct": 19.57}, {"bin": "8,0–<9,0", "count": 33, "pct": 35.87}, {"bin": "9,0–10,0", "count": 11, "pct": 11.96}]}, "TX3": {"n_valid": 92, "n_missing": 0, "mean": 7.87, "mean_exact": 7.865, "median": 8.5, "median_exact": 8.5, "std": 1.12, "std_exact": 1.122, "min": 5.5, "max": 9.5, "q25": 7.0, "q75": 9.0, "iqr": 2.0, "range": 4.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 0, "pct": 0.0}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 12, "pct": 13.04}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 31, "pct": 33.7}, {"key": "gte8", "label": "8,0 – 10,0", "count": 49, "pct": 53.26}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 0, "pct": 0.0}, {"bin": "5,0–<6,0", "count": 3, "pct": 3.26}, {"bin": "6,0–<7,0", "count": 15, "pct": 16.3}, {"bin": "7,0–<8,0", "count": 25, "pct": 27.17}, {"bin": "8,0–<9,0", "count": 25, "pct": 27.17}, {"bin": "9,0–10,0", "count": 24, "pct": 26.09}]}, "GK1": {"n_valid": 92, "n_missing": 0, "mean": 7.85, "mean_exact": 7.845, "median": 8.0, "median_exact": 8.0, "std": 1.27, "std_exact": 1.275, "min": 3.75, "max": 9.75, "q25": 7.0, "q75": 8.75, "iqr": 1.75, "range": 6.0, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 2, "pct": 2.17}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 8, "pct": 8.7}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 26, "pct": 28.26}, {"key": "gte8", "label": "8,0 – 10,0", "count": 56, "pct": 60.87}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 1, "pct": 1.09}, {"bin": "4,0–<5,0", "count": 1, "pct": 1.09}, {"bin": "5,0–<6,0", "count": 7, "pct": 7.61}, {"bin": "6,0–<7,0", "count": 11, "pct": 11.96}, {"bin": "7,0–<8,0", "count": 16, "pct": 17.39}, {"bin": "8,0–<9,0", "count": 35, "pct": 38.04}, {"bin": "9,0–10,0", "count": 21, "pct": 22.83}]}, "TX_MEAN_3": {"n_valid": 92, "n_missing": 0, "mean": 7.4, "mean_exact": 7.4, "median": 7.67, "median_exact": 7.667, "std": 1.19, "std_exact": 1.187, "min": 4.58, "max": 9.33, "q25": 6.5, "q75": 8.35, "iqr": 1.85, "range": 4.75, "bands": [{"key": "lt5", "label": "Dưới 5,0", "count": 1, "pct": 1.09}, {"key": "b5_65", "label": "5,0 – dưới 6,5", "count": 20, "pct": 21.74}, {"key": "b65_8", "label": "6,5 – dưới 8,0", "count": 31, "pct": 33.7}, {"key": "gte8", "label": "8,0 – 10,0", "count": 40, "pct": 43.48}], "hist": [{"bin": "<3,0", "count": 0, "pct": 0.0}, {"bin": "3,0–<4,0", "count": 0, "pct": 0.0}, {"bin": "4,0–<5,0", "count": 1, "pct": 1.09}, {"bin": "5,0–<6,0", "count": 12, "pct": 13.04}, {"bin": "6,0–<7,0", "count": 19, "pct": 20.65}, {"bin": "7,0–<8,0", "count": 20, "pct": 21.74}, {"bin": "8,0–<9,0", "count": 36, "pct": 39.13}, {"bin": "9,0–10,0", "count": 4, "pct": 4.35}]}}}};
-
-    // Cấu trúc sẵn sàng cập nhật cuối Học kì I (khi chưa có điểm hiển thị "CHƯA CẬP NHẬT")
-    const FUTURE_SEMESTER_1_UPDATES = {
-      "10A2": { TX4: null, CK1: null, DTB_HK1: null },
-      "10A4": { TX4: null, CK1: null, DTB_HK1: null }
+    const RAW = {
+      "10A2": {
+        TX1:[8.5,9,8,7.5,8.5,8.25,8.5,8,6.75,7.25,5,6.5,7.5,8.5,8.5,9,6.25,7.75,6,7.5,7.5,7.5,5.25,8,7.75,6.75,7.75,5.5,7,5.25,6.5,3.5,8,3,7.75,4.25,4,9.25,4.5,6,6,9,4.5,8,9,5.75],
+        TX2:[9.5,8.75,8.25,8.5,9.25,8.75,8,8.5,8,8.5,7.75,7.5,8.25,8.75,8,8.75,6.5,7.5,7.5,6.75,7.5,8,5.75,7.25,8.5,8.5,7.5,6.25,8.5,4.5,6.5,4.5,8.5,4.75,9,5.5,4.75,9.25,4.75,6.25,6,9,5.25,8.5,8.75,6.75],
+        TX3:[8.5,8.75,9,9,9.5,9,8.5,8.75,9,8.5,8.5,8,8.5,9,9,8.5,6.5,7.75,7.5,8,7.5,8.75,7,8,9,8,8.5,7,8.5,6,7,6,8.5,6.25,8.5,6.5,6.25,9.25,6.5,7,7,9,6.75,8.5,8.75,7.5],
+        TX4:[8,9.5,7.5,7.5,8,8,8.5,8,7,8.5,7,7,8.5,7.5,7.5,9,6.5,7.5,7.5,8,7.5,7,7,7.5,8.5,8,8,6.5,7,6,6.5,5,8.5,5.5,8,6,6,10,6,7,6.5,9,6,8,9.5,7.5],
+        GK1:[9.75,8.25,8.75,9.5,9,8.5,9,8.75,8.25,8,8,7.5,8.25,8.5,9,8.5,7,8.5,6.75,8,7.75,8,6.5,8,8.5,8.5,8,6.5,8,4.25,7,5.25,8.5,5.5,8.75,6.25,5.75,9.5,6,7,6.5,9.25,6,8.25,9.25,7.5],
+        DTB:[9,8.8,8.4,8.6,8.9,8.5,8.6,8.5,7.9,8.1,7.4,7.3,8.1,8.4,8.5,8.7,6.6,7.9,6.9,7.7,7.6,7.9,6.3,7.8,8.4,8,8,6.4,7.8,5.1,6.8,4.9,8.4,5.1,8.5,5.8,5.5,9.6,5.6,6.7,6.5,9.1,5.7,8.2,9.1,7.1]
+      },
+      "10A4": {
+        TX1:[7.25,7.75,5.5,7.25,8.25,7.5,7,6.5,6.75,7.5,7.5,7.75,6.5,7.5,8,6.5,6.25,5.75,7.5,8,8.25,6.25,6.5,7.25,7,7.5,7.75,8,7.5,5,6,4.5,6.5,4,7.25,6.75,7.5,8.75,5.75,6.5,7,8.5,6.5,7.75,8.5,7],
+        TX2:[8,4.5,4,8.75,8.75,8,8.5,6,8.5,8.5,7.5,8.75,7,8.5,9,6,5.5,5,8.5,9,8.5,5.5,6.5,8,7.5,8.5,8.75,8.5,8.25,4.5,5.5,3.5,6.5,4.5,8.5,6.75,8.5,9.5,5,6,7.5,9.25,6,8.5,9,7],
+        TX3:[9,7.5,5.5,8.5,8.5,8.5,8.75,7,8.5,8.5,7.75,9,7.5,8.5,9,6.5,6.5,6,8.5,9,8.5,6,7,8.5,8,8.5,8.75,8.5,8.25,6,6.5,5.5,7,5.75,8.5,7,8.5,9.5,6.25,6.75,7.75,9.25,6.5,8.5,9,7.5],
+        TX4:[9.5,9,5.5,7.5,8.5,8.5,8.5,7.5,9,8.5,8.5,9,8,8.5,9,7.5,7.5,7,9,9,8.5,7,8,8.5,8.5,8.5,9,9,8.5,6.5,7.5,6.5,8,6.5,8.5,8,8.5,9.5,7,7.5,8.5,9.5,7.5,8.5,9,8],
+        GK1:[8.5,8.5,3.75,9,7.75,8,8.25,6.75,8,8.25,7.5,8.5,7,8,8.75,6.5,6,5.5,8.25,8.75,8.5,5.75,7,8,7.75,8.25,8.5,8.75,8,5.25,6,4.75,6.75,5,8.25,7,8.25,9.75,5.75,6.5,7.5,9.25,6.5,8.25,9,7.25],
+        DTB:[8.5,7.6,4.7,8.3,8.3,8.1,8.2,6.8,8.1,8.2,7.8,8.6,7.2,8.2,8.8,6.5,6.3,5.8,8.3,8.8,8.4,6,7,8,7.8,8.2,8.6,8.6,8.1,5.4,6.2,4.8,6.9,5.1,8.2,7.1,8.2,9.2,5.9,6.6,7.6,9.1,6.5,8.2,8.9,7.3]
+      }
+    };
+    const SURVEY = {
+      "10A2": { n:41, A:[{pre:[1,19,12,9],post:[0,1,12,28]},{pre:[0,20,11,9],post:[0,2,12,27]},{pre:[3,19,13,6],post:[0,2,14,25]},{pre:[3,17,15,5],post:[0,2,12,27]},{pre:[2,21,13,5],post:[0,4,9,28]},{pre:[1,22,12,6],post:[0,1,11,29]},{pre:[2,18,13,8],post:[0,6,11,24]},{pre:[2,20,12,7],post:[1,1,15,24]},{pre:[2,15,15,9],post:[0,3,10,28]},{pre:[1,16,14,10],post:[0,1,15,25]},{pre:[1,17,17,6],post:[0,2,14,25]},{pre:[3,15,15,8],post:[0,2,12,27]}] },
+      "10A4": { n:46, A:[{pre:[0,18,16,12],post:[0,1,13,31]},{pre:[0,14,13,19],post:[0,4,12,30]},{pre:[1,11,20,13],post:[1,1,21,22]},{pre:[3,8,20,14],post:[0,2,16,28]},{pre:[2,10,21,13],post:[1,0,20,25]},{pre:[1,13,22,9],post:[1,2,19,23]},{pre:[1,11,21,13],post:[1,0,22,22]},{pre:[2,12,18,14],post:[1,3,16,25]},{pre:[0,6,15,25],post:[0,2,11,32]},{pre:[0,7,11,27],post:[0,2,14,29]},{pre:[1,7,22,16],post:[1,1,22,22]},{pre:[1,11,17,17],post:[1,2,16,27]}] }
     };
 
-    // =========================================================================
-    // 3. HÀM TÍNH TOÁN & TIỆN ÍCH
-    // =========================================================================
-    let currentScope = "ALL";
-    const chartInstances = {};
+    const stats = arr => {
+      const a = [...arr].sort((x,y)=>x-y), n = a.length;
+      const mean = a.reduce((s,v)=>s+v,0)/n;
+      const med = n%2 ? a[(n-1)/2] : (a[n/2-1]+a[n/2])/2;
+      const std = Math.sqrt(a.reduce((s,v)=>s+(v-mean)**2,0)/(n-1));
+      const bands = [a.filter(v=>v<5).length, a.filter(v=>v>=5&&v<6.5).length, a.filter(v=>v>=6.5&&v<8).length, a.filter(v=>v>=8).length].map(c=>({c,p:c/n*100}));
+      return { n, mean, med, std, min:a[0], max:a[n-1], bands };
+    };
+    const pool = col => RAW["10A2"][col].concat(RAW["10A4"][col]);
+    const fmt = (v,d=2) => Number(v).toFixed(d).replace(".",",");
+    const m4 = r => (r[0]+r[1]*2+r[2]*3+r[3]*4)/(r[0]+r[1]+r[2]+r[3]);
+    const toast = msg => { const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2200); };
 
-    function mean4(arr4) {
-      const tot = arr4[0] + arr4[1] + arr4[2] + arr4[3];
-      const n = tot || 1;
-      return (arr4[0] * 1 + arr4[1] * 2 + arr4[2] * 3 + arr4[3] * 4) / n;
-    }
+    const charts = {};
+    const make = (id, cfg) => { if(charts[id]) charts[id].destroy(); charts[id]=new Chart(document.getElementById(id), cfg); };
 
-    function groupSurveyStats(ds, startIdx, endIdx) {
-      let sumPre = 0, sumPost = 0, cnt = 0;
-      for (let i = startIdx; i < endIdx; i++) {
-        sumPre += mean4(ds.A[i].pre);
-        sumPost += mean4(ds.A[i].post);
-        cnt++;
-      }
-      const pre = sumPre / cnt;
-      const post = sumPost / cnt;
-      return { pre, post, diff: post - pre };
-    }
-
-    function fmtNum(v, d = 2) {
-      if (v === null || v === undefined || Number.isNaN(Number(v))) return "CHƯA CẬP NHẬT";
-      return Number(v).toFixed(d).replace(".", ",");
-    }
-
-    function fmtSign(v, d = 2) {
-      if (v === null || v === undefined || Number.isNaN(Number(v))) return "CHƯA CẬP NHẬT";
-      const n = Number(v);
-      const sign = n > 0 ? "+" : "";
-      return sign + n.toFixed(d).replace(".", ",");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toastBar");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function destroyChart(id) {
-      if (chartInstances[id]) {
-        chartInstances[id].destroy();
-        delete chartInstances[id];
-      }
-    }
-
-    function getChartColors() {
-      const dark = document.body.classList.contains("dark-mode");
-      return {
-        ink: dark ? "#F8FAFC" : "#0F172A",
-        muted: dark ? "#94A3B8" : "#475569",
-        grid: dark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)",
-        blue: "#1E3A8A",
-        teal: "#14B8A6",
-        amber: "#F59E0B",
-        purple: "#8B5CF6",
-        slate: "#64748B",
-        rose: "#E11D48"
-      };
-    }
-
-    function baseChartOptions(yMin, yMax, yTitle = "") {
-      const c = getChartColors();
-      const opts = {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: { duration: 650 },
-        plugins: {
-          legend: { labels: { color: c.ink, font: { family: "'Be Vietnam Pro', sans-serif", size: 12 } } },
-          tooltip: { enabled: true }
-        },
-        scales: {
-          x: { ticks: { color: c.ink, font: { size: 11 } }, grid: { color: c.grid } },
-          y: { ticks: { color: c.ink, font: { size: 11 } }, grid: { color: c.grid } }
-        }
-      };
-      if (typeof yMin === "number") opts.scales.y.min = yMin;
-      if (typeof yMax === "number") opts.scales.y.max = yMax;
-      if (yTitle) opts.scales.y.title = { display: true, text: yTitle, color: c.muted, font: { size: 11, weight: 600 } };
-      return opts;
-    }
-
-    // =========================================================================
-    // 4. RENDER CÁC KHỐI NỘI DUNG & BIỂU ĐỒ
-    // =========================================================================
-    function renderKPIs() {
-      const sc = SCORE_DATA[currentScope].metrics;
-      const sv = SURVEY_DATA[currentScope];
-      const scopeLabel = currentScope === "ALL" ? "Cả 2 lớp (10A2 + 10A4)" : `Lớp ${currentScope}`;
-      const g1 = groupSurveyStats(sv, 0, 4);
-      const g2 = groupSurveyStats(sv, 4, 8);
-      const g3 = groupSurveyStats(sv, 8, 12);
-      const avgSurveyPost = (g1.post + g2.post + g3.post) / 3;
-
-      const kpis = [
-        {
-          label: `Quy mô HS sổ điểm (${scopeLabel})`,
-          val: `${SCORE_DATA[currentScope].roster} HS`,
-          sub: `TX1–TX3 & GK1 hợp lệ: ${sc.GK1.n_valid} HS • Khảo sát: ${sv.n} HS`,
-          bar: "#1E3A8A"
-        },
-        {
-          label: `Điểm TB Giữa kì I (GK1)`,
-          val: fmtNum(sc.GK1.mean, 2),
-          sub: `Trung vị: ${fmtNum(sc.GK1.median, 2)} • SD: ${fmtNum(sc.GK1.std, 2)}`,
-          bar: "#14B8A6"
-        },
-        {
-          label: `Điểm TB 3 cột TX (TX1–TX3)`,
-          val: fmtNum(sc.TX_MEAN_3.mean, 2),
-          sub: `TX1: ${fmtNum(sc.TX1.mean, 2)} → TX2: ${fmtNum(sc.TX2.mean, 2)} → TX3: ${fmtNum(sc.TX3.mean, 2)}`,
-          bar: "#8B5CF6"
-        },
-        {
-          label: `Khoảng ≥ 8,0 điểm (GK1)`,
-          val: `${fmtNum(sc.GK1.bands.find(b => b.key === "gte8").pct, 2)}%`,
-          sub: `${sc.GK1.bands.find(b => b.key === "gte8").count}/${sc.GK1.n_valid} HS • Dưới 5,0: ${sc.GK1.bands.find(b => b.key === "lt5").count} HS`,
-          bar: "#F59E0B"
-        },
-        {
-          label: `TB tự đánh giá khảo sát (thang 4)`,
-          val: fmtNum(avgSurveyPost, 2),
-          sub: `Sử dụng thường xuyên: ${sv.regular}/${sv.n} HS (${fmtNum(sv.regular / sv.n * 100, 1)}%)`,
-          bar: "#0EA5E9"
-        }
-      ];
-
-      document.getElementById("kpiRow").innerHTML = kpis.map(k => `
-        <div class="kpi-card" style="--accent-bar:${k.bar}">
-          <div class="kpi-label">${k.label}</div>
-          <div class="kpi-val">${k.val}</div>
-          <div class="kpi-sub">${k.sub}</div>
-        </div>
-      `).join("");
-    }
-
-    function renderAuditAndFuture() {
-      const a2 = SCORE_DATA["10A2"].audit;
-      const a4 = SCORE_DATA["10A4"].audit;
-      document.getElementById("auditSummaryBox").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Lớp</th>
-              <th class="center">Sĩ số sổ điểm</th>
-              <th class="center">Trùng lặp (STT / Mã / Tên+NS)</th>
-              <th class="center">Hợp lệ TX1 / TX2 / TX3 / GK1</th>
-              <th class="center">Thiếu / Sai phạm vi [0;10]</th>
-              <th class="center">Cột TX4, TX5, CK1, ĐTB HK1</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>10A2</strong></td>
-              <td class="center">46</td>
-              <td class="center">${a2.duplicates.stt} / ${a2.duplicates.ma_hs} / ${a2.duplicates.name_dob}</td>
-              <td class="center">${a2.valid_per_col.TX1} / ${a2.valid_per_col.TX2} / ${a2.valid_per_col.TX3} / ${a2.valid_per_col.GK1}</td>
-              <td class="center">0 thiếu / 0 sai phạm vi</td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-            </tr>
-            <tr>
-              <td><strong>10A4</strong></td>
-              <td class="center">46</td>
-              <td class="center">${a4.duplicates.stt} / ${a4.duplicates.ma_hs} / ${a4.duplicates.name_dob}</td>
-              <td class="center">${a4.valid_per_col.TX1} / ${a4.valid_per_col.TX2} / ${a4.valid_per_col.TX3} / ${a4.valid_per_col.GK1}</td>
-              <td class="center">0 thiếu / 0 sai phạm vi</td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-            </tr>
-            <tr>
-              <td><strong>Tổng hợp hai lớp</strong></td>
-              <td class="center"><strong>92</strong></td>
-              <td class="center">0 trùng lặp</td>
-              <td class="center"><strong>92 / 92 / 92 / 92</strong></td>
-              <td class="center">0 thiếu / 0 sai phạm vi</td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-            </tr>
-          </tbody>
-        </table>
-      `;
-
-      document.getElementById("futureReadinessTable").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Phạm vi</th>
-              <th class="center">TX1, TX2, TX3</th>
-              <th class="center">GK1</th>
-              <th class="center">TX4 (Bổ sung cuối HK I)</th>
-              <th class="center">CK1 (Cuối HK I)</th>
-              <th class="center">ĐTB môn HK I</th>
-              <th>Thời điểm &amp; Trạng thái</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Lớp 10A2</strong></td>
-              <td class="center">Đã có (46 HS)</td>
-              <td class="center">Đã có (46 HS)</td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td>Cập nhật 15/12/2026 – Đánh giá bước đầu</td>
-            </tr>
-            <tr>
-              <td><strong>Lớp 10A4</strong></td>
-              <td class="center">Đã có (46 HS)</td>
-              <td class="center">Đã có (46 HS)</td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td>Cập nhật 15/12/2026 – Đánh giá bước đầu</td>
-            </tr>
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderSurveySections() {
-      const s2 = SURVEY_DATA["10A2"];
-      const s4 = SURVEY_DATA["10A4"];
-      const g2_1 = groupSurveyStats(s2, 0, 4), g2_2 = groupSurveyStats(s2, 4, 8), g2_3 = groupSurveyStats(s2, 8, 12);
-      const g4_1 = groupSurveyStats(s4, 0, 4), g4_2 = groupSurveyStats(s4, 4, 8), g4_3 = groupSurveyStats(s4, 8, 12);
-
-      document.getElementById("survey10A2Narrative").innerHTML = `
-        <strong>Tổng hợp khảo sát lớp 10A2 (n = 41):</strong> Nhóm Năng lực tự học tăng từ ${fmtNum(g2_1.pre)} lên ${fmtNum(g2_1.post)} (${fmtSign(g2_1.diff)}); nhóm Thao tác tư duy tăng từ ${fmtNum(g2_2.pre)} lên ${fmtNum(g2_2.post)} (${fmtSign(g2_2.diff)}); nhóm Kiểm chứng thông tin số tăng từ ${fmtNum(g2_3.pre)} lên ${fmtNum(g2_3.post)} (${fmtSign(g2_3.diff)}). Có 32/41 HS sử dụng học liệu thường xuyên.
-      `;
-
-      document.getElementById("survey10A4Narrative").innerHTML = `
-        <strong>Tổng hợp khảo sát lớp 10A4 (n = 46):</strong> Nhóm Năng lực tự học tăng từ ${fmtNum(g4_1.pre)} lên ${fmtNum(g4_1.post)} (${fmtSign(g4_1.diff)}); nhóm Thao tác tư duy tăng từ ${fmtNum(g4_2.pre)} lên ${fmtNum(g4_2.post)} (${fmtSign(g4_2.diff)}); nhóm Kiểm chứng thông tin số tăng từ ${fmtNum(g4_3.pre)} lên ${fmtNum(g4_3.post)} (${fmtSign(g4_3.diff)}). Tỉ lệ sử dụng học liệu thường xuyên đạt 42/46 HS (91,30%).
-      `;
-
-      const c = getChartColors();
-
-      // 10A2 Survey Groups
-      destroyChart("chartSurveyGroups10A2");
-      chartInstances["chartSurveyGroups10A2"] = new Chart(document.getElementById("chartSurveyGroups10A2"), {
-        type: "bar",
-        data: {
-          labels: GROUPS_A.map(g => g.name),
-          datasets: [
-            { label: "Trước đây (thang 4)", data: [g2_1.pre, g2_2.pre, g2_3.pre], backgroundColor: c.slate, borderRadius: 6 },
-            { label: "Hiện nay (thang 4)", data: [g2_1.post, g2_2.post, g2_3.post], backgroundColor: c.blue, borderRadius: 6 }
-          ]
-        },
-        options: baseChartOptions(1, 4, "Điểm TB (thang 4)")
-      });
-      document.getElementById("noteSurveyGroups10A2").innerHTML = `<strong>Nhận xét chuyên môn (10A2):</strong> Cả 3 nhóm chỉ báo khảo sát đều có mức tự đánh giá hiện tại cao hơn mức trước đây (tăng mạnh nhất ở nhóm kiểm chứng thông tin số ${fmtSign(g2_3.diff)}).`;
-
-      // 10A2 Survey C1-C7
-      destroyChart("chartSurveyC10A2");
-      chartInstances["chartSurveyC10A2"] = new Chart(document.getElementById("chartSurveyC10A2"), {
-        type: "bar",
-        data: {
-          labels: ITEMS_C.map(x => x.code),
-          datasets: [
-            { label: "Mức 1", data: s2.C.map(r => r[0]), backgroundColor: "#94A3B8" },
-            { label: "Mức 2", data: s2.C.map(r => r[1]), backgroundColor: c.amber },
-            { label: "Mức 3", data: s2.C.map(r => r[2]), backgroundColor: c.teal },
-            { label: "Mức 4", data: s2.C.map(r => r[3]), backgroundColor: c.purple }
-          ]
-        },
-        options: { ...baseChartOptions(0, 45, "Số HS (n = 41)"), scales: { x: { stacked: true, ticks: { color: c.ink } }, y: { stacked: true, ticks: { color: c.ink } } } }
-      });
-      document.getElementById("noteSurveyC10A2").innerHTML = `<strong>Nhận xét chuyên môn (10A2):</strong> Phần lớn học sinh lớp 10A2 đánh giá mức 3–4 đối với các thành phần hỗ trợ trực tiếp cách làm và kiểm chứng thông tin.`;
-
-      // 10A4 Survey Groups
-      destroyChart("chartSurveyGroups10A4");
-      chartInstances["chartSurveyGroups10A4"] = new Chart(document.getElementById("chartSurveyGroups10A4"), {
-        type: "bar",
-        data: {
-          labels: GROUPS_A.map(g => g.name),
-          datasets: [
-            { label: "Trước đây (thang 4)", data: [g4_1.pre, g4_2.pre, g4_3.pre], backgroundColor: c.slate, borderRadius: 6 },
-            { label: "Hiện nay (thang 4)", data: [g4_1.post, g4_2.post, g4_3.post], backgroundColor: c.teal, borderRadius: 6 }
-          ]
-        },
-        options: baseChartOptions(1, 4, "Điểm TB (thang 4)")
-      });
-      document.getElementById("noteSurveyGroups10A4").innerHTML = `<strong>Nhận xét chuyên môn (10A4):</strong> Lớp 10A4 có mức độ tham gia học liệu thường xuyên cao (91,30%) và ghi nhận mức tăng tự đánh giá rõ rệt ở thao tác tư duy (${fmtSign(g4_2.diff)}) và kiểm chứng thông tin số (${fmtSign(g4_3.diff)}).`;
-
-      // 10A4 Survey C1-C7
-      destroyChart("chartSurveyC10A4");
-      chartInstances["chartSurveyC10A4"] = new Chart(document.getElementById("chartSurveyC10A4"), {
-        type: "bar",
-        data: {
-          labels: ITEMS_C.map(x => x.code),
-          datasets: [
-            { label: "Mức 1", data: s4.C.map(r => r[0]), backgroundColor: "#94A3B8" },
-            { label: "Mức 2", data: s4.C.map(r => r[1]), backgroundColor: c.amber },
-            { label: "Mức 3", data: s4.C.map(r => r[2]), backgroundColor: c.teal },
-            { label: "Mức 4", data: s4.C.map(r => r[3]), backgroundColor: c.blue }
-          ]
-        },
-        options: { ...baseChartOptions(0, 50, "Số HS (n = 46)"), scales: { x: { stacked: true, ticks: { color: c.ink } }, y: { stacked: true, ticks: { color: c.ink } } } }
-      });
-      document.getElementById("noteSurveyC10A4").innerHTML = `<strong>Nhận xét chuyên môn (10A4):</strong> Học sinh 10A4 phản hồi tích cực với cấu trúc bản đồ đọc theo thể loại và các bước tự rà soát nhiệm vụ.`;
-
-      // Radar A1-A12
-      destroyChart("chartSurveyRadar");
-      chartInstances["chartSurveyRadar"] = new Chart(document.getElementById("chartSurveyRadar"), {
-        type: "radar",
-        data: {
-          labels: ITEMS_A.map(x => x.code),
-          datasets: [
-            {
-              label: "10A2 (Hiện nay)",
-              data: s2.A.map(it => Number(mean4(it.post).toFixed(2))),
-              borderColor: c.blue,
-              backgroundColor: "rgba(30, 58, 138, 0.16)",
-              pointBackgroundColor: c.blue
-            },
-            {
-              label: "10A4 (Hiện nay)",
-              data: s4.A.map(it => Number(mean4(it.post).toFixed(2))),
-              borderColor: c.teal,
-              backgroundColor: "rgba(20, 184, 166, 0.16)",
-              pointBackgroundColor: c.teal
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: { r: { min: 2.5, max: 4.0, ticks: { stepSize: 0.25, color: c.muted }, pointLabels: { color: c.ink, font: { size: 11, weight: 700 } } } },
-          plugins: { legend: { labels: { color: c.ink } } }
-        }
-      });
-      document.getElementById("noteSurveyRadar").innerHTML = `<strong>Nhận xét biểu đồ Radar:</strong> Hồ sơ tự đánh giá hiện tại của hai lớp tương đồng ở cấu trúc hình dáng, nổi bật ở các chỉ báo định hướng chuẩn bị bài, lựa chọn cách làm và kiểm chứng thông tin.`;
-
-      // Likert C1-C7 for currentScope
-      const curS = SURVEY_DATA[currentScope];
-      destroyChart("chartSurveyLikert");
-      chartInstances["chartSurveyLikert"] = new Chart(document.getElementById("chartSurveyLikert"), {
-        type: "bar",
-        data: {
-          labels: ITEMS_C.map(x => `${x.code}: ${x.name.slice(0, 22)}...`),
-          datasets: [0, 1, 2, 3].map((lv, idx) => ({
-            label: `Mức ${lv + 1}`,
-            data: curS.C.map(r => {
-              const tot = r.reduce((a, b) => a + b, 0) || 1;
-              return Number((r[lv] / tot * 100).toFixed(1));
-            }),
-            backgroundColor: ["#94A3B8", c.amber, c.teal, c.purple][idx]
-          }))
-        },
-        options: {
-          indexAxis: "y",
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { stacked: true, max: 100, ticks: { color: c.ink, callback: v => v + "%" } },
-            y: { stacked: true, ticks: { color: c.ink, font: { size: 11 } } }
-          },
-          plugins: { legend: { labels: { color: c.ink } } }
-        }
-      });
-      document.getElementById("noteSurveyLikert").innerHTML = `<strong>Nhận xét biểu đồ Likert:</strong> Tỉ lệ phản hồi ở mức cao chiếm ưu thế ở các thành phần trực tiếp định hướng thao tác tự học và sử dụng học liệu số.`;
-
-      // Dumbbell B1-B8 (Before vs Now counts in curS)
-      destroyChart("chartSurveyDumbbell");
-      chartInstances["chartSurveyDumbbell"] = new Chart(document.getElementById("chartSurveyDumbbell"), {
-        type: "bar",
-        data: {
-          labels: ITEMS_B.map(b => b.split(".")[0]),
-          datasets: [
-            { label: "Trước đây (tổng mức 2–4)", data: ITEMS_B.map((_, i) => curS.B[0][i * 2 + 1] || curS.B[0][i] || 0), backgroundColor: c.amber },
-            { label: "Hiện nay (tổng mức 2–4)", data: ITEMS_B.map((_, i) => curS.B[1][i * 2 + 1] || curS.B[1][i] || 0), backgroundColor: c.teal }
-          ]
-        },
-        options: baseChartOptions(0, undefined, "Mức ghi nhận")
-      });
-      document.getElementById("noteSurveyDumbbell").innerHTML = `<strong>Nhận xét khó khăn B1–B8:</strong> Các khó khăn liên quan đến khởi đầu nhiệm vụ, phụ thuộc bài mẫu và kiểm chứng thông tin mạng giảm rõ rệt hơn sau khi sử dụng học liệu.`;
-
-      // Indicator table A1-A12
-      document.getElementById("surveyIndicatorTable").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Mã</th>
-              <th>Chỉ báo năng lực khảo sát</th>
-              <th class="num">10A2 (Hiện)</th>
-              <th class="num">10A4 (Hiện)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${ITEMS_A.map((it, i) => `
-              <tr>
-                <td><strong>${it.code}</strong></td>
-                <td>${it.name}</td>
-                <td class="num">${fmtNum(mean4(s2.A[i].post), 2)}</td>
-                <td class="num">${fmtNum(mean4(s4.A[i].post), 2)}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderStatsTable(targetId, clsObj) {
-      const cols = ["TX1", "TX2", "TX3", "TX_MEAN_3", "GK1"];
-      const labels = {
-        TX1: "Thường xuyên 1 (TX1)",
-        TX2: "Thường xuyên 2 (TX2)",
-        TX3: "Thường xuyên 3 (TX3)",
-        TX_MEAN_3: "TB 3 cột TX (đủ TX1–TX3)",
-        GK1: "Giữa học kì I (GK1)"
-      };
-      const rowsHtml = cols.map(k => {
-        const m = clsObj.metrics[k];
-        const bLt5 = m.bands.find(x => x.key === "lt5");
-        const b5_65 = m.bands.find(x => x.key === "b5_65");
-        const b65_8 = m.bands.find(x => x.key === "b65_8");
-        const bGte8 = m.bands.find(x => x.key === "gte8");
-        return `
-          <tr>
-            <td><strong>${labels[k]}</strong></td>
-            <td class="center">${m.n_valid}/${clsObj.roster}</td>
-            <td class="num"><strong>${fmtNum(m.mean, 2)}</strong></td>
-            <td class="num">${fmtNum(m.median, 2)}</td>
-            <td class="num">${fmtNum(m.std, 2)}</td>
-            <td class="num">${fmtNum(m.min, 2)} – ${fmtNum(m.max, 2)}</td>
-            <td class="num">${bLt5.count} (${fmtNum(bLt5.pct, 1)}%)</td>
-            <td class="num">${b5_65.count} (${fmtNum(b5_65.pct, 1)}%)</td>
-            <td class="num">${b65_8.count} (${fmtNum(b65_8.pct, 1)}%)</td>
-            <td class="num"><strong>${bGte8.count} (${fmtNum(bGte8.pct, 1)}%)</strong></td>
-          </tr>
-        `;
-      }).join("");
-
-      document.getElementById(targetId).innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Cột / Chỉ số đánh giá</th>
-              <th class="center">HS hợp lệ</th>
-              <th class="num">ĐTB</th>
-              <th class="num">Trung vị</th>
-              <th class="num">ĐLC (SD)</th>
-              <th class="num">Min – Max</th>
-              <th class="num">&lt;5,0</th>
-              <th class="num">5,0–&lt;6,5</th>
-              <th class="num">6,5–&lt;8,0</th>
-              <th class="num">8,0–10,0</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-            <tr>
-              <td><strong>TX4 / CK1 / ĐTB môn HK I</strong></td>
-              <td class="center"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="num"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="num"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="num"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="num"><span class="badge-na">CHƯA CẬP NHẬT</span></td>
-              <td class="num" colspan="4" class="center">Chưa đủ thành phần cuối học kì I – không quy thành điểm 0</td>
-            </tr>
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderBoxPlot(targetId, clsObj) {
-      const keys = ["TX1", "TX2", "TX3", "TX_MEAN_3", "GK1"];
-      const names = { TX1: "TX1", TX2: "TX2", TX3: "TX3", TX_MEAN_3: "TB 3 TX", GK1: "GK1" };
-      const pct = v => Math.max(0, Math.min(100, (v / 10) * 100));
-
-      document.getElementById(targetId).innerHTML = keys.map(k => {
-        const m = clsObj.metrics[k];
-        const leftW = pct(m.min);
-        const widthW = Math.max(1, pct(m.max) - pct(m.min));
-        const leftB = pct(m.q25);
-        const widthB = Math.max(1.5, pct(m.q75) - pct(m.q25));
-        const leftM = pct(m.median);
-        return `
-          <div class="bp-row">
-            <div class="bp-head">
-              <span>${names[k]} (Min ${fmtNum(m.min,2)} • Q1 ${fmtNum(m.q25,2)} • Med <strong>${fmtNum(m.median,2)}</strong> • Q3 ${fmtNum(m.q75,2)} • Max ${fmtNum(m.max,2)})</span>
-              <span>IQR: ${fmtNum(m.iqr,2)} | SD: ${fmtNum(m.std,2)}</span>
-            </div>
-            <div class="bp-track">
-              <div class="bp-whisker" style="left:${leftW}%;width:${widthW}%"></div>
-              <div class="bp-box" style="left:${leftB}%;width:${widthB}%"></div>
-              <div class="bp-med" style="left:${leftM}%" title="Trung vị: ${fmtNum(m.median,2)}"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderClassAnalysis(code) {
-      const cls = SCORE_DATA[code];
-      const c = getChartColors();
-      renderStatsTable(`tableStats${code}`, cls);
-      renderBoxPlot(`boxPlot${code}`, cls);
-
-      const m1 = cls.metrics.TX1, m2 = cls.metrics.TX2, m3 = cls.metrics.TX3, mg = cls.metrics.GK1, mt = cls.metrics.TX_MEAN_3;
-      const t12 = cls.transitions.TX1_to_TX2;
-      const t23 = cls.transitions.TX2_to_TX3;
-      const t13 = cls.transitions.TX1_to_TX3;
-      const t3g = cls.transitions.TX3_to_GK1;
-
-      if (code === "10A2") {
-        document.getElementById("commentStats10A2").innerHTML = `<strong>Nhận xét chuyên môn lớp 10A2:</strong> Điểm trung bình của lớp 10A2 tăng đều qua ba cột đánh giá thường xuyên: TX1 đạt ${fmtNum(m1.mean)} (trung vị ${fmtNum(m1.median)}, SD ${fmtNum(m1.std)}), TX2 đạt ${fmtNum(m2.mean)} (trung vị ${fmtNum(m2.median)}, SD ${fmtNum(m2.std)}), TX3 đạt ${fmtNum(m3.mean)} (trung vị ${fmtNum(m3.median)}, SD ${fmtNum(m3.std)}), và GK1 đạt ${fmtNum(mg.mean)} (trung vị ${fmtNum(mg.median)}, SD ${fmtNum(mg.std)}). Trung bình 3 cột TX của 46 HS đủ dữ liệu là ${fmtNum(mt.mean)}.`;
-        document.getElementById("noteBox10A2").innerHTML = `<strong>Mức độ phân tán (10A2):</strong> Độ lệch chuẩn thu hẹp đáng kể từ TX1 (${fmtNum(m1.std)}) xuống TX3 (${fmtNum(m3.std)}), khoảng biến thiên thu gọn từ ${fmtNum(m1.range)} xuống ${fmtNum(m3.range)}, cho thấy mặt bằng điểm thường xuyên của lớp 10A2 ngày càng hội tụ quanh mức khá–giỏi (trung vị TX3 đạt ${fmtNum(m3.median)}).`;
-        document.getElementById("noteTrans10A2").innerHTML = `<strong>Biến động cặp đánh giá (10A2):</strong> Từ TX1 sang TX3 có ${t13.inc}/46 HS (${fmtNum(t13.inc_pct,1)}%) tăng điểm, ${t13.eq}/46 HS giữ nguyên và ${t13.dec}/46 HS giảm điểm; khi đối sánh TX3 với GK1 có ${t3g.inc}/46 HS tăng điểm và ${t3g.dec}/46 HS giảm điểm.`;
-        document.getElementById("highlights10A2").innerHTML = `<strong>Điểm nổi bật &amp; hạn chế lớp 10A2:</strong> Ở cột GK1, nhóm từ 8,0 đến 10,0 điểm đạt ${mg.bands[3].count}/46 HS (${fmtNum(mg.bands[3].pct,2)}%), chỉ còn 1 HS (${fmtNum(mg.bands[0].pct,2)}%) dưới 5,0 điểm (min GK1 = ${fmtNum(mg.min)}). Hạn chế cần tiếp tục theo dõi là nhóm có điểm TX2/GK1 biến động giảm hoặc chưa ổn định ở mức dưới 6,5 điểm.`;
-      } else {
-        document.getElementById("commentStats10A4").innerHTML = `<strong>Nhận xét chuyên môn lớp 10A4:</strong> Điểm trung bình của lớp 10A4 ở TX1 đạt ${fmtNum(m1.mean)} (trung vị ${fmtNum(m1.median)}, SD ${fmtNum(m1.std)}), TX2 đạt ${fmtNum(m2.mean)} (trung vị ${fmtNum(m2.median)}, SD ${fmtNum(m2.std)}), TX3 đạt ${fmtNum(m3.mean)} (trung vị ${fmtNum(m3.median)}, SD ${fmtNum(m3.std)}), và GK1 đạt ${fmtNum(mg.mean)} (trung vị ${fmtNum(mg.median)}, SD ${fmtNum(mg.std)}). Trung bình 3 cột TX của 46 HS đủ dữ liệu là ${fmtNum(mt.mean)}.`;
-        document.getElementById("noteBox10A4").innerHTML = `<strong>Mức độ phân tán (10A4):</strong> Khác với 10A2 vốn mở rộng độ lệch chuẩn ở TX2, lớp 10A4 khởi đầu với độ phân tán thấp nhất ở TX1 (SD = ${fmtNum(m1.std)}, IQR = ${fmtNum(m1.iqr)}), giãn rộng phân hóa ở TX2 (SD = ${fmtNum(m2.std)}, min = ${fmtNum(m2.min)}, max = ${fmtNum(m2.max)}), rồi thu hẹp ở TX3 (SD = ${fmtNum(m3.std)}).`;
-        document.getElementById("noteTrans10A4").innerHTML = `<strong>Biến động cặp đánh giá (10A4):</strong> Từ TX1 sang TX2 có ${t12.inc}/46 HS (${fmtNum(t12.inc_pct,1)}%) tăng điểm; từ TX1 sang TX3 có ${t13.inc}/46 HS (${fmtNum(t13.inc_pct,1)}%) tăng điểm, ${t13.eq}/46 HS bằng nhau và ${t13.dec}/46 HS giảm điểm; cặp TX3–GK1 cân bằng giữa số HS tăng (${t3g.inc}) và giảm (${t3g.dec}).`;
-        document.getElementById("highlights10A4").innerHTML = `<strong>Điểm nổi bật &amp; hạn chế lớp 10A4:</strong> Ở TX1, tỉ lệ học sinh nằm trong khoảng 6,5 đến dưới 8,0 điểm của 10A4 đạt tới ${m1.bands[2].count}/46 HS (${fmtNum(m1.bands[2].pct,2)}%), tạo nền tảng đồng đều ban đầu; đến GK1, nhóm 8,0–10,0 điểm đạt ${mg.bands[3].count}/46 HS (${fmtNum(mg.bands[3].pct,2)}%). Hạn chế cần hỗ trợ thêm là những trường hợp sụt giảm ở TX2 hoặc GK1 (điểm thấp nhất GK1 là ${fmtNum(mg.min)}).`;
-      }
-
-      // Histogram
-      const hId = `chartHist${code}`;
-      destroyChart(hId);
-      const bins = m1.hist.map(x => x.bin);
-      chartInstances[hId] = new Chart(document.getElementById(hId), {
-        type: "bar",
-        data: {
-          labels: bins,
-          datasets: [
-            { label: "TX1", data: m1.hist.map(x => x.count), backgroundColor: c.blue },
-            { label: "TX2", data: m2.hist.map(x => x.count), backgroundColor: c.teal },
-            { label: "TX3", data: m3.hist.map(x => x.count), backgroundColor: c.purple },
-            { label: "GK1", data: mg.hist.map(x => x.count), backgroundColor: c.amber }
-          ]
-        },
-        options: baseChartOptions(0, undefined, "Số học sinh")
-      });
-      document.getElementById(`noteHist${code}`).innerHTML = `<strong>Phân bố điểm (${code}):</strong> Điểm tập trung dày ở các khoảng từ 7,0 đến dưới 9,0 điểm ở TX3 và GK1, trong khi các khoảng dưới 5,0 điểm giảm dần qua các lần đánh giá.`;
-
-      // Bands Doughnut on GK1
-      const bId = `chartBands${code}`;
-      destroyChart(bId);
-      chartInstances[bId] = new Chart(document.getElementById(bId), {
-        type: "doughnut",
-        data: {
-          labels: mg.bands.map(b => `${b.label} (${b.count} HS)`),
-          datasets: [{
-            data: mg.bands.map(b => b.pct),
-            backgroundColor: [c.rose, c.amber, c.teal, c.blue]
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom", labels: { color: c.ink, font: { size: 11.5 } } } }
-        }
-      });
-      document.getElementById(`noteBands${code}`).innerHTML = `<strong>Cơ cấu khoảng điểm GK1 (${code}):</strong> Nhóm 8,0–10,0 điểm chiếm ${fmtNum(mg.bands[3].pct,2)}% và nhóm 6,5–&lt;8,0 chiếm ${fmtNum(mg.bands[2].pct,2)}%, tạo nên tỉ trọng lớn ở vùng điểm khá và cao.`;
-
-      // Transitions chart
-      const trId = `chartTrans${code}`;
-      destroyChart(trId);
-      const pairKeys = ["TX1_to_TX2", "TX2_to_TX3", "TX1_to_TX3", "TX3_to_GK1"];
-      const pairLabels = ["TX1 → TX2", "TX2 → TX3", "TX1 → TX3", "TX3 → GK1"];
-      chartInstances[trId] = new Chart(document.getElementById(trId), {
-        type: "bar",
-        data: {
-          labels: pairLabels,
-          datasets: [
-            { label: "Tăng điểm (%)", data: pairKeys.map(pk => cls.transitions[pk].inc_pct), backgroundColor: c.teal },
-            { label: "Không đổi (%)", data: pairKeys.map(pk => cls.transitions[pk].eq_pct), backgroundColor: c.slate },
-            { label: "Giảm điểm (%)", data: pairKeys.map(pk => cls.transitions[pk].dec_pct), backgroundColor: c.amber }
-          ]
-        },
-        options: { ...baseChartOptions(0, 100, "Tỉ lệ % HS"), scales: { x: { stacked: true, ticks: { color: c.ink } }, y: { stacked: true, max: 100, ticks: { color: c.ink } } } }
-      });
-    }
-
-    function renderComparison() {
-      const c2 = SCORE_DATA["10A2"].metrics;
-      const c4 = SCORE_DATA["10A4"].metrics;
-      const keys = ["TX1", "TX2", "TX3", "TX_MEAN_3", "GK1"];
-      const names = { TX1: "Điểm TX1", TX2: "Điểm TX2", TX3: "Điểm TX3", TX_MEAN_3: "TB 3 cột TX", GK1: "Điểm GK1" };
-
-      document.getElementById("tableCompareClasses").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Tiêu chí đối sánh</th>
-              <th class="num">10A2 ĐTB (SD)</th>
-              <th class="num">10A4 ĐTB (SD)</th>
-              <th class="num">Chênh lệch ĐTB (10A2 − 10A4)</th>
-              <th class="num">10A2 ≥ 8,0 (GK1)</th>
-              <th class="num">10A4 ≥ 8,0 (GK1)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${keys.map(k => {
-              const diff = c2[k].mean - c4[k].mean;
-              return `
-                <tr>
-                  <td><strong>${names[k]}</strong></td>
-                  <td class="num">${fmtNum(c2[k].mean, 2)} (${fmtNum(c2[k].std, 2)})</td>
-                  <td class="num">${fmtNum(c4[k].mean, 2)} (${fmtNum(c4[k].std, 2)})</td>
-                  <td class="num"><strong>${fmtSign(diff, 2)}</strong></td>
-                  <td class="num">${fmtNum(c2[k].bands.find(b => b.key === "gte8").pct, 2)}%</td>
-                  <td class="num">${fmtNum(c4[k].bands.find(b => b.key === "gte8").pct, 2)}%</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
-
-      const c = getChartColors();
-      destroyChart("chartCmpMeans");
-      chartInstances["chartCmpMeans"] = new Chart(document.getElementById("chartCmpMeans"), {
-        type: "bar",
-        data: {
-          labels: keys.map(k => names[k]),
-          datasets: [
-            { label: "Lớp 10A2", data: keys.map(k => c2[k].mean), backgroundColor: c.blue, borderRadius: 6 },
-            { label: "Lớp 10A4", data: keys.map(k => c4[k].mean), backgroundColor: c.teal, borderRadius: 6 }
-          ]
-        },
-        options: baseChartOptions(4, 10, "Điểm trung bình")
-      });
-      document.getElementById("noteCmpMeans").innerHTML = `<strong>So sánh điểm trung bình:</strong> Hai lớp có mức điểm trung bình tương đối sát nhau ở toàn bộ các cột đánh giá (chênh lệch dao động trong khoảng ±0,20 điểm); 10A2 nhỉnh hơn nhẹ ở TX2, TX3, TB 3 TX và GK1, trong khi 10A4 nhỉnh hơn ở TX1.`;
-
-      destroyChart("chartCmpStacked");
-      const bandKeys = ["lt5", "b5_65", "b65_8", "gte8"];
-      const bandLabels = ["Dưới 5,0", "5,0 – <6,5", "6,5 – <8,0", "8,0 – 10,0"];
-      const bandColors = [c.rose, c.amber, c.teal, c.blue];
-      chartInstances["chartCmpStacked"] = new Chart(document.getElementById("chartCmpStacked"), {
-        type: "bar",
-        data: {
-          labels: ["Lớp 10A2 (GK1)", "Lớp 10A4 (GK1)"],
-          datasets: bandKeys.map((bk, idx) => ({
-            label: bandLabels[idx],
-            data: [
-              c2.GK1.bands.find(b => b.key === bk).pct,
-              c4.GK1.bands.find(b => b.key === bk).pct
-            ],
-            backgroundColor: bandColors[idx]
-          }))
-        },
-        options: { ...baseChartOptions(0, 100, "Tỉ lệ % HS"), scales: { x: { stacked: true, ticks: { color: c.ink } }, y: { stacked: true, max: 100, ticks: { color: c.ink } } } }
-      });
-      document.getElementById("noteCmpStacked").innerHTML = `<strong>So sánh khoảng điểm GK1:</strong> Cả hai lớp đều có tỉ lệ HS dưới 5,0 điểm ở mức thấp (2,17%) và tỉ lệ HS từ 8,0 điểm trở lên đạt trên 58% (10A2: 63,04%; 10A4: 58,70%).`;
-
-      // Heatmap
-      const hmCols = ["TX1", "TX2", "TX3", "GK1"];
-      document.getElementById("heatmapScores").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Lớp</th>
-              ${hmCols.map(hc => `<th class="center">${hc} (ĐTB / SD)</th>`).join("")}
-            </tr>
-          </thead>
-          <tbody>
-            ${["10A2", "10A4"].map(cl => `
-              <tr>
-                <td><strong>${cl}</strong></td>
-                ${hmCols.map(hc => {
-                  const m = SCORE_DATA[cl].metrics[hc];
-                  const ratio = Math.max(0, Math.min(1, (m.mean - 6.8) / 1.4));
-                  const bg = `rgba(30, 58, 138, ${(0.14 + ratio * 0.62).toFixed(2)})`;
-                  const fg = ratio > 0.5 ? "#FFFFFF" : "var(--ink)";
-                  return `<td class="center" style="background:${bg};color:${fg};font-weight:700">${fmtNum(m.mean,2)} (${fmtNum(m.std,2)})</td>`;
-                }).join("")}
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-      document.getElementById("noteHeatmapScores").innerHTML = `<strong>Sự đồng đều &amp; khác biệt:</strong> 10A4 đồng đều hơn ở TX1 (SD 1,12 so với 1,60 của 10A2), song phân tán rộng hơn ở TX2 (SD 1,75 so với 1,52); đến TX3 cả hai lớp đều hội tụ tốt hơn (SD quanh mức 1,06–1,18).`;
-
-      // Dumbbell comparison
-      destroyChart("chartCmpDumbbell");
-      chartInstances["chartCmpDumbbell"] = new Chart(document.getElementById("chartCmpDumbbell"), {
-        type: "line",
-        data: {
-          labels: keys.map(k => names[k]),
-          datasets: [
-            { label: "10A2", data: keys.map(k => c2[k].mean), borderColor: c.blue, backgroundColor: c.blue, pointRadius: 6, showLine: false },
-            { label: "10A4", data: keys.map(k => c4[k].mean), borderColor: c.teal, backgroundColor: c.teal, pointRadius: 6, showLine: false }
-          ]
-        },
-        options: baseChartOptions(6.5, 8.5, "Điểm trung bình")
-      });
-      document.getElementById("noteCmpDumbbell").innerHTML = `<strong>Đối sánh cặp giá trị:</strong> Khoảng cách giữa hai điểm đại diện của 10A2 và 10A4 ở từng cột đánh giá nhỏ, khẳng định tính tương đồng tương đối giữa hai lớp áp dụng.`;
-    }
-
-    function renderPooled() {
-      const allM = SCORE_DATA.ALL.metrics;
-      const keys = ["TX1", "TX2", "TX3", "TX_MEAN_3", "GK1"];
-      const names = { TX1: "TX1", TX2: "TX2", TX3: "TX3", TX_MEAN_3: "TB 3 cột TX", GK1: "GK1" };
-
-      document.getElementById("tablePooledScores").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Cột đánh giá (N = 92 HS)</th>
-              <th class="center">Số HS hợp lệ</th>
-              <th class="num">ĐTB chung (thực tế)</th>
-              <th class="num">Trung vị</th>
-              <th class="num">ĐLC (SD)</th>
-              <th class="num">Khoảng Q1–Q3</th>
-              <th class="num">&lt;5,0</th>
-              <th class="num">5,0–&lt;6,5</th>
-              <th class="num">6,5–&lt;8,0</th>
-              <th class="num">8,0–10,0</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${keys.map(k => {
-              const m = allM[k];
-              return `
-                <tr>
-                  <td><strong>${names[k]}</strong></td>
-                  <td class="center">${m.n_valid}/92</td>
-                  <td class="num"><strong>${fmtNum(m.mean, 2)}</strong></td>
-                  <td class="num">${fmtNum(m.median, 2)}</td>
-                  <td class="num">${fmtNum(m.std, 2)}</td>
-                  <td class="num">${fmtNum(m.q25, 2)} – ${fmtNum(m.q75, 2)}</td>
-                  <td class="num">${m.bands[0].count} (${fmtNum(m.bands[0].pct, 2)}%)</td>
-                  <td class="num">${m.bands[1].count} (${fmtNum(m.bands[1].pct, 2)}%)</td>
-                  <td class="num">${m.bands[2].count} (${fmtNum(m.bands[2].pct, 2)}%)</td>
-                  <td class="num"><strong>${m.bands[3].count} (${fmtNum(m.bands[3].pct, 2)}%)</strong></td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
-
-      const c = getChartColors();
-      destroyChart("chartPooledTrend");
-      chartInstances["chartPooledTrend"] = new Chart(document.getElementById("chartPooledTrend"), {
-        type: "line",
-        data: {
-          labels: ["TX1", "TX2", "TX3", "GK1"],
-          datasets: [
-            { label: "Điểm trung bình chung (N=92)", data: ["TX1","TX2","TX3","GK1"].map(k => allM[k].mean), borderColor: c.blue, backgroundColor: c.blue, tension: 0.25, pointRadius: 5 },
-            { label: "Trung vị (N=92)", data: ["TX1","TX2","TX3","GK1"].map(k => allM[k].median), borderColor: c.teal, backgroundColor: c.teal, tension: 0.25, pointRadius: 5 }
-          ]
-        },
-        options: baseChartOptions(6.0, 9.0, "Điểm (Thang 10)")
-      });
-      document.getElementById("notePooledTrend").innerHTML = `<strong>Diễn biến tổng thể (N = 92):</strong> Cả điểm trung bình và trung vị toàn khối đều nâng lên đáng kể từ TX1 (${fmtNum(allM.TX1.mean)}; Med ${fmtNum(allM.TX1.median)}) tới TX3 (${fmtNum(allM.TX3.mean)}; Med ${fmtNum(allM.TX3.median)}) và GK1 (${fmtNum(allM.GK1.mean)}; Med ${fmtNum(allM.GK1.median)}).`;
-
-      destroyChart("chartPooledDoughnut");
-      chartInstances["chartPooledDoughnut"] = new Chart(document.getElementById("chartPooledDoughnut"), {
-        type: "bar",
-        data: {
-          labels: ["Dưới 5,0", "5,0 – <6,5", "6,5 – <8,0", "8,0 – 10,0"],
-          datasets: [
-            { label: "TX1 (% HS)", data: allM.TX1.bands.map(b => b.pct), backgroundColor: c.slate },
-            { label: "TX3 (% HS)", data: allM.TX3.bands.map(b => b.pct), backgroundColor: c.teal },
-            { label: "GK1 (% HS)", data: allM.GK1.bands.map(b => b.pct), backgroundColor: c.blue }
-          ]
-        },
-        options: baseChartOptions(0, 70, "Tỉ lệ % HS (N = 92)")
-      });
-      document.getElementById("notePooledDoughnut").innerHTML = `<strong>Phân bố 4 khoảng điểm toàn khối:</strong> Nhóm 8,0–10,0 điểm tăng từ 28,26% ở TX1 lên 53,26% ở TX3 và 60,87% ở GK1; nhóm dưới 5,0 điểm giảm từ 9,78% ở TX1 xuống 0,00% ở TX3 và 2,17% (2/92 HS) ở GK1.`;
-
-      document.getElementById("pooledSynthesisBox").innerHTML = `
-        <strong>Đánh giá tổng hợp kết quả học tập (N = 92):</strong> Kết quả nổi bật là mặt bằng điểm khá và cao mở rộng rõ rệt ở TX3 và GK1, đồng thời không còn học sinh nào dưới 5,0 điểm ở cột TX3. Nhóm cần tiếp tục hỗ trợ chuyên sâu gồm 2 học sinh có điểm GK1 dưới 5,0 và nhóm học sinh dao động ở khoảng 5,0 đến dưới 6,5 điểm (8/92 HS ở GK1, chiếm 8,70%) nhằm củng cố kĩ năng phân tích dẫn chứng và trình bày bài viết hoàn chỉnh.
-      `;
-    }
-
-    function renderAlignmentAndEfficiency() {
-      const rows = [
-        {
-          imp: "C1, C2: Khung nhiệm vụ & Bản đồ đọc theo thể loại",
-          surv: "Chỉ báo tự học A1–A2 và thao tác tư duy A5–A6",
-          score: "ĐTB TX1 → TX3 tăng (6,997 → 7,865); nhóm ≥8,0 ở TX3 đạt 53,26% (N=92)",
-          cmt: "Tương đồng ở xu hướng tích cực chung; cần lưu ý mức phân hóa riêng từng bài kiểm tra (như TX2 ở 10A4).",
-          orient: "Bổ sung sơ đồ nhận diện đặc trưng thể loại gắn với câu hỏi định hướng thao tác tư duy."
-        },
-        {
-          imp: "C3, C6, C7: Giải mã bài mẫu, Tự kiểm & Khối lượng nhiệm vụ",
-          surv: "Chỉ báo tự hoàn thành, tự sửa lỗi A3–A4 và diễn đạt/sắp xếp ý A6–A7",
-          score: "ĐTB GK1 đạt 7,845 (N=92), trung vị 8,00; số HS dưới 5,0 ở GK1 còn 2/92 HS (2,17%)",
-          cmt: "Có sự tương đồng tích cực ở nhóm đạt điểm khá–giỏi; vẫn còn nhóm nhỏ cần rèn kĩ hơn khi làm bài độc lập.",
-          orient: "Tăng bài tập tự rà soát theo tiêu chí trước khi nộp và bài tập bổ trợ cho nhóm dưới 6,5."
-        },
-        {
-          imp: "C4, C5: Hướng dẫn kiểm chứng nguồn số & AI trách nhiệm",
-          surv: "Nhóm chỉ báo khai thác và kiểm chứng thông tin số A9–A12",
-          score: "Phản ánh gián tiếp qua chất lượng lập luận, dẫn chứng trên bài TX & GK1 (không đo lường điểm số tách biệt cho năng lực số)",
-          cmt: "Cần phân biệt rõ mức tự đánh giá năng lực số trên phiếu khảo sát với kết quả điểm môn Ngữ văn.",
-          orient: "Xây dựng rubric kiểm chứng nguồn số và nhật kí sử dụng công cụ số/AI gắn trực tiếp với nhiệm vụ học tập."
-        }
-      ];
-
-      document.getElementById("alignmentTableBox").innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Nội dung cải tiến học liệu</th>
-              <th>Chỉ báo khảo sát</th>
-              <th>Minh chứng từ kết quả học tập</th>
-              <th>Nhận xét chuyên môn</th>
-              <th>Định hướng cải tiến</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(r => `
-              <tr>
-                <td><strong>${r.imp}</strong></td>
-                <td>${r.surv}</td>
-                <td>${r.score}</td>
-                <td>${r.cmt}</td>
-                <td>${r.orient}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-
-      const effItems = [
-        ["1. Xác định nhiệm vụ & phương pháp tự học", "Học liệu phân bậc nhiệm vụ giúp học sinh rõ mục tiêu từng chặng đọc, thể hiện qua phản hồi khảo sát nhóm A1–A4 và tỉ lệ sử dụng thường xuyên cao."],
-        ["2. Đọc hiểu văn bản theo đặc trưng thể loại", "Bản đồ đọc theo thể loại hỗ trợ định hướng dấu hiệu thể loại, phù hợp với xu hướng tăng điểm qua các lần đánh giá thường xuyên."],
-        ["3. Phân tích, lí giải và sử dụng dẫn chứng", "Hoạt động gợi mở và giải mã mẫu hỗ trợ bước đầu chọn dẫn chứng; tuy nhiên độ sâu lí giải còn phân hóa ở một bộ phận học sinh."],
-        ["4. Tổ chức ý và diễn đạt", "Khung hướng dẫn giúp sắp xếp ý mạch lạc hơn, song diễn đạt tự nhiên và chặt chẽ dưới áp lực thời gian thi/kiểm tra vẫn cần rèn thêm."],
-        ["5. Tự kiểm tra và điều chỉnh sản phẩm học tập", "Câu hỏi tự kiểm thúc đẩy rà soát lỗi sơ đẳng trước khi nộp; hiệu quả rõ hơn ở nhóm học sinh duy trì thói quen làm bài đầy đủ."],
-        ["6. Khai thác và kiểm chứng thông tin số", "Khảo sát cho thấy chuyển biến tích cực ở nhóm A9–A12; không dùng điểm số môn học để khẳng định trực tiếp năng lực số nếu bài kiểm tra không đo lường riêng."],
-        ["7. Kết quả học tập trong quá trình áp dụng", "Trên N = 92 HS, ĐTB tăng từ TX1 (7,00) lên TX3 (7,87) và GK1 (7,85); nhóm ≥ 8,0 ở GK1 đạt 60,87%."],
-        ["8. Những hạn chế còn tồn tại", "Mới có dữ liệu đến GK1; còn 2 HS dưới 5,0 ở GK1 và một số trường hợp biến động giảm giữa các lần đánh giá."],
-        ["9. Khả năng áp dụng và nhân rộng", "Cấu trúc học liệu theo đặc trưng thể loại dễ triển khai cho các lớp 10 khác tại Trường THPT Nguyễn Trung Trực 2."],
-        ["10. Định hướng hoàn thiện học liệu", "Cập nhật dữ liệu cuối HK I (TX4, CK1, ĐTB HK1) và bổ sung phiếu rèn luyện phân hóa theo trình độ."]
-      ];
-
-      document.getElementById("eff10Box").innerHTML = effItems.map(([t, d]) => `
-        <div class="chart-box">
-          <div class="chart-title">${t}</div>
-          <div style="font-size:13px;color:var(--muted);">${d}</div>
-        </div>
-      `).join("");
-
-      document.getElementById("scientificInfographicBox").innerHTML = `
-        <strong>Infographic tổng hợp minh chứng (Cập nhật 15/12/2026):</strong> 92 HS sổ điểm hai lớp (10A2: 46; 10A4: 46) • 87 HS khảo sát (10A2: 41; 10A4: 46) • ĐTB GK1 toàn khối: <strong>7,85</strong> (10A2: <strong>7,90</strong>; 10A4: <strong>7,79</strong>) • Trạng thái đánh giá: <strong>Đánh giá hiệu quả bước đầu</strong>.
-      `;
-    }
-
-    function refreshAll() {
-      renderKPIs();
-      renderAuditAndFuture();
-      renderSurveySections();
-      renderClassAnalysis("10A2");
-      renderClassAnalysis("10A4");
-      renderComparison();
-      renderPooled();
-      renderAlignmentAndEfficiency();
-    }
-
-    // Event listeners
-    document.getElementById("scopeFilter").addEventListener("change", e => {
-      currentScope = e.target.value;
-      refreshAll();
-      showToast(`Đã chuyển phạm vi: ${e.target.options[e.target.selectedIndex].text}`);
-    });
-
-    document.getElementById("btnTheme").addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      refreshAll();
-      showToast("Đã chuyển chế độ Sáng / Tối");
-    });
-
-    document.getElementById("btnCouncil").addEventListener("click", () => {
-      document.body.classList.toggle("council-mode");
-      showToast(document.body.classList.contains("council-mode") ? "Đã bật chế độ Trình chiếu Hội đồng" : "Đã thoát chế độ Trình chiếu");
-    });
-
-    document.getElementById("btnFull").addEventListener("click", () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    });
-
-    document.getElementById("btnPrint").addEventListener("click", () => window.print());
-
-    document.getElementById("btnExportCsv").addEventListener("click", () => {
-      const rows = [["Lop", "ChiSo", "N_HopLe", "DTB", "TrungVi", "DLC_SD", "Min", "Max", "TyLe_Duoi5", "TyLe_5_Duoi65", "TyLe_65_Duoi8", "TyLe_8_10"]];
-      ["10A2", "10A4", "ALL"].forEach(cl => {
-        ["TX1", "TX2", "TX3", "TX_MEAN_3", "GK1"].forEach(k => {
-          const m = SCORE_DATA[cl].metrics[k];
-          rows.push([cl, k, m.n_valid, m.mean, m.median, m.std, m.min, m.max, m.bands[0].pct, m.bands[1].pct, m.bands[2].pct, m.bands[3].pct]);
-        });
-      });
-      const csv = rows.map(r => r.join(",")).join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+    // Xuất ảnh HD 2x có nền trắng + tiêu đề
+    function dlChart(id, name) {
+      const src = document.getElementById(id);
+      const title = src.closest(".box").querySelector(".box-title").textContent;
+      const padTop = 44;
+      const out = document.createElement("canvas");
+      out.width = src.width * 2; out.height = (src.height + padTop) * 2;
+      const ctx = out.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, src.width, src.height + padTop);
+      ctx.fillStyle = "#1E3A8A"; ctx.font = "700 14px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(title, 14, 26);
+      ctx.drawImage(src, 0, padTop);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "tong_hop_diem_ngu_van_10_2026_2027.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Đã xuất file CSV dữ liệu tổng hợp");
+      a.download = `${name}.png`; a.href = out.toDataURL("image/png", 1.0); a.click();
+      toast(`Đã tải ${name}.png`);
+    }
+
+    let scope = "ALL";
+    function render() {
+      const cols = ["TX1","TX2","TX3","TX4","GK1","DTB"];
+      const lbls = ["TX1","TX2","TX3","TX4","GK1","ĐTB HK I"];
+      const getS = col => stats(scope==="ALL" ? pool(col) : RAW[scope][col]);
+      const sTX4 = getS("TX4"), sGK1 = getS("GK1"), sDTB = getS("DTB"), sTX1 = getS("TX1");
+      const inc4 = (scope==="ALL" ? [0,1] : [scope]).reduce((acc,cl)=>acc+RAW[cl].TX4.filter((v,i)=>v>RAW[cl].TX1[i]).length,0);
+      const totN = scope==="ALL" ? 92 : 46;
+
+      document.getElementById("kpis").innerHTML = [
+        ["ĐTB Thường xuyên 4", fmt(sTX4.mean), `Tăng ${fmt(sTX4.mean-sTX1.mean)} so với TX1 • ${inc4}/${totN} HS tăng`, "#0F766E"],
+        ["Tỉ lệ ≥ 8,0 ở TX4", `${fmt(sTX4.bands[3].p,1)}%`, `Từ ${fmt(sTX1.bands[3].p,1)}% (TX1) • 0 HS dưới 5,0`, "#1E3A8A"],
+        ["ĐTB Giữa kì I (GK1)", fmt(sGK1.mean), `Trung vị ${fmt(sGK1.med)} • ≥8,0: ${fmt(sGK1.bands[3].p,1)}%`, "#7C3AED"],
+        ["ĐTB Môn HK I tạm tính", fmt(sDTB.mean), `Trung vị ${fmt(sDTB.med)} • ≥8,0: ${fmt(sDTB.bands[3].p,1)}%`, "#D97706"]
+      ].map(([l,v,s,c])=>`<div class="kpi" style="--c:${c}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join("");
+
+      make("cMeans", { type:"bar", data:{ labels:lbls, datasets:[
+        { label:"10A2", data:cols.map(k=>stats(RAW["10A2"][k]).mean), backgroundColor:"#1E3A8A", borderRadius:6 },
+        { label:"10A4", data:cols.map(k=>stats(RAW["10A4"][k]).mean), backgroundColor:"#14B8A6", borderRadius:6 }
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:6, max:9.2 } } } });
+
+      const hCols = ["TX1","TX4","GK1","DTB"], hLbls = ["TX1","TX4","GK1","ĐTB HK I"];
+      const hData = cl => hCols.map(k=>Number(stats(RAW[cl][k]).bands[3].p.toFixed(1)));
+      make("cHigh", { type:"bar", data:{ labels:hLbls, datasets:[
+        { label:"10A2 (% ≥8,0)", data:hData("10A2"), backgroundColor:"#1E3A8A", borderRadius:6 },
+        { label:"10A4 (% ≥8,0)", data:hData("10A4"), backgroundColor:"#0F766E", borderRadius:6 }
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:0, max:95 } } } });
+
+      ["10A2","10A4"].forEach((cl,idx)=> make("c"+cl, { type:"line", data:{ labels:lbls, datasets:[
+        { label:"ĐTB", data:cols.map(k=>stats(RAW[cl][k]).mean), borderColor:idx?"#0F766E":"#1E3A8A", tension:0.25, pointRadius:5 },
+        { label:"Trung vị", data:cols.map(k=>stats(RAW[cl][k]).med), borderColor:"#D97706", tension:0.25, pointRadius:5 }
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:6.2, max:9.2 } } } }));
+
+      const sList = scope==="ALL" ? [SURVEY["10A2"],SURVEY["10A4"]] : [SURVEY[scope]];
+      const gAvg = (a,b,t) => sList.reduce((acc,s)=>acc+Array.from({length:b-a},(_,i)=>m4(s.A[a+i][t])).reduce((x,y)=>x+y,0)/(b-a),0)/sList.length;
+      make("cSurvey", { type:"bar", data:{ labels:["Năng lực tự học","Thao tác tư duy","Kiểm chứng số"], datasets:[
+        { label:"Trước đây", data:[gAvg(0,4,"pre"),gAvg(4,8,"pre"),gAvg(8,12,"pre")], backgroundColor:"#94A3B8", borderRadius:6 },
+        { label:"Hiện nay", data:[gAvg(0,4,"post"),gAvg(4,8,"post"),gAvg(8,12,"post")], backgroundColor:"#1E3A8A", borderRadius:6 }
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:1, max:4 } } } });
+
+      make("cBands", { type:"bar", data:{ labels:["<5,0","5,0–<6,5","6,5–<8,0","8,0–10,0"], datasets:[
+        { label:"10A2 – TX4 (%)", data:stats(RAW["10A2"].TX4).bands.map(b=>b.p), backgroundColor:"#1E3A8A", borderRadius:6 },
+        { label:"10A4 – TX4 (%)", data:stats(RAW["10A4"].TX4).bands.map(b=>b.p), backgroundColor:"#14B8A6", borderRadius:6 }
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ min:0, max:90 } } } });
+
+      const rows = ["10A2","10A4","ALL"].map(cl=>{
+        const s4 = stats(cl==="ALL"?pool("TX4"):RAW[cl].TX4);
+        const sg = stats(cl==="ALL"?pool("GK1"):RAW[cl].GK1);
+        const sd = stats(cl==="ALL"?pool("DTB"):RAW[cl].DTB);
+        const lbl = cl==="ALL"?"Tổng hợp (N=92)":`Lớp ${cl} (46 HS)`;
+        return `<tr><td><strong>${lbl}</strong></td><td class="num">${fmt(s4.mean)} (Med ${fmt(s4.med)})</td><td class="num">${fmt(s4.bands[3].p,1)}%</td><td class="num">${fmt(sg.mean)}</td><td class="num"><strong>${fmt(sd.mean)}</strong></td><td class="center"><span class="tag-ok">Đủ TX1–TX4</span></td></tr>`;
+      }).join("");
+      document.getElementById("tblWrap").innerHTML = `<table><thead><tr><th>Phạm vi</th><th class="num">TX4</th><th class="num">≥8,0 (TX4)</th><th class="num">GK1</th><th class="num">ĐTB HK I</th><th class="center">Trạng thái</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    document.getElementById("scope").addEventListener("change", e=>{ scope=e.target.value; render(); });
+    document.getElementById("btnPrint").addEventListener("click", ()=>window.print());
+    document.getElementById("btnAllPng").addEventListener("click", ()=>{
+      [["cMeans","01_So_sanh_DTB_10A2_10A4_TX4"],["cHigh","02_Ty_le_HS_dat_8_diem_tro_len"],["c10A2","03_10A2_Xu_huong_diem_TX4"],["c10A4","04_10A4_Xu_huong_diem_TX4"],["cSurvey","05_Khao_sat_3_nhom_nang_luc"],["cBands","06_Co_cau_khoang_diem_TX4"]]
+        .forEach(([id,n],i)=>setTimeout(()=>dlChart(id,n), i*450));
     });
-
-    document.getElementById("storySearch").addEventListener("input", e => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll(".chapter-card").forEach(sec => {
-        const match = !q || sec.innerText.toLowerCase().includes(q) || (sec.dataset.keywords || "").includes(q);
-        sec.style.display = match ? "" : "none";
-        if (match) sec.classList.add("revealed");
-      });
+    document.getElementById("btnCsv").addEventListener("click", ()=>{
+      const rows=[["Lop","Cot","DTB","TrungVi","DLC","TyLe_8_10"]];
+      ["10A2","10A4"].forEach(cl=>["TX1","TX2","TX3","TX4","GK1","DTB"].forEach(k=>{ const s=stats(RAW[cl][k]); rows.push([cl,k,s.mean.toFixed(2),s.med.toFixed(2),s.std.toFixed(2),s.bands[3].p.toFixed(1)]); }));
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.join(",")).join("\n")],{type:"text/csv;charset=utf-8;"}));
+      a.download="minh_chung_sang_kien_10A2_10A4_TX4.csv"; a.click(); toast("Đã xuất CSV!");
     });
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("revealed"); });
-    }, { threshold: 0.04 });
-
-    document.querySelectorAll(".chapter-card").forEach(sec => {
-      observer.observe(sec);
-      if (sec.getBoundingClientRect().top < window.innerHeight * 1.15) sec.classList.add("revealed");
-    });
-
-    refreshAll();
+    render();
   </script>
 </body>
 </html>
